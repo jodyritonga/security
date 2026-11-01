@@ -1,19 +1,12 @@
-<section class="page-hero banner-hero shell">
-  <div class="page-hero-copy">
-    <div>
-      <span class="section-number">01 / Work</span>
-      <h1>Things I found<br><em>by looking closer.</em></h1>
-      <p>Public vulnerability work across browsers and mobile platforms. Each card points to its canonical CVE and vendor advisory. Only disclosed and publicly verifiable work lives here.</p>
-    </div>
-    <div class="page-stat"><strong><%= format('%02d', @discoveries.length) %></strong><span>coordinated CVEs</span></div>
-  </div>
-  <figure class="page-banner"><img src="<%= base('/assets/images/editorial/disclosure-collage.webp') %>" width="1536" height="1024" alt="Six paper evidence clusters connected by red thread, with browser, phone, database, bug, and lock motifs." fetchpriority="high"></figure>
-</section>
+<header class="chapter-head frame">
+  <p class="kicker">Chapter I</p>
+  <h1>Catalogue</h1>
+  <p class="lede">Every vulnerability I’ve reported that now has a public CVE record, filed newest first. Each card links to the CVE entry and to the vendor’s own advisory. Work still under embargo stays off the shelf until it’s fixed.</p>
+  <p class="filed-under"><span class="kicker">Filed under</span><% vendor_counts.each do |vendor, count| %><span><%= h(vendor) %> <b><%= count %></b></span><% end %></p>
+</header>
 
-<section class="archive-board shell">
-  <div class="board" data-board>
-    <svg class="board-thread" aria-hidden="true"><path d=""/></svg>
-    <% @discoveries.each_with_index do |discovery, index| %><%= discovery_card(discovery, index: index + 1) %><% end %>
-  </div>
-  <p class="section-footnote">Responsibly disclosed. Linked to public CVE and vendor records.</p>
+<section class="drawer frame" aria-label="Public CVE records">
+  <% @discoveries.each do |discovery| %>
+  <%= catalog_card(discovery) %>
+  <% end %>
 </section>

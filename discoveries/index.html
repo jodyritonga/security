@@ -3,187 +3,161 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Selected Work — Jody Ritonga</title>
-    <meta name="description" content="Public CVE records and coordinated vulnerability disclosures by Jody Ritonga.">
+    <title>Catalogue — Jody Ritonga</title>
+    <meta name="description" content="Public CVE records and coordinated vulnerability disclosures by Jody Ritonga, filed newest first.">
     <meta name="author" content="Jody Ritonga">
-    <meta name="theme-color" content="#f5f2ea">
-    <link rel="icon" type="image/svg+xml" href="/security/assets/images/monogram.svg">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f6f1e7">
+    <link rel="icon" type="image/svg+xml" href="/security/assets/images/favicon.svg">
     <link rel="canonical" href="https://jodyritonga.github.io/security/discoveries/">
     <link rel="alternate" type="application/rss+xml" title="Jody Ritonga — Security Research" href="/security/feed.xml">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Selected Work — Jody Ritonga">
-    <meta property="og:description" content="Public CVE records and coordinated vulnerability disclosures by Jody Ritonga.">
+    <meta property="og:title" content="Catalogue — Jody Ritonga">
+    <meta property="og:description" content="Public CVE records and coordinated vulnerability disclosures by Jody Ritonga, filed newest first.">
     <meta property="og:url" content="https://jodyritonga.github.io/security/discoveries/">
-
-
-    <meta property="og:image" content="https://jodyritonga.github.io/security/assets/images/editorial/research-garden.png">
-    <meta property="og:image:alt" content="A hand-drawn research garden: magnolias growing through a laptop beside a magnifying glass and an open notebook.">
+    <meta property="og:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
+    <meta property="og:image:alt" content="Jody Ritonga, security research: a row of cloth-bound books, one for each public CVE.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://jodyritonga.github.io/security/assets/images/editorial/research-garden.png">
-    <meta name="twitter:title" content="Selected Work — Jody Ritonga">
-    <meta name="twitter:description" content="Public CVE records and coordinated vulnerability disclosures by Jody Ritonga.">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/security/assets/css/editorial.css">
+    <meta name="twitter:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
+    <meta name="twitter:title" content="Catalogue — Jody Ritonga">
+    <meta name="twitter:description" content="Public CVE records and coordinated vulnerability disclosures by Jody Ritonga, filed newest first.">
+    <link rel="preload" href="/security/assets/fonts/EBGaramond.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/security/assets/css/library.css">
     <script defer src="/security/assets/js/site.js"></script>
   </head>
   <body class="">
-    <a class="skip-link" href="#content">Skip to content</a>
-    <header class="site-header">
-      <div class="shell header-inner">
-        <a class="site-brand" href="/security/" aria-label="Jody Ritonga home">
-          <svg class="brand-mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M 16,24.6 C 9.6,22.8 3.9,17.8 4.2,11.4 C 4.4,7.6 8.6,8.2 11.6,11.4 C 14.2,14.2 15.6,19.4 16,24.6 Z"/><path d="M 16,24.6 C 9.6,22.8 3.9,17.8 4.2,11.4 C 4.4,7.6 8.6,8.2 11.6,11.4 C 14.2,14.2 15.6,19.4 16,24.6 Z" transform="matrix(-1 0 0 1 32 0)"/><path d="M 16,25.2 C 11.2,19.6 11.0,10.2 16,3.2 C 21.0,10.2 20.8,19.6 16,25.2 Z"/><path d="M 15.1,24.2 C 15.1,27.4 15.4,28.8 16,30.4 C 16.6,28.8 16.9,27.4 16.9,24.2 Z"/></svg>
-          <span class="brand-copy"><strong>Jody Ritonga<span>.</span></strong></span>
-        </a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu</button>
-        <nav id="site-navigation" class="site-nav" aria-label="Primary navigation">
-          <a class="nav-link is-active" href="/security/discoveries/" aria-current="page">Work</a>
-          <a class="nav-link" href="/security/method/">Process</a>
-          <a class="nav-link" href="/security/about/">About</a>
-          <a class="nav-link nav-contact" href="mailto:jodyritonga@gmail.com">Let’s talk <span aria-hidden="true">↗</span></a>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="masthead">
+      <div class="frame masthead-inner">
+        <a class="brand" href="/security/">Jody Ritonga</a>
+        <span class="running-head" aria-hidden="true">Catalogue</span>
+        <nav class="nav" aria-label="Primary">
+          <a href="/security/discoveries/" aria-current="page">Catalogue</a>
+          <a href="/security/method/">Method</a>
+          <a href="/security/about/">About</a>
+          <a class="nav-mail" href="mailto:jodyritonga@gmail.com">Write to me</a>
         </nav>
       </div>
     </header>
-    <main id="content"><section class="page-hero banner-hero shell">
-  <div class="page-hero-copy">
-    <div>
-      <span class="section-number">01 / Work</span>
-      <h1>Things I found<br><em>by looking closer.</em></h1>
-      <p>Public vulnerability work across browsers and mobile platforms. Each card points to its canonical CVE and vendor advisory. Only disclosed and publicly verifiable work lives here.</p>
-    </div>
-    <div class="page-stat"><strong>07</strong><span>coordinated CVEs</span></div>
-  </div>
-  <figure class="page-banner"><img src="/security/assets/images/editorial/disclosure-collage.webp" width="1536" height="1024" alt="Six paper evidence clusters connected by red thread, with browser, phone, database, bug, and lock motifs." fetchpriority="high"></figure>
-</section>
+    <main id="content"><header class="chapter-head frame">
+  <p class="kicker">Chapter I</p>
+  <h1>Catalogue</h1>
+  <p class="lede">Every vulnerability I’ve reported that now has a public CVE record, filed newest first. Each card links to the CVE entry and to the vendor’s own advisory. Work still under embargo stays off the shelf until it’s fixed.</p>
+  <p class="filed-under"><span class="kicker">Filed under</span><span>Apple <b>1</b></span><span>Google <b>2</b></span><span>Microsoft <b>3</b></span><span>Mozilla <b>1</b></span></p>
+</header>
 
-<section class="archive-board shell">
-  <div class="board" data-board>
-    <svg class="board-thread" aria-hidden="true"><path d=""/></svg>
-    <article class="card" id="cve-2026-95321">
-  <span class="pin" aria-hidden="true"></span>
-  <span class="card-index" aria-hidden="true">01</span>
-  <div class="card-meta">
-    <span class="vendor">Google</span>
-    <span>UI misrepresentation</span>
-    <time datetime="2026-09-22">Sep 22, 2026</time>
+<section class="drawer frame" aria-label="Public CVE records">
+  
+  <article class="catcard" id="cve-2026-95321">
+  <p class="catcard-call" aria-label="Call number CVE-2026-95321"><span>CVE</span><span>2026</span><span>95321</span></p>
+  <div class="catcard-body">
+    <p class="catcard-main">Google.</p>
+    <h2>UI misrepresentation in Chrome Payments.</h2>
+    <p class="catcard-imprint">Google Chrome, <time datetime="2026-09-22">22 Sep 2026</time>.</p>
+    <p class="catcard-summary">A user-interface misrepresentation issue in the Payments component of Chrome before 154.0.8037.57 could allow a remote attacker to spoof payment UI via a crafted HTML page. Rated Medium by Google.</p>
+    <p class="catcard-tracings">1. UI misrepresentation. 2. Google Chrome.</p>
+    <p class="catcard-links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-95321" rel="noreferrer">CVE record&nbsp;↗</a><a href="https://chromereleases.googleblog.com/2026/09/stable-channel-update-for-desktop_0856730748.html" rel="noreferrer">Vendor advisory&nbsp;↗</a></p>
   </div>
-  <h3>UI misrepresentation in Chrome Payments</h3>
-  <p>A user-interface misrepresentation issue in the Payments component of Chrome before 154.0.8037.57 could allow a remote attacker to spoof payment UI via a crafted HTML page. Rated Medium by Google.</p>
-  <div class="card-links">
-    <a class="pill pill-cve" href="https://www.cve.org/CVERecord?id=CVE-2026-95321" target="_blank" rel="noreferrer">CVE-2026-95321 <span aria-hidden="true">↗</span></a>
-    <a class="pill" href="https://chromereleases.googleblog.com/2026/09/stable-channel-update-for-desktop_0856730748.html" target="_blank" rel="noreferrer">Vendor note <span aria-hidden="true">↗</span></a>
-  </div>
+  <span class="catcard-hole" aria-hidden="true"></span>
 </article>
-<article class="card" id="cve-2026-91717">
-  <span class="pin" aria-hidden="true"></span>
-  <span class="card-index" aria-hidden="true">02</span>
-  <div class="card-meta">
-    <span class="vendor">Google</span>
-    <span>Missing authorization</span>
-    <time datetime="2026-09-15">Sep 15, 2026</time>
+  
+  <article class="catcard" id="cve-2026-91717">
+  <p class="catcard-call" aria-label="Call number CVE-2026-91717"><span>CVE</span><span>2026</span><span>91717</span></p>
+  <div class="catcard-body">
+    <p class="catcard-main">Google.</p>
+    <h2>Missing authorization in Chrome for Android.</h2>
+    <p class="catcard-imprint">Google Chrome for Android, <time datetime="2026-09-15">15 Sep 2026</time>.</p>
+    <p class="catcard-summary">A missing authorization issue in Chrome for Android before 153.0.8010.47 could allow a local attacker with a co-installed app to obtain sensitive information.</p>
+    <p class="catcard-tracings">1. Missing authorization. 2. Google Chrome for Android.</p>
+    <p class="catcard-links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-91717" rel="noreferrer">CVE record&nbsp;↗</a><a href="https://chromereleases.googleblog.com/2026/09/stable-channel-update-for-desktop_0541751186.html" rel="noreferrer">Vendor advisory&nbsp;↗</a></p>
   </div>
-  <h3>Missing authorization in Chrome for Android</h3>
-  <p>A missing authorization issue in Chrome for Android before 153.0.8010.47 could allow a local attacker with a co-installed app to obtain sensitive information.</p>
-  <div class="card-links">
-    <a class="pill pill-cve" href="https://www.cve.org/CVERecord?id=CVE-2026-91717" target="_blank" rel="noreferrer">CVE-2026-91717 <span aria-hidden="true">↗</span></a>
-    <a class="pill" href="https://chromereleases.googleblog.com/2026/09/stable-channel-update-for-desktop_0541751186.html" target="_blank" rel="noreferrer">Vendor note <span aria-hidden="true">↗</span></a>
-  </div>
+  <span class="catcard-hole" aria-hidden="true"></span>
 </article>
-<article class="card" id="cve-2026-43713">
-  <span class="pin" aria-hidden="true"></span>
-  <span class="card-index" aria-hidden="true">03</span>
-  <div class="card-meta">
-    <span class="vendor">Apple</span>
-    <span>Permission boundary</span>
-    <time datetime="2026-06-29">Jun 29, 2026</time>
+  
+  <article class="catcard" id="cve-2026-43713">
+  <p class="catcard-call" aria-label="Call number CVE-2026-43713"><span>CVE</span><span>2026</span><span>43713</span></p>
+  <div class="catcard-body">
+    <p class="catcard-main">Apple.</p>
+    <h2>Permission restriction issue in Safari and Apple platforms.</h2>
+    <p class="catcard-imprint">Safari and Apple platforms, <time datetime="2026-06-29">29 Jun 2026</time>.</p>
+    <p class="catcard-summary">A permissions issue affecting Safari and multiple Apple platforms was addressed with additional restrictions.</p>
+    <p class="catcard-tracings">1. Permission boundary. 2. Safari and Apple platforms.</p>
+    <p class="catcard-links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-43713" rel="noreferrer">CVE record&nbsp;↗</a><a href="https://support.apple.com/en-us/127594" rel="noreferrer">Vendor advisory&nbsp;↗</a></p>
   </div>
-  <h3>Permission restriction issue in Safari and Apple platforms</h3>
-  <p>A permissions issue affecting Safari and multiple Apple platforms was addressed with additional restrictions.</p>
-  <div class="card-links">
-    <a class="pill pill-cve" href="https://www.cve.org/CVERecord?id=CVE-2026-43713" target="_blank" rel="noreferrer">CVE-2026-43713 <span aria-hidden="true">↗</span></a>
-    <a class="pill" href="https://support.apple.com/en-us/127594" target="_blank" rel="noreferrer">Vendor note <span aria-hidden="true">↗</span></a>
-  </div>
+  <span class="catcard-hole" aria-hidden="true"></span>
 </article>
-<article class="card" id="cve-2026-12323">
-  <span class="pin" aria-hidden="true"></span>
-  <span class="card-index" aria-hidden="true">04</span>
-  <div class="card-meta">
-    <span class="vendor">Mozilla</span>
-    <span>Browser spoofing</span>
-    <time datetime="2026-06-16">Jun 16, 2026</time>
+  
+  <article class="catcard" id="cve-2026-12323">
+  <p class="catcard-call" aria-label="Call number CVE-2026-12323"><span>CVE</span><span>2026</span><span>12323</span></p>
+  <div class="catcard-body">
+    <p class="catcard-main">Mozilla.</p>
+    <h2>DOM and HTML spoofing issue in Firefox.</h2>
+    <p class="catcard-imprint">Firefox and Thunderbird, <time datetime="2026-06-16">16 Jun 2026</time>.</p>
+    <p class="catcard-summary">A spoofing issue in the DOM Core and HTML component was fixed in Firefox 152 and Thunderbird 152.</p>
+    <p class="catcard-tracings">1. Browser spoofing. 2. Firefox and Thunderbird.</p>
+    <p class="catcard-links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-12323" rel="noreferrer">CVE record&nbsp;↗</a><a href="https://www.mozilla.org/security/advisories/mfsa2026-57/" rel="noreferrer">Vendor advisory&nbsp;↗</a></p>
   </div>
-  <h3>DOM and HTML spoofing issue in Firefox</h3>
-  <p>A spoofing issue in the DOM Core and HTML component was fixed in Firefox 152 and Thunderbird 152.</p>
-  <div class="card-links">
-    <a class="pill pill-cve" href="https://www.cve.org/CVERecord?id=CVE-2026-12323" target="_blank" rel="noreferrer">CVE-2026-12323 <span aria-hidden="true">↗</span></a>
-    <a class="pill" href="https://www.mozilla.org/security/advisories/mfsa2026-57/" target="_blank" rel="noreferrer">Vendor note <span aria-hidden="true">↗</span></a>
-  </div>
+  <span class="catcard-hole" aria-hidden="true"></span>
 </article>
-<article class="card" id="cve-2026-40416">
-  <span class="pin" aria-hidden="true"></span>
-  <span class="card-index" aria-hidden="true">05</span>
-  <div class="card-meta">
-    <span class="vendor">Microsoft</span>
-    <span>UI misrepresentation</span>
-    <time datetime="2026-05-12">May 12, 2026</time>
+  
+  <article class="catcard" id="cve-2026-40416">
+  <p class="catcard-call" aria-label="Call number CVE-2026-40416"><span>CVE</span><span>2026</span><span>40416</span></p>
+  <div class="catcard-body">
+    <p class="catcard-main">Microsoft.</p>
+    <h2>UI misrepresentation and network spoofing in Microsoft Edge.</h2>
+    <p class="catcard-imprint">Microsoft Edge, <time datetime="2026-05-12">12 May 2026</time>.</p>
+    <p class="catcard-summary">A user-interface misrepresentation issue could allow an unauthenticated remote attacker to perform spoofing over a network.</p>
+    <p class="catcard-tracings">1. UI misrepresentation. 2. Microsoft Edge.</p>
+    <p class="catcard-links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-40416" rel="noreferrer">CVE record&nbsp;↗</a><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-40416" rel="noreferrer">Vendor advisory&nbsp;↗</a></p>
   </div>
-  <h3>UI misrepresentation and network spoofing in Microsoft Edge</h3>
-  <p>A user-interface misrepresentation issue could allow an unauthenticated remote attacker to perform spoofing over a network.</p>
-  <div class="card-links">
-    <a class="pill pill-cve" href="https://www.cve.org/CVERecord?id=CVE-2026-40416" target="_blank" rel="noreferrer">CVE-2026-40416 <span aria-hidden="true">↗</span></a>
-    <a class="pill" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-40416" target="_blank" rel="noreferrer">Vendor note <span aria-hidden="true">↗</span></a>
-  </div>
+  <span class="catcard-hole" aria-hidden="true"></span>
 </article>
-<article class="card" id="cve-2026-35429">
-  <span class="pin" aria-hidden="true"></span>
-  <span class="card-index" aria-hidden="true">06</span>
-  <div class="card-meta">
-    <span class="vendor">Microsoft</span>
-    <span>UI misrepresentation</span>
-    <time datetime="2026-05-12">May 12, 2026</time>
+  
+  <article class="catcard" id="cve-2026-35429">
+  <p class="catcard-call" aria-label="Call number CVE-2026-35429"><span>CVE</span><span>2026</span><span>35429</span></p>
+  <div class="catcard-body">
+    <p class="catcard-main">Microsoft.</p>
+    <h2>UI misrepresentation and network spoofing in Edge for Android.</h2>
+    <p class="catcard-imprint">Microsoft Edge for Android, <time datetime="2026-05-12">12 May 2026</time>.</p>
+    <p class="catcard-summary">A user-interface misrepresentation issue in Edge for Android could allow an unauthenticated remote attacker to perform spoofing.</p>
+    <p class="catcard-tracings">1. UI misrepresentation. 2. Microsoft Edge for Android.</p>
+    <p class="catcard-links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-35429" rel="noreferrer">CVE record&nbsp;↗</a><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-35429" rel="noreferrer">Vendor advisory&nbsp;↗</a></p>
   </div>
-  <h3>UI misrepresentation and network spoofing in Edge for Android</h3>
-  <p>A user-interface misrepresentation issue in Edge for Android could allow an unauthenticated remote attacker to perform spoofing.</p>
-  <div class="card-links">
-    <a class="pill pill-cve" href="https://www.cve.org/CVERecord?id=CVE-2026-35429" target="_blank" rel="noreferrer">CVE-2026-35429 <span aria-hidden="true">↗</span></a>
-    <a class="pill" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-35429" target="_blank" rel="noreferrer">Vendor note <span aria-hidden="true">↗</span></a>
-  </div>
+  <span class="catcard-hole" aria-hidden="true"></span>
 </article>
-<article class="card" id="cve-2026-33119">
-  <span class="pin" aria-hidden="true"></span>
-  <span class="card-index" aria-hidden="true">07</span>
-  <div class="card-meta">
-    <span class="vendor">Microsoft</span>
-    <span>UI misrepresentation</span>
-    <time datetime="2026-04-10">Apr 10, 2026</time>
+  
+  <article class="catcard" id="cve-2026-33119">
+  <p class="catcard-call" aria-label="Call number CVE-2026-33119"><span>CVE</span><span>2026</span><span>33119</span></p>
+  <div class="catcard-body">
+    <p class="catcard-main">Microsoft.</p>
+    <h2>UI misrepresentation and network spoofing in Edge for Android.</h2>
+    <p class="catcard-imprint">Microsoft Edge for Android, <time datetime="2026-04-10">10 Apr 2026</time>.</p>
+    <p class="catcard-summary">A user-interface misrepresentation issue in Edge for Android could allow an unauthenticated remote attacker to perform spoofing.</p>
+    <p class="catcard-tracings">1. UI misrepresentation. 2. Microsoft Edge for Android.</p>
+    <p class="catcard-links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-33119" rel="noreferrer">CVE record&nbsp;↗</a><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-33119" rel="noreferrer">Vendor advisory&nbsp;↗</a></p>
   </div>
-  <h3>UI misrepresentation and network spoofing in Edge for Android</h3>
-  <p>A user-interface misrepresentation issue in Edge for Android could allow an unauthenticated remote attacker to perform spoofing.</p>
-  <div class="card-links">
-    <a class="pill pill-cve" href="https://www.cve.org/CVERecord?id=CVE-2026-33119" target="_blank" rel="noreferrer">CVE-2026-33119 <span aria-hidden="true">↗</span></a>
-    <a class="pill" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-33119" target="_blank" rel="noreferrer">Vendor note <span aria-hidden="true">↗</span></a>
-  </div>
+  <span class="catcard-hole" aria-hidden="true"></span>
 </article>
-
-  </div>
-  <p class="section-footnote">Responsibly disclosed. Linked to public CVE and vendor records.</p>
+  
 </section>
 </main>
-    <footer class="site-footer">
-      <img class="footer-magnolia" src="/security/assets/images/editorial/magnolia-branch.svg" width="420" height="470" alt="" aria-hidden="true" loading="lazy">
-      <div class="shell footer-grid">
-        <div>
-          <a class="footer-brand" href="/security/">Jody Ritonga<span>.</span></a>
-          <p>Stay curious. Look a little closer.</p>
+    <footer class="colophon">
+      <div class="frame colophon-inner">
+        <div class="colophon-sign">
+          <a class="brand" href="/security/">Jody Ritonga</a>
+          <p>Independent security research.<br>Tangerang, Indonesia.</p>
         </div>
-        <div class="footer-links">
-          <a href="mailto:jodyritonga@gmail.com">Email</a>
-          <a href="https://github.com/jodyritonga" target="_blank" rel="noreferrer">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/jodyritonga" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <div class="colophon-note">
+          <h2>Colophon</h2>
+          <p>Set in EB Garamond, Georg Duffner’s revival of Claude Garamont’s sixteenth-century type, with IBM Plex Mono for the catalogue cards. Both are served from this site. Built by a small Ruby script and published on GitHub Pages, with no trackers and no third-party requests.</p>
         </div>
-        <div class="footer-meta">Tangerang, Indonesia<br>© 2026 Jody Ritonga</div>
+        <ul class="colophon-links">
+          <li><a href="mailto:jodyritonga@gmail.com">jodyritonga@gmail.com</a></li>
+          <li><a href="https://github.com/jodyritonga" rel="noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/jodyritonga" rel="noreferrer">LinkedIn</a></li>
+          <li><a href="/security/feed.xml">RSS</a></li>
+          <li class="colophon-year">© 2026</li>
+        </ul>
       </div>
     </footer>
   </body>
