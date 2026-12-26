@@ -1,6 +1,7 @@
 [
   {
     "id": "CVE-2026-141706",
+    "reported": "2026-11-15",
     "date": "2026-12-01",
     "vendor": "Google",
     "browser": "Chrome",
@@ -8,6 +9,7 @@
     "android": false,
     "part": "engine",
     "kind": "data",
+    "component": "Skia",
     "class": "Information leak",
     "title": "A web page could read images from other sites",
     "summary": "Drawing through a filter on a 2D canvas could write another site’s image into a copy that Chrome still treated as safe to read. That included images meant only for a user who was signed in.",
@@ -20,6 +22,7 @@
   },
   {
     "id": "CVE-2026-113204",
+    "reported": "2026-08-09",
     "date": "2026-10-20",
     "vendor": "Google",
     "browser": "Chrome",
@@ -27,6 +30,7 @@
     "android": true,
     "part": "address",
     "kind": "spoofing",
+    "component": "Trusted Web Activities",
     "class": "UI misrepresentation",
     "title": "The address bar stayed hidden after another site took over",
     "summary": "Some Android apps show their own website full screen, with no address bar, once Chrome has checked that the site belongs to the app. When a page from a different site took over, the bar stayed hidden, so a fake sign-in looked like part of the app.",
@@ -39,6 +43,7 @@
   },
   {
     "id": "CVE-2026-102312",
+    "reported": "2026-08-24",
     "date": "2026-09-29",
     "vendor": "Google",
     "browser": "Chrome",
@@ -46,6 +51,7 @@
     "android": true,
     "part": "address",
     "kind": "spoofing",
+    "component": "Omnibox",
     "class": "UI misrepresentation",
     "title": "The address bar showed the wrong part of the address",
     "summary": "In a Custom Tab, Chrome reused the previous page’s scroll position. With a long enough address, the end of it, which names the real site, stayed out of view with no sign that anything was cut off.",
@@ -58,6 +64,7 @@
   },
   {
     "id": "CVE-2026-95321",
+    "reported": "2026-08-13",
     "date": "2026-09-22",
     "vendor": "Google",
     "browser": "Chrome",
@@ -65,6 +72,7 @@
     "android": true,
     "part": "interface",
     "kind": "spoofing",
+    "component": "Payments",
     "class": "UI misrepresentation",
     "title": "The payment sheet left out the card’s last digits",
     "summary": "Chrome’s payment confirmation cut long card names short without showing it. The last four digits could disappear, so two cards of the same type looked identical.",
@@ -77,6 +85,7 @@
   },
   {
     "id": "CVE-2026-91717",
+    "reported": "2026-08-20",
     "date": "2026-09-15",
     "vendor": "Google",
     "browser": "Chrome",
@@ -84,6 +93,7 @@
     "android": true,
     "part": "files",
     "kind": "data",
+    "component": "Android",
     "class": "Missing authorization",
     "title": "An installed app could make Chrome upload its private files",
     "summary": "Chrome’s share feature for web apps opened any file an app pointed to, without checking that the app was allowed to read it. An app with no permissions could name one of Chrome’s own files and have it sent to a website the attacker controls.",
@@ -103,6 +113,7 @@
     "android": false,
     "part": "engine",
     "kind": "data",
+    "component": "WebKit",
     "class": "Permissions issue",
     "title": "Visiting a website could leak sensitive data",
     "summary": "A permissions issue in WebKit, the engine behind Safari, fixed with additional restrictions. Apple hasn’t published more detail.",
@@ -120,6 +131,7 @@
   },
   {
     "id": "CVE-2026-12323",
+    "reported": "2026-04-26",
     "date": "2026-06-16",
     "vendor": "Mozilla",
     "browser": "Firefox",
@@ -127,6 +139,7 @@
     "android": true,
     "part": "interface",
     "kind": "spoofing",
+    "component": "DOM: Core & HTML",
     "class": "Spoofing",
     "title": "The Paste button stayed up after the page changed",
     "summary": "A page could ask to read the clipboard, then send the user to a different site. The Paste button stayed on screen, and tapping it gave the clipboard to the first page.",

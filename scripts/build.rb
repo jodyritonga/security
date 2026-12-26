@@ -4,8 +4,8 @@ require "cgi"
 require "erb"
 require "fileutils"
 require "json"
+require "date"
 require "time"
-require_relative "phone_drawing"
 
 ROOT = File.expand_path("..", __dir__)
 BASE_PATH = "/security"
@@ -127,7 +127,8 @@ class SiteBuilder
         <div class="record-main">
           <h2>#{h(discovery.fetch("title"))}</h2>
           <p>#{h(discovery.fetch("summary"))}</p>
-          <p class="record-facts"><span>Fixed in #{h(discovery.fetch("fixed"))}</span>#{also ? "<span>Shared credit with #{h(sentence_list(also))}</span>" : ""}</p>
+          <dl class="specs">#{specs(discovery)}</dl>
+          #{also ? "<p class=\"dim\">Shared credit with #{h(sentence_list(also))}</p>" : ""}
           <p class="links">#{record_links(discovery)}</p>
         </div>
       </article>
@@ -138,13 +139,43 @@ class SiteBuilder
     PARTS.map { |part| part.merge(records: @discoveries.select { |d| d.fetch("part") == part.fetch(:key) }) }
   end
 
-  def phone_drawing
-    PhoneDrawing.render(parts.map { |part| part.merge(count: part.fetch(:records).length) })
+  # A render of the phone: whole, apart, or one of the PARTS keys lit up.
+  def still(name, extra = "")
+    %(<img src="#{base("/assets/phone/#{name}.avif")}" alt="" width="1600" height="1600" decoding="async" #{extra}>)
   end
 
-  # A count drawn as one cell per CVE.
-  def cells(count)
-    @discoveries.each_index.map { |i| i < count ? '<i class="on"></i>' : "<i></i>" }.join
+  def days_to_release(discovery)
+    return unless discovery["reported"]
+
+    (Date.parse(discovery.fetch("date")) - Date.parse(discovery.fetch("reported"))).to_i
+  end
+
+  # The log runs over whole months, from the first report to the last release.
+  def log_range
+    dates = @discoveries.flat_map { |d| [d["reported"], d.fetch("date")] }.compact.map { |d| Date.parse(d) }
+    first = Date.new(dates.min.year, dates.min.month, 1)
+    [first, Date.new(dates.max.year, dates.max.month, 1) >> 1]
+  end
+
+  def log_at(date)
+    first, last = log_range
+    ((Date.parse(date.to_s) - first).to_f / (last - first).to_f * 100).round(2)
+  end
+
+  def log_months
+    first, last = log_range
+    months = []
+    while first < last
+      months << [first.strftime("%b"), log_at(first)]
+      first >>= 1
+    end
+    months
+  end
+
+  def specs(discovery)
+    days = days_to_release(discovery)
+    rows = [["Component", discovery["component"]], ["Bug class", discovery["class"]], ["Fixed in", discovery["fixed"]], ["Report to release", days && "#{days} days"]]
+    rows.select(&:last).map { |k, v| "<div><dt>#{h(k)}</dt><dd>#{h(v)}</dd></div>" }.join
   end
 
   def high_count

@@ -14,6 +14,8 @@ ruby scripts/build.rb
 | --- | --- |
 | `id`, `cve_url` | The CVE number and its cve.org link |
 | `date` | Day the vendor published the advisory |
+| `reported` | Optional: day of the report, only if the vendor publishes it. Drives the report-to-release chart |
+| `component` | Optional: the affected component, as the vendor names it |
 | `vendor`, `browser`, `product` | For example `Google`, `Chrome`, `Chrome for Android`. `browser` drives the counts and filters |
 | `android` | `true` if the bug is on Android. Drives the Android count and filter |
 | `part` | `address`, `interface`, `engine` or `files` |
@@ -39,13 +41,13 @@ Open `http://127.0.0.1:8000/security/`.
 
 ## Design
 
-An engineering drawing in one ink on black. The home page opens with a phone taken apart into the layers where the bugs were, and each layer is numbered and listed underneath like the parts list on a technical drawing.
+One phone, one idea at a time. The phone stays still beside the text, opens during the first screen of scrolling, and then lights up the layer being read about.
 
-- **Colour:** `#ededea` on `#0b0b0b`, with greys for detail. Red `#ff5b45` is reserved for what was hidden from the user and for High ratings.
-- **Type:** Geist Mono, self-hosted in `assets/fonts/` under the SIL Open Font License. The site makes no third-party requests.
-- **The phone** is inline SVG built by `scripts/phone_drawing.rb`. Each layer is drawn flat and laid down with one matrix, so adding detail means adding shapes in a 300 by 620 space. The slider sets `--s`, how far apart the layers are.
-- **The address window** is a simplified version of CVE-2026-102312: a 20-character window over a 36-character address.
-- **Without JavaScript** the phone is shown taken apart and the CVE list is complete. With reduced motion on, the opening animation is skipped.
+- **The phone** is pre-rendered in `assets/phone` (about 0.8 MB in total): 30 numbered frames for the opening, plus the stills `whole`, `apart`, and one per layer in `PARTS`. Every screen size uses the same square pictures. All frames are decoded before they are needed, so scrolling only copies pictures that are already in memory.
+- **The 3D source** is not in this repository. It lives in `/Users/jody/Sites/security-render`: `scene.js` is the model, `shots.js` the camera. To render again: `node phone.mjs <site>/assets/phone`.
+- **Colour:** `#f2f2f0` on pure black. Red `#ff5b45` is reserved for what was hidden from the user and for High ratings.
+- **Type:** Inter, with Geist Mono for CVE numbers and addresses. Both are self-hosted in `assets/fonts/` under the SIL Open Font License. The site makes no third-party requests.
+- **Fallbacks:** without JavaScript the phone is shown whole and all text is there. With reduced motion on, it switches from whole to apart without the frames in between.
 
 To redraw the social card, save the output of `ruby scripts/build.rb card` as `_card.html` in the repository root, open it through the preview server at 1200 by 630, take a screenshot into `assets/images/social-card.png`, and delete `_card.html`.
 

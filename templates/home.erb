@@ -1,43 +1,55 @@
-<section class="hero">
-  <div class="wrap hero-in">
-    <div class="hero-copy">
-      <h1>Jody Ritonga</h1>
-      <p class="lede">I take Android and browsers apart to find where they can be fooled.</p>
-      <p class="dim">Independent security researcher in Tangerang, Indonesia.</p>
-      <p class="actions"><a href="<%= base('/discoveries/') %>"><%= @discoveries.length %> public CVEs</a><a href="mailto:jodyritonga@gmail.com">Email me</a></p>
+<div class="stage" data-stage data-frames="<%= base('/assets/phone/') %>">
+  <div class="figure">
+    <div class="phone" aria-hidden="true">
+      <%= still('whole', 'fetchpriority="high" data-still="whole"') %>
+      <canvas width="1000" height="1000" data-canvas></canvas>
+      <%= still('apart', 'data-still="apart"') %>
+      <% parts.each do |part| %><%= still(part.fetch(:key), %(data-still="#{part.fetch(:key)}")) %><% end %>
     </div>
-    <div class="view" data-view>
-      <%= phone_drawing %>
-      <label class="slider" data-spread hidden><span>Assembled</span><input type="range" min="0" max="100" value="100" aria-label="Take the phone apart"><span>Apart</span></label>
-    </div>
+    <ol class="labels">
+      <% parts.each do |part| %><li class="at-<%= part.fetch(:key) %>"><a href="#part-<%= part.fetch(:key) %>"><%= h(part.fetch(:name)) %></a></li><% end %>
+    </ol>
   </div>
-</section>
 
-<section class="wrap band">
-  <h2>Where the bugs were</h2>
-  <ol class="parts">
-    <% parts.each_with_index do |part, i| %>
-    <li id="part-<%= part.fetch(:key) %>">
-      <span class="part-no" aria-hidden="true"><%= i + 1 %></span>
-      <div class="part-name"><h3><%= h(part.fetch(:name)) %></h3><p class="dim"><%= h(part.fetch(:problem)) %></p></div>
+  <div class="steps-film">
+    <section class="step first" data-step="">
+      <h1>Jody<br>Ritonga</h1>
+      <p class="lede">I take Android and browsers apart to find where they can be fooled.</p>
+      <p class="actions"><a href="<%= base('/discoveries/') %>"><%= @discoveries.length %> public CVEs</a><a href="mailto:jodyritonga@gmail.com">Email me</a></p>
+    </section>
+    <% parts.each do |part| %>
+    <section class="step" id="part-<%= part.fetch(:key) %>" data-step="<%= part.fetch(:key) %>">
+      <h2><%= h(part.fetch(:name)) %></h2>
+      <p class="dim"><%= h(part.fetch(:problem)) %></p>
       <ul>
         <% part.fetch(:records).each do |d| %>
-        <li><a href="<%= base('/discoveries/') %>#<%= record_anchor(d) %>"><span class="id"><%= h(d.fetch('id')) %></span><span class="what"><%= h(d.fetch('title')) %></span></a></li>
+        <li><a href="<%= base('/discoveries/') %>#<%= record_anchor(d) %>"><%= h(d.fetch('title')) %><span class="id"><%= h(d.fetch('id')) %></span></a></li>
         <% end %>
       </ul>
-    </li>
+    </section>
     <% end %>
-  </ol>
+  </div>
+</div>
+
+<section class="wrap band">
+  <div class="split">
+    <h2>Mostly Android</h2>
+    <p>Eight of my ten CVEs are on Android, in Chrome, Edge and Firefox. Beyond browsers, I look at how Android apps trust each other: intents, deep links, content providers, WebViews and shared files.</p>
+  </div>
+  <dl class="thirds">
+    <div><dt>On Android</dt><dd><b><%= android_count %></b> of <%= @discoveries.length %></dd></div>
+    <div><dt>Spoofing bugs</dt><dd><b><%= spoofing_count %></b> of <%= @discoveries.length %></dd></div>
+    <div><dt>Rated High by Chromium</dt><dd><b><%= high_count %></b> of <%= @discoveries.length %></dd></div>
+  </dl>
 </section>
 
 <section class="wrap band">
   <div class="split">
     <h2>What you see is a window</h2>
-    <p>On a phone, a long address doesn’t fit. In <a href="<%= base('/discoveries/') %>#cve-2026-102312">CVE-2026-102312</a>, Chrome for Android kept the window over the front and left out the end, which is the part that says whose site it is. Slide it.</p>
+    <p>On a phone, a long address doesn’t fit. In <a href="<%= base('/discoveries/') %>#cve-2026-102312">CVE-2026-102312</a>, Chrome for Android left out the end, which is the part that says whose site it is. Slide the window to see it.</p>
   </div>
   <div class="gauge" data-gauge>
     <div class="track">
-      <span class="ghost" aria-hidden="true"></span>
       <span class="full" aria-hidden="true">login.mybank.example<b>.id-44.evil.test</b></span>
       <span class="frame" aria-hidden="true"></span>
       <input type="range" min="0" max="16" value="0" step="1" aria-label="Move the window along the address" aria-valuetext="Shows login.mybank.example">
@@ -46,15 +58,22 @@
   </div>
 </section>
 
-<section class="wrap band split">
-  <div class="counts">
-    <p><span>On Android</span><span class="cells" aria-hidden="true"><%= cells(android_count) %></span><b><%= android_count %></b></p>
-    <p><span>Spoofing</span><span class="cells" aria-hidden="true"><%= cells(spoofing_count) %></span><b><%= spoofing_count %></b></p>
-    <p><span>Rated High</span><span class="cells" aria-hidden="true"><%= cells(high_count) %></span><b><%= high_count %></b></p>
+<section class="wrap band">
+  <% days = @discoveries.map { |d| days_to_release(d) }.compact -%>
+  <div class="split">
+    <h2>Report to release</h2>
+    <p>The fastest fix shipped <%= days.min %> days after I reported it, the slowest <%= days.max %>. Microsoft and Apple don’t publish report dates, so those show the release only. Red bugs were rated High.</p>
   </div>
-  <div>
-    <h2>Mostly Android</h2>
-    <p><%= number_word(android_count).capitalize %> of my <%= number_word(@discoveries.length) %> CVEs are on Android, in Chrome, Edge and Firefox. Beyond browsers, I look at how Android apps trust each other: intents, deep links, content providers, WebViews and shared files.</p>
-    <p class="actions"><a href="<%= base('/discoveries/') %>?show=android">Android CVEs</a><a href="<%= base('/method/') %>">How I work</a></p>
+  <div class="log">
+    <div class="log-axis" aria-hidden="true"><% log_months.each do |name, x| %><span style="left:<%= x %>%"><%= name %></span><% end %></div>
+    <ol>
+      <% @discoveries.each do |d| %>
+      <% x = log_at(d['reported'] || d.fetch('date')); w = (log_at(d.fetch('date')) - x).round(2); n = days_to_release(d) -%>
+      <li><a href="<%= base('/discoveries/') %>#<%= record_anchor(d) %>">
+        <span class="id"><%= h(d.fetch('id')) %></span>
+        <span class="log-row"><i class="<%= d['rating'] == 'High' ? 'high' : '' %><%= n ? '' : ' point' %>" style="left:<%= x %>%;width:<%= w %>%"></i><em style="<%= x + w > 82 ? "right:#{(100 - x).round(2)}%" : "left:#{(x + w).round(2)}%" %>"><%= n ? "#{n} days" : h(Time.parse(d.fetch('date')).strftime('%-d %b')) %></em></span>
+      </a></li>
+      <% end %>
+    </ol>
   </div>
 </section>

@@ -7,7 +7,7 @@
     <meta name="description" content="Every public CVE credited to Jody Ritonga, newest first, with what went wrong and where it was fixed.">
     <meta name="author" content="Jody Ritonga">
     <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#0b0b0b">
+    <meta name="theme-color" content="#000000">
     <link rel="icon" type="image/svg+xml" href="/security/assets/images/favicon.svg">
     <link rel="canonical" href="https://jodyritonga.github.io/security/discoveries/">
     <link rel="alternate" type="application/rss+xml" title="Jody Ritonga — Security Research" href="/security/feed.xml">
@@ -16,12 +16,13 @@
     <meta property="og:description" content="Every public CVE credited to Jody Ritonga, newest first, with what went wrong and where it was fixed.">
     <meta property="og:url" content="https://jodyritonga.github.io/security/discoveries/">
     <meta property="og:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
-    <meta property="og:image:alt" content="Jody Ritonga, Android and browser security research. A technical line drawing of a phone taken apart into layers.">
+    <meta property="og:image:alt" content="Jody Ritonga, Android and browser security research. A phone taken apart into four layers, with the hidden end of its address bar in red.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
     <meta name="twitter:title" content="CVEs — Jody Ritonga">
     <meta name="twitter:description" content="Every public CVE credited to Jody Ritonga, newest first, with what went wrong and where it was fixed.">
     <link rel="preload" href="/security/assets/fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/security/assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/security/assets/css/site.css">
     <script defer src="/security/assets/js/site.js"></script>
   </head>
@@ -40,10 +41,10 @@
     <main id="content"><header class="page-head">
   <div class="wrap head-in">
     <div>
-      <h1>10 public CVEs</h1>
+      <h1>10 public <span class="as-is">CVEs</span></h1>
       <p class="lede">Eight are on Android. Seven are spoofing bugs, where a browser showed people something that wasn’t true. Reports that aren’t public yet stay off this page.</p>
     </div>
-    <svg class="phone solo" viewBox="360 -262 520 260" aria-hidden="true"><g class="layer"><g transform="matrix(0.8 0.42 -0.86 0.4 533 -248)"><path class="h" d="M288 38h132a29 29 0 0 1 0 58H288z"/><text class="th" x="294" y="74" font-size="20">.evil.test</text></g><g transform="translate(0 9)"><g transform="matrix(0.8 0.42 -0.86 0.4 533 -248)"><rect class="o" x="12" y="38" width="276" height="58" rx="29"/></g></g><path class="e" d="M474.1 -203.8v9M716.6 -112.6v9"/><g transform="matrix(0.8 0.42 -0.86 0.4 533 -248)"><rect class="o" x="12" y="38" width="276" height="58" rx="29"/><rect class="k" x="30" y="63" width="15" height="12" rx="2"/><path class="s" d="M33 63v-4a4.5 4.5 0 0 1 9 0v4"/><text class="t" x="58" y="74" font-size="20">mybank.example</text></g></g></svg>
+    <img src="/security/assets/phone/address.avif" alt="" width="1600" height="1600" decoding="async" fetchpriority="high">
   </div>
 </header>
 
@@ -74,7 +75,8 @@
   <div class="record-main">
     <h2>A web page could read images from other sites</h2>
     <p>Drawing through a filter on a 2D canvas could write another site’s image into a copy that Chrome still treated as safe to read. That included images meant only for a user who was signed in.</p>
-    <p class="record-facts"><span>Fixed in Chrome 158.0.8127.107</span></p>
+    <dl class="specs"><div><dt>Component</dt><dd>Skia</dd></div><div><dt>Bug class</dt><dd>Information leak</dd></div><div><dt>Fixed in</dt><dd>Chrome 158.0.8127.107</dd></div><div><dt>Report to release</dt><dd>16 days</dd></div></dl>
+    
     <p class="links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-141706" rel="noreferrer">CVE record<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html" rel="noreferrer">Google advisory<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a href="https://issues.chromium.org/issues/586036793" rel="noreferrer">Bug report<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p>
   </div>
 </article>
@@ -89,7 +91,8 @@
   <div class="record-main">
     <h2>The address bar stayed hidden after another site took over</h2>
     <p>Some Android apps show their own website full screen, with no address bar, once Chrome has checked that the site belongs to the app. When a page from a different site took over, the bar stayed hidden, so a fake sign-in looked like part of the app.</p>
-    <p class="record-facts"><span>Fixed in Chrome 156.0.8078.47</span></p>
+    <dl class="specs"><div><dt>Component</dt><dd>Trusted Web Activities</dd></div><div><dt>Bug class</dt><dd>UI misrepresentation</dd></div><div><dt>Fixed in</dt><dd>Chrome 156.0.8078.47</dd></div><div><dt>Report to release</dt><dd>72 days</dd></div></dl>
+    
     <p class="links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-113204" rel="noreferrer">CVE record<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a href="https://chromereleases.googleblog.com/2026/10/stable-channel-update-for-desktop_02018666648.html" rel="noreferrer">Google advisory<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a href="https://issues.chromium.org/issues/544328873" rel="noreferrer">Bug report<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p>
   </div>
 </article>
@@ -104,7 +107,8 @@
   <div class="record-main">
     <h2>The address bar showed the wrong part of the address</h2>
     <p>In a Custom Tab, Chrome reused the previous page’s scroll position. With a long enough address, the end of it, which names the real site, stayed out of view with no sign that anything was cut off.</p>
-    <p class="record-facts"><span>Fixed in Chrome 154.0.8037.92</span></p>
+    <dl class="specs"><div><dt>Component</dt><dd>Omnibox</dd></div><div><dt>Bug class</dt><dd>UI misrepresentation</dd></div><div><dt>Fixed in</dt><dd>Chrome 154.0.8037.92</dd></div><div><dt>Report to release</dt><dd>36 days</dd></div></dl>
+    
     <p class="links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-102312" rel="noreferrer">CVE record<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a href="https://chromereleases.googleblog.com/2026/09/stable-channel-update-for-desktop_01807488085.html" rel="noreferrer">Google advisory<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a href="https://issues.chromium.org/issues/551668264" rel="noreferrer">Bug report<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p>
   </div>
 </article>
@@ -119,7 +123,8 @@
   <div class="record-main">
     <h2>The payment sheet left out the card’s last digits</h2>
     <p>Chrome’s payment confirmation cut long card names short without showing it. The last four digits could disappear, so two cards of the same type looked identical.</p>
-    <p class="record-facts"><span>Fixed in Chrome 154.0.8037.57</span></p>
+    <dl class="specs"><div><dt>Component</dt><dd>Payments</dd></div><div><dt>Bug class</dt><dd>UI misrepresentation</dd></div><div><dt>Fixed in</dt><dd>Chrome 154.0.8037.57</dd></div><div><dt>Report to release</dt><dd>40 days</dd></div></dl>
+    
     <p class="links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-95321" rel="noreferrer">CVE record<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a href="https://chromereleases.googleblog.com/2026/09/stable-channel-update-for-desktop_0856730748.html" rel="noreferrer">Google advisory<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a href="https://issues.chromium.org/issues/545879261" rel="noreferrer">Bug report<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p>
   </div>
 </article>
@@ -134,7 +139,8 @@
   <div class="record-main">
     <h2>An installed app could make Chrome upload its private files</h2>
     <p>Chrome’s share feature for web apps opened any file an app pointed to, without checking that the app was allowed to read it. An app with no permissions could name one of Chrome’s own files and have it sent to a website the attacker controls.</p>
-    <p class="record-facts"><span>Fixed in Chrome 153.0.8010.47</span></p>
+    <dl class="specs"><div><dt>Component</dt><dd>Android</dd></div><div><dt>Bug class</dt><dd>Missing authorization</dd></div><div><dt>Fixed in</dt><dd>Chrome 153.0.8010.47</dd></div><div><dt>Report to release</dt><dd>26 days</dd></div></dl>
+    
     <p class="links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-91717" rel="noreferrer">CVE record<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a href="https://chromereleases.googleblog.com/2026/09/stable-channel-update-for-desktop_0541751186.html" rel="noreferrer">Google advisory<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a href="https://issues.chromium.org/issues/549225472" rel="noreferrer">Bug report<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p>
   </div>
 </article>
@@ -149,7 +155,8 @@
   <div class="record-main">
     <h2>Visiting a website could leak sensitive data</h2>
     <p>A permissions issue in WebKit, the engine behind Safari, fixed with additional restrictions. Apple hasn’t published more detail.</p>
-    <p class="record-facts"><span>Fixed in Safari, iOS, iPadOS and macOS 26.5.2</span></p>
+    <dl class="specs"><div><dt>Component</dt><dd>WebKit</dd></div><div><dt>Bug class</dt><dd>Permissions issue</dd></div><div><dt>Fixed in</dt><dd>Safari, iOS, iPadOS and macOS 26.5.2</dd></div></dl>
+    
     <p class="links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-43713" rel="noreferrer">CVE record<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a href="https://support.apple.com/en-us/127685" rel="noreferrer">Apple advisory<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a href="https://webkitgtk.org/security/WSA-2026-0004.html" rel="noreferrer">WebKitGTK advisory<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p>
   </div>
 </article>
@@ -164,7 +171,8 @@
   <div class="record-main">
     <h2>The Paste button stayed up after the page changed</h2>
     <p>A page could ask to read the clipboard, then send the user to a different site. The Paste button stayed on screen, and tapping it gave the clipboard to the first page.</p>
-    <p class="record-facts"><span>Fixed in Firefox 152</span></p>
+    <dl class="specs"><div><dt>Component</dt><dd>DOM: Core &amp; HTML</dd></div><div><dt>Bug class</dt><dd>Spoofing</dd></div><div><dt>Fixed in</dt><dd>Firefox 152</dd></div><div><dt>Report to release</dt><dd>51 days</dd></div></dl>
+    
     <p class="links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-12323" rel="noreferrer">CVE record<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a href="https://www.mozilla.org/security/advisories/mfsa2026-57/" rel="noreferrer">Mozilla advisory<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2035027" rel="noreferrer">Bug report<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p>
   </div>
 </article>
@@ -179,7 +187,8 @@
   <div class="record-main">
     <h2>Edge showed the wrong part of some domains</h2>
     <p>When Edge shortened a domain with right-to-left characters, the address bar displayed the wrong part of it.</p>
-    <p class="record-facts"><span>Fixed in Edge 148.0.3967.55</span><span>Shared credit with Barath Stalin K</span></p>
+    <dl class="specs"><div><dt>Bug class</dt><dd>UI misrepresentation</dd></div><div><dt>Fixed in</dt><dd>Edge 148.0.3967.55</dd></div></dl>
+    <p class="dim">Shared credit with Barath Stalin K</p>
     <p class="links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-40416" rel="noreferrer">CVE record<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-40416" rel="noreferrer">Microsoft advisory<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p>
   </div>
 </article>
@@ -194,7 +203,8 @@
   <div class="record-main">
     <h2>Spoofing in Edge for Android</h2>
     <p>A malicious website could make Edge misrepresent important information in its own interface. Microsoft hasn’t published more detail.</p>
-    <p class="record-facts"><span>Fixed in Edge 148.0.3967.55</span><span>Shared credit with Alfaz Hossain, Riski Muhammad Ivan and Rifat Abdul Manaf</span></p>
+    <dl class="specs"><div><dt>Bug class</dt><dd>UI misrepresentation</dd></div><div><dt>Fixed in</dt><dd>Edge 148.0.3967.55</dd></div></dl>
+    <p class="dim">Shared credit with Alfaz Hossain, Riski Muhammad Ivan and Rifat Abdul Manaf</p>
     <p class="links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-35429" rel="noreferrer">CVE record<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-35429" rel="noreferrer">Microsoft advisory<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p>
   </div>
 </article>
@@ -209,7 +219,8 @@
   <div class="record-main">
     <h2>An earlier spoofing bug in Edge for Android</h2>
     <p>Another case where Edge could misrepresent important information in its own interface. Microsoft hasn’t published more detail.</p>
-    <p class="record-facts"><span>Fixed in Edge 147.0.3912.60</span><span>Shared credit with Renwa</span></p>
+    <dl class="specs"><div><dt>Bug class</dt><dd>UI misrepresentation</dd></div><div><dt>Fixed in</dt><dd>Edge 147.0.3912.60</dd></div></dl>
+    <p class="dim">Shared credit with Renwa</p>
     <p class="links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-33119" rel="noreferrer">CVE record<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-33119" rel="noreferrer">Microsoft advisory<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p>
   </div>
 </article>

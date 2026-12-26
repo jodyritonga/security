@@ -7,7 +7,7 @@
     <meta name="description" content="Jody Ritonga is an independent security researcher in Tangerang, Indonesia, working on Android and browser security. Ten public CVEs.">
     <meta name="author" content="Jody Ritonga">
     <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#0b0b0b">
+    <meta name="theme-color" content="#000000">
     <link rel="icon" type="image/svg+xml" href="/security/assets/images/favicon.svg">
     <link rel="canonical" href="https://jodyritonga.github.io/security/">
     <link rel="alternate" type="application/rss+xml" title="Jody Ritonga — Security Research" href="/security/feed.xml">
@@ -16,12 +16,13 @@
     <meta property="og:description" content="Jody Ritonga is an independent security researcher in Tangerang, Indonesia, working on Android and browser security. Ten public CVEs.">
     <meta property="og:url" content="https://jodyritonga.github.io/security/">
     <meta property="og:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
-    <meta property="og:image:alt" content="Jody Ritonga, Android and browser security research. A technical line drawing of a phone taken apart into layers.">
+    <meta property="og:image:alt" content="Jody Ritonga, Android and browser security research. A phone taken apart into four layers, with the hidden end of its address bar in red.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
     <meta name="twitter:title" content="Jody Ritonga — Security Research">
     <meta name="twitter:description" content="Jody Ritonga is an independent security researcher in Tangerang, Indonesia, working on Android and browser security. Ten public CVEs.">
     <link rel="preload" href="/security/assets/fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/security/assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/security/assets/css/site.css">
     <script defer src="/security/assets/js/site.js"></script>
   </head>
@@ -37,100 +38,100 @@
         </nav>
       </div>
     </header>
-    <main id="content"><section class="hero">
-  <div class="wrap hero-in">
-    <div class="hero-copy">
-      <h1>Jody Ritonga</h1>
-      <p class="lede">I take Android and browsers apart to find where they can be fooled.</p>
-      <p class="dim">Independent security researcher in Tangerang, Indonesia.</p>
-      <p class="actions"><a href="/security/discoveries/">10 public CVEs</a><a href="mailto:jodyritonga@gmail.com">Email me</a></p>
+    <main id="content"><div class="stage" data-stage data-frames="/security/assets/phone/">
+  <div class="figure">
+    <div class="phone" aria-hidden="true">
+      <img src="/security/assets/phone/whole.avif" alt="" width="1600" height="1600" decoding="async" fetchpriority="high" data-still="whole">
+      <canvas width="1000" height="1000" data-canvas></canvas>
+      <img src="/security/assets/phone/apart.avif" alt="" width="1600" height="1600" decoding="async" data-still="apart">
+      <img src="/security/assets/phone/address.avif" alt="" width="1600" height="1600" decoding="async" data-still="address"><img src="/security/assets/phone/interface.avif" alt="" width="1600" height="1600" decoding="async" data-still="interface"><img src="/security/assets/phone/engine.avif" alt="" width="1600" height="1600" decoding="async" data-still="engine"><img src="/security/assets/phone/files.avif" alt="" width="1600" height="1600" decoding="async" data-still="files">
     </div>
-    <div class="view" data-view>
-      <svg class="phone" viewBox="-6 -762 1236 980" role="group" aria-label="A phone taken apart into 4 layers, with the number of CVEs found in each"><path class="axis" d="M22.2 0.7V-364.3M750.6 -122.7V-487.7M240.6 115.3V-249.7"/><g class="layer layer-files" style="--z:0"><g transform="translate(0 34)"><g transform="matrix(0.8 0.42 -0.86 0.4 533 -248)"><rect class="o" x="0" y="0" width="300" height="620" rx="46"/></g></g><path class="e" d="M22.1 1.2v34M750.7 -123.2v34"/><g transform="matrix(0.8 0.42 -0.86 0.4 533 -248)"><rect class="o" x="0" y="0" width="300" height="620" rx="46"/><rect class="d" x="9" y="9" width="282" height="602" rx="38"/><path class="s" d="M34 46h166v176h66v58H34z"/><rect class="s" x="56" y="74" width="56" height="56" rx="2"/><path class="d" d="M61 74v-5M61 130v5M68 74v-5M68 130v5M75 74v-5M75 130v5M82 74v-5M82 130v5M89 74v-5M89 130v5M96 74v-5M96 130v5M103 74v-5M103 130v5M110 74v-5M110 130v5"/><circle class="d" cx="62" cy="80" r="1.6"/><rect class="s" x="132" y="82" width="42" height="28" rx="2"/><path class="d" d="M137 82v-5M137 110v5M144 82v-5M144 110v5M151 82v-5M151 110v5M158 82v-5M158 110v5M165 82v-5M165 110v5M172 82v-5M172 110v5"/><circle class="d" cx="138" cy="88" r="1.6"/><rect class="s" x="56" y="160" width="35" height="28" rx="2"/><path class="d" d="M61 160v-5M61 188v5M68 160v-5M68 188v5M75 160v-5M75 188v5M82 160v-5M82 188v5M89 160v-5M89 188v5"/><circle class="d" cx="62" cy="166" r="1.6"/><rect class="s" x="112" y="160" width="63" height="42" rx="2"/><path class="d" d="M117 160v-5M117 202v5M124 160v-5M124 202v5M131 160v-5M131 202v5M138 160v-5M138 202v5M145 160v-5M145 202v5M152 160v-5M152 202v5M159 160v-5M159 202v5M166 160v-5M166 202v5M173 160v-5M173 202v5"/><circle class="d" cx="118" cy="166" r="1.6"/><rect class="s" x="28" y="306" width="158" height="236" rx="10"/><circle class="d" cx="106" cy="420" r="16"/><circle class="d" cx="106" cy="420" r="24"/><circle class="d" cx="106" cy="420" r="32"/><circle class="d" cx="106" cy="420" r="40"/><circle class="d" cx="106" cy="420" r="48"/><circle class="d" cx="106" cy="420" r="56"/><path class="d" d="M62 542v14h40v-14"/><rect class="s" x="200" y="306" width="72" height="250" rx="6"/><rect class="s" x="214" y="326" width="42" height="42" rx="2"/><path class="d" d="M219 326v-5M219 368v5M226 326v-5M226 368v5M233 326v-5M233 368v5M240 326v-5M240 368v5M247 326v-5M247 368v5M254 326v-5M254 368v5"/><circle class="d" cx="220" cy="332" r="1.6"/><rect class="s" x="214" y="396" width="42" height="56" rx="2"/><path class="d" d="M219 396v-5M219 452v5M226 396v-5M226 452v5M233 396v-5M233 452v5M240 396v-5M240 452v5M247 396v-5M247 452v5M254 396v-5M254 452v5"/><circle class="d" cx="220" cy="402" r="1.6"/>M214 470v18l8 10v34M221 470v23l-8 10v31M228 470v28l8 10v28M235 470v33l-8 10v25M242 470v38l8 10v22M249 470v43l-8 10v19M256 470v48l8 10v16<rect class="d" x="122" y="590" width="56" height="15" rx="7"/><circle class="d" cx="48" cy="598" r="2.6"/><circle class="d" cx="59" cy="598" r="2.6"/><circle class="d" cx="70" cy="598" r="2.6"/><circle class="d" cx="81" cy="598" r="2.6"/><circle class="d" cx="92" cy="598" r="2.6"/><circle class="d" cx="103" cy="598" r="2.6"/><circle class="d" cx="197" cy="598" r="2.6"/><circle class="d" cx="208" cy="598" r="2.6"/><circle class="d" cx="219" cy="598" r="2.6"/><circle class="d" cx="230" cy="598" r="2.6"/><circle class="d" cx="241" cy="598" r="2.6"/><circle class="d" cx="252" cy="598" r="2.6"/><circle class="s" cx="236" cy="92" r="28"/><circle class="d" cx="236" cy="92" r="20"/><circle class="d" cx="236" cy="92" r="11"/><circle class="d" cx="236" cy="92" r="4"/><circle class="s" cx="236" cy="164" r="28"/><circle class="d" cx="236" cy="164" r="20"/><circle class="d" cx="236" cy="164" r="11"/><circle class="d" cx="236" cy="164" r="4"/><circle class="d" cx="24" cy="28" r="6"/><path class="d" d="M20 28h8M24 24v8"/><circle class="d" cx="276" cy="28" r="6"/><path class="d" d="M272 28h8M276 24v8"/><circle class="d" cx="24" cy="592" r="6"/><path class="d" d="M20 592h8M24 588v8"/><circle class="d" cx="276" cy="592" r="6"/><path class="d" d="M272 592h8M276 588v8"/><circle class="d" cx="188" cy="292" r="6"/><path class="d" d="M184 292h8M188 288v8"/></g><a class="lab" href="#part-files"><path class="hit" d="M886 -150.1h330v84h-330z"/>
-<path class="lead" d="M757.6 -106.1H880"/><circle class="dot" cx="757.6" cy="-106.1" r="4"/>
-<text class="no" x="896" y="-98.1">4</text><text class="nm" x="930" y="-98.1">Files and apps</text><text class="ct" x="930" y="-68.1">1 CVE</text></a>
-</g><g class="layer layer-engine" style="--z:-190"><g transform="translate(0 6)"><g transform="matrix(0.8 0.42 -0.86 0.4 533 -248)"><rect class="o" x="0" y="0" width="300" height="620" rx="40"/></g></g><path class="e" d="M19.2 1.1v6M753.6 -123.1v6"/><g transform="matrix(0.8 0.42 -0.86 0.4 533 -248)"><rect class="o" x="0" y="0" width="300" height="620" rx="40"/><path class="s" d="M30 88h150"/><path class="d" d="M30 120h240M30 138h226M30 156h168M30 192h240M30 210h232M30 228h214M30 246h150M30 282h240M30 300h96"/><rect class="s" x="30" y="330" width="240" height="180" rx="0"/><path class="s" d="M30 420.0L31 417.3L35 406.7L39 396.7L43 387.6L47 379.8L51 373.7L55 369.2L59 366.7L63 365.9L67 366.8L71 369.1L75 372.6L79 376.9L83 381.6L87 386.5L91 391.1L95 395.2L99 398.6L103 401.2L107 402.9L111 403.8L115 404.0L119 403.8L123 403.5L127 403.3L131 403.5L135 404.4L139 406.3L143 409.3L147 413.6"/><path class="d" d="M30 470L34 489.7L38 488.7L42 487.2L46 485.2L50 482.8L54 480.1L58 477.2L62 474.3L66 471.4L70 468.8L74 466.4L78 464.5L82 463.1L86 462.2L90 462.0L94 462.4L98 463.4L102 464.9L106 466.9L110 469.4L114 472.1L118 475.0L122 477.9L126 480.8L130 483.4L134 485.7L138 487.6L142 489.0L146 489.8L150 490.0"/><rect class="p" x="150" y="426" width="12" height="12" rx="0"/><rect class="d" x="150" y="438" width="12" height="12" rx="0"/><rect class="p" x="150" y="450" width="12" height="12" rx="0"/><rect class="d" x="150" y="462" width="12" height="12" rx="0"/><rect class="p" x="150" y="474" width="12" height="12" rx="0"/><rect class="p" x="150" y="486" width="12" height="12" rx="0"/><rect class="p" x="150" y="498" width="12" height="12" rx="0"/><rect class="d" x="162" y="450" width="12" height="12" rx="0"/><rect class="p" x="162" y="462" width="12" height="12" rx="0"/><rect class="p" x="162" y="474" width="12" height="12" rx="0"/><rect class="p" x="162" y="486" width="12" height="12" rx="0"/><rect class="p" x="162" y="498" width="12" height="12" rx="0"/><rect class="p" x="174" y="474" width="12" height="12" rx="0"/><rect class="p" x="174" y="486" width="12" height="12" rx="0"/><rect class="p" x="174" y="498" width="12" height="12" rx="0"/><rect class="p" x="186" y="486" width="12" height="12" rx="0"/><rect class="p" x="186" y="498" width="12" height="12" rx="0"/><rect class="p" x="198" y="474" width="12" height="12" rx="0"/><rect class="p" x="198" y="486" width="12" height="12" rx="0"/><rect class="p" x="198" y="498" width="12" height="12" rx="0"/><rect class="p" x="210" y="462" width="12" height="12" rx="0"/><rect class="p" x="210" y="474" width="12" height="12" rx="0"/><rect class="p" x="210" y="486" width="12" height="12" rx="0"/><rect class="p" x="210" y="498" width="12" height="12" rx="0"/><rect class="p" x="222" y="426" width="12" height="12" rx="0"/><rect class="d" x="222" y="438" width="12" height="12" rx="0"/><rect class="p" x="222" y="450" width="12" height="12" rx="0"/><rect class="d" x="222" y="462" width="12" height="12" rx="0"/><rect class="p" x="222" y="474" width="12" height="12" rx="0"/><rect class="p" x="222" y="486" width="12" height="12" rx="0"/><rect class="p" x="222" y="498" width="12" height="12" rx="0"/><rect class="d" x="234" y="402" width="12" height="12" rx="0"/><rect class="p" x="234" y="414" width="12" height="12" rx="0"/><rect class="d" x="234" y="426" width="12" height="12" rx="0"/><rect class="p" x="234" y="438" width="12" height="12" rx="0"/><rect class="d" x="234" y="450" width="12" height="12" rx="0"/><rect class="p" x="234" y="462" width="12" height="12" rx="0"/><rect class="p" x="234" y="474" width="12" height="12" rx="0"/><rect class="p" x="234" y="486" width="12" height="12" rx="0"/><rect class="p" x="234" y="498" width="12" height="12" rx="0"/><rect class="d" x="246" y="390" width="12" height="12" rx="0"/><rect class="p" x="246" y="402" width="12" height="12" rx="0"/><rect class="d" x="246" y="414" width="12" height="12" rx="0"/><rect class="p" x="246" y="426" width="12" height="12" rx="0"/><rect class="d" x="246" y="438" width="12" height="12" rx="0"/><rect class="p" x="246" y="450" width="12" height="12" rx="0"/><rect class="d" x="246" y="462" width="12" height="12" rx="0"/><rect class="p" x="246" y="474" width="12" height="12" rx="0"/><rect class="p" x="246" y="486" width="12" height="12" rx="0"/><rect class="p" x="246" y="498" width="12" height="12" rx="0"/><rect class="p" x="258" y="390" width="12" height="12" rx="0"/><rect class="d" x="258" y="402" width="12" height="12" rx="0"/><rect class="p" x="258" y="414" width="12" height="12" rx="0"/><rect class="d" x="258" y="426" width="12" height="12" rx="0"/><rect class="p" x="258" y="438" width="12" height="12" rx="0"/><rect class="d" x="258" y="450" width="12" height="12" rx="0"/><rect class="p" x="258" y="462" width="12" height="12" rx="0"/><rect class="p" x="258" y="474" width="12" height="12" rx="0"/><rect class="p" x="258" y="486" width="12" height="12" rx="0"/><rect class="p" x="258" y="498" width="12" height="12" rx="0"/><circle class="d" cx="72" cy="356" r="11"/><path class="d" d="M30 534h240M30 552h226M30 570h132"/></g><a class="lab" href="#part-engine"><path class="hit" d="M886 -167.1h330v84h-330z"/>
-<path class="lead" d="M757.6 -123.1H880"/><circle class="dot" cx="757.6" cy="-123.1" r="4"/>
-<text class="no" x="896" y="-115.1">3</text><text class="nm" x="930" y="-115.1">Page engine</text><text class="ct" x="930" y="-85.1">2 CVEs</text></a>
-</g><g class="layer layer-interface" style="--z:-365"><g transform="translate(0 6)"><g transform="matrix(0.8 0.42 -0.86 0.4 533 -248)"><rect class="o" x="0" y="0" width="300" height="620" rx="40"/></g></g><path class="e" d="M19.2 1.1v6M753.6 -123.1v6"/><g transform="matrix(0.8 0.42 -0.86 0.4 533 -248)"><rect class="o" x="0" y="0" width="300" height="620" rx="40"/><rect class="x" x="12" y="38" width="276" height="58" rx="29"/><rect class="s" x="92" y="214" width="116" height="48" rx="10"/><text class="t" x="114" y="245" font-size="21">Paste</text><path class="s" d="M1 372h298"/><path class="d" d="M130 388h40"/><rect class="s" x="28" y="418" width="52" height="36" rx="5"/><path class="d" d="M28 430h52"/><text class="t" x="94" y="443" font-size="19">Card</text><rect class="h" x="150" y="420" width="118" height="32" rx="4"/><path class="d" d="M28 478h190M28 496h120"/><rect class="s" x="28" y="530" width="244" height="54" rx="27"/><text class="t" x="118" y="564" font-size="21">Pay</text></g><a class="lab" href="#part-interface"><path class="hit" d="M886 -167.1h330v84h-330z"/>
-<path class="lead" d="M757.6 -123.1H880"/><circle class="dot" cx="757.6" cy="-123.1" r="4"/>
-<text class="no" x="896" y="-115.1">2</text><text class="nm" x="930" y="-115.1">Browser interface</text><text class="ct" x="930" y="-85.1">4 CVEs</text></a>
-</g><g class="layer layer-address" style="--z:-500"><g transform="matrix(0.8 0.42 -0.86 0.4 533 -248)"><path class="h" d="M288 38h132a29 29 0 0 1 0 58H288z"/><text class="th" x="294" y="74" font-size="20">.evil.test</text></g><g transform="translate(0 9)"><g transform="matrix(0.8 0.42 -0.86 0.4 533 -248)"><rect class="o" x="12" y="38" width="276" height="58" rx="29"/></g></g><path class="e" d="M474.1 -203.8v9M716.6 -112.6v9"/><g transform="matrix(0.8 0.42 -0.86 0.4 533 -248)"><rect class="o" x="12" y="38" width="276" height="58" rx="29"/><rect class="k" x="30" y="63" width="15" height="12" rx="2"/><path class="s" d="M33 63v-4a4.5 4.5 0 0 1 9 0v4"/><text class="t" x="58" y="74" font-size="20">mybank.example</text></g><a class="lab" href="#part-address"><path class="hit" d="M886 -138.6h330v84h-330z"/>
-<path class="lead" d="M839.6 -32.6L858.6 -94.6H880"/><circle class="dot" cx="839.6" cy="-32.6" r="4"/>
-<text class="no" x="896" y="-86.6">1</text><text class="nm" x="930" y="-86.6">Address bar</text><text class="ct" x="930" y="-56.599999999999994">3 CVEs</text></a>
-</g></svg>
-      <label class="slider" data-spread hidden><span>Assembled</span><input type="range" min="0" max="100" value="100" aria-label="Take the phone apart"><span>Apart</span></label>
-    </div>
+    <ol class="labels">
+      <li class="at-address"><a href="#part-address">Address bar</a></li><li class="at-interface"><a href="#part-interface">Browser interface</a></li><li class="at-engine"><a href="#part-engine">Page engine</a></li><li class="at-files"><a href="#part-files">Files and apps</a></li>
+    </ol>
   </div>
-</section>
+
+  <div class="steps-film">
+    <section class="step first" data-step="">
+      <h1>Jody<br>Ritonga</h1>
+      <p class="lede">I take Android and browsers apart to find where they can be fooled.</p>
+      <p class="actions"><a href="/security/discoveries/">10 public CVEs</a><a href="mailto:jodyritonga@gmail.com">Email me</a></p>
+    </section>
+    
+    <section class="step" id="part-address" data-step="address">
+      <h2>Address bar</h2>
+      <p class="dim">Showed the wrong address, or none at all.</p>
+      <ul>
+        
+        <li><a href="/security/discoveries/#cve-2026-113204">The address bar stayed hidden after another site took over<span class="id">CVE-2026-113204</span></a></li>
+        
+        <li><a href="/security/discoveries/#cve-2026-102312">The address bar showed the wrong part of the address<span class="id">CVE-2026-102312</span></a></li>
+        
+        <li><a href="/security/discoveries/#cve-2026-40416">Edge showed the wrong part of some domains<span class="id">CVE-2026-40416</span></a></li>
+        
+      </ul>
+    </section>
+    
+    <section class="step" id="part-interface" data-step="interface">
+      <h2>Browser interface</h2>
+      <p class="dim">Prompts and sheets that misled the person using them.</p>
+      <ul>
+        
+        <li><a href="/security/discoveries/#cve-2026-95321">The payment sheet left out the card’s last digits<span class="id">CVE-2026-95321</span></a></li>
+        
+        <li><a href="/security/discoveries/#cve-2026-12323">The Paste button stayed up after the page changed<span class="id">CVE-2026-12323</span></a></li>
+        
+        <li><a href="/security/discoveries/#cve-2026-35429">Spoofing in Edge for Android<span class="id">CVE-2026-35429</span></a></li>
+        
+        <li><a href="/security/discoveries/#cve-2026-33119">An earlier spoofing bug in Edge for Android<span class="id">CVE-2026-33119</span></a></li>
+        
+      </ul>
+    </section>
+    
+    <section class="step" id="part-engine" data-step="engine">
+      <h2>Page engine</h2>
+      <p class="dim">Let a website read what it shouldn’t.</p>
+      <ul>
+        
+        <li><a href="/security/discoveries/#cve-2026-141706">A web page could read images from other sites<span class="id">CVE-2026-141706</span></a></li>
+        
+        <li><a href="/security/discoveries/#cve-2026-43713">Visiting a website could leak sensitive data<span class="id">CVE-2026-43713</span></a></li>
+        
+      </ul>
+    </section>
+    
+    <section class="step" id="part-files" data-step="files">
+      <h2>Files and apps</h2>
+      <p class="dim">Let another app reach Chrome’s private files.</p>
+      <ul>
+        
+        <li><a href="/security/discoveries/#cve-2026-91717">An installed app could make Chrome upload its private files<span class="id">CVE-2026-91717</span></a></li>
+        
+      </ul>
+    </section>
+    
+  </div>
+</div>
 
 <section class="wrap band">
-  <h2>Where the bugs were</h2>
-  <ol class="parts">
-    
-    <li id="part-address">
-      <span class="part-no" aria-hidden="true">1</span>
-      <div class="part-name"><h3>Address bar</h3><p class="dim">Showed the wrong address, or none at all.</p></div>
-      <ul>
-        
-        <li><a href="/security/discoveries/#cve-2026-113204"><span class="id">CVE-2026-113204</span><span class="what">The address bar stayed hidden after another site took over</span></a></li>
-        
-        <li><a href="/security/discoveries/#cve-2026-102312"><span class="id">CVE-2026-102312</span><span class="what">The address bar showed the wrong part of the address</span></a></li>
-        
-        <li><a href="/security/discoveries/#cve-2026-40416"><span class="id">CVE-2026-40416</span><span class="what">Edge showed the wrong part of some domains</span></a></li>
-        
-      </ul>
-    </li>
-    
-    <li id="part-interface">
-      <span class="part-no" aria-hidden="true">2</span>
-      <div class="part-name"><h3>Browser interface</h3><p class="dim">Prompts and sheets that misled the person using them.</p></div>
-      <ul>
-        
-        <li><a href="/security/discoveries/#cve-2026-95321"><span class="id">CVE-2026-95321</span><span class="what">The payment sheet left out the card’s last digits</span></a></li>
-        
-        <li><a href="/security/discoveries/#cve-2026-12323"><span class="id">CVE-2026-12323</span><span class="what">The Paste button stayed up after the page changed</span></a></li>
-        
-        <li><a href="/security/discoveries/#cve-2026-35429"><span class="id">CVE-2026-35429</span><span class="what">Spoofing in Edge for Android</span></a></li>
-        
-        <li><a href="/security/discoveries/#cve-2026-33119"><span class="id">CVE-2026-33119</span><span class="what">An earlier spoofing bug in Edge for Android</span></a></li>
-        
-      </ul>
-    </li>
-    
-    <li id="part-engine">
-      <span class="part-no" aria-hidden="true">3</span>
-      <div class="part-name"><h3>Page engine</h3><p class="dim">Let a website read what it shouldn’t.</p></div>
-      <ul>
-        
-        <li><a href="/security/discoveries/#cve-2026-141706"><span class="id">CVE-2026-141706</span><span class="what">A web page could read images from other sites</span></a></li>
-        
-        <li><a href="/security/discoveries/#cve-2026-43713"><span class="id">CVE-2026-43713</span><span class="what">Visiting a website could leak sensitive data</span></a></li>
-        
-      </ul>
-    </li>
-    
-    <li id="part-files">
-      <span class="part-no" aria-hidden="true">4</span>
-      <div class="part-name"><h3>Files and apps</h3><p class="dim">Let another app reach Chrome’s private files.</p></div>
-      <ul>
-        
-        <li><a href="/security/discoveries/#cve-2026-91717"><span class="id">CVE-2026-91717</span><span class="what">An installed app could make Chrome upload its private files</span></a></li>
-        
-      </ul>
-    </li>
-    
-  </ol>
+  <div class="split">
+    <h2>Mostly Android</h2>
+    <p>Eight of my ten CVEs are on Android, in Chrome, Edge and Firefox. Beyond browsers, I look at how Android apps trust each other: intents, deep links, content providers, WebViews and shared files.</p>
+  </div>
+  <dl class="thirds">
+    <div><dt>On Android</dt><dd><b>8</b> of 10</dd></div>
+    <div><dt>Spoofing bugs</dt><dd><b>7</b> of 10</dd></div>
+    <div><dt>Rated High by Chromium</dt><dd><b>3</b> of 10</dd></div>
+  </dl>
 </section>
 
 <section class="wrap band">
   <div class="split">
     <h2>What you see is a window</h2>
-    <p>On a phone, a long address doesn’t fit. In <a href="/security/discoveries/#cve-2026-102312">CVE-2026-102312</a>, Chrome for Android kept the window over the front and left out the end, which is the part that says whose site it is. Slide it.</p>
+    <p>On a phone, a long address doesn’t fit. In <a href="/security/discoveries/#cve-2026-102312">CVE-2026-102312</a>, Chrome for Android left out the end, which is the part that says whose site it is. Slide the window to see it.</p>
   </div>
   <div class="gauge" data-gauge>
     <div class="track">
-      <span class="ghost" aria-hidden="true"></span>
       <span class="full" aria-hidden="true">login.mybank.example<b>.id-44.evil.test</b></span>
       <span class="frame" aria-hidden="true"></span>
       <input type="range" min="0" max="16" value="0" step="1" aria-label="Move the window along the address" aria-valuetext="Shows login.mybank.example">
@@ -139,16 +140,66 @@
   </div>
 </section>
 
-<section class="wrap band split">
-  <div class="counts">
-    <p><span>On Android</span><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><b>8</b></p>
-    <p><span>Spoofing</span><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>7</b></p>
-    <p><span>Rated High</span><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>3</b></p>
+<section class="wrap band">
+    <div class="split">
+    <h2>Report to release</h2>
+    <p>The fastest fix shipped 16 days after I reported it, the slowest 72. Microsoft and Apple don’t publish report dates, so those show the release only. Red bugs were rated High.</p>
   </div>
-  <div>
-    <h2>Mostly Android</h2>
-    <p>Eight of my ten CVEs are on Android, in Chrome, Edge and Firefox. Beyond browsers, I look at how Android apps trust each other: intents, deep links, content providers, WebViews and shared files.</p>
-    <p class="actions"><a href="/security/discoveries/?show=android">Android CVEs</a><a href="/security/method/">How I work</a></p>
+  <div class="log">
+    <div class="log-axis" aria-hidden="true"><span style="left:0.0%">Apr</span><span style="left:10.91%">May</span><span style="left:22.18%">Jun</span><span style="left:33.09%">Jul</span><span style="left:44.36%">Aug</span><span style="left:55.64%">Sep</span><span style="left:66.55%">Oct</span><span style="left:77.82%">Nov</span><span style="left:88.73%">Dec</span></div>
+    <ol>
+      
+            <li><a href="/security/discoveries/#cve-2026-141706">
+        <span class="id">CVE-2026-141706</span>
+        <span class="log-row"><i class="high" style="left:82.91%;width:5.82%"></i><em style="right:17.09%">16 days</em></span>
+      </a></li>
+      
+            <li><a href="/security/discoveries/#cve-2026-113204">
+        <span class="id">CVE-2026-113204</span>
+        <span class="log-row"><i class="" style="left:47.27%;width:26.18%"></i><em style="left:73.45%">72 days</em></span>
+      </a></li>
+      
+            <li><a href="/security/discoveries/#cve-2026-102312">
+        <span class="id">CVE-2026-102312</span>
+        <span class="log-row"><i class="high" style="left:52.73%;width:13.09%"></i><em style="left:65.82%">36 days</em></span>
+      </a></li>
+      
+            <li><a href="/security/discoveries/#cve-2026-95321">
+        <span class="id">CVE-2026-95321</span>
+        <span class="log-row"><i class="" style="left:48.73%;width:14.54%"></i><em style="left:63.27%">40 days</em></span>
+      </a></li>
+      
+            <li><a href="/security/discoveries/#cve-2026-91717">
+        <span class="id">CVE-2026-91717</span>
+        <span class="log-row"><i class="high" style="left:51.27%;width:9.46%"></i><em style="left:60.73%">26 days</em></span>
+      </a></li>
+      
+            <li><a href="/security/discoveries/#cve-2026-43713">
+        <span class="id">CVE-2026-43713</span>
+        <span class="log-row"><i class=" point" style="left:32.36%;width:0.0%"></i><em style="left:32.36%">29 Jun</em></span>
+      </a></li>
+      
+            <li><a href="/security/discoveries/#cve-2026-12323">
+        <span class="id">CVE-2026-12323</span>
+        <span class="log-row"><i class="" style="left:9.09%;width:18.55%"></i><em style="left:27.64%">51 days</em></span>
+      </a></li>
+      
+            <li><a href="/security/discoveries/#cve-2026-40416">
+        <span class="id">CVE-2026-40416</span>
+        <span class="log-row"><i class=" point" style="left:14.91%;width:0.0%"></i><em style="left:14.91%">12 May</em></span>
+      </a></li>
+      
+            <li><a href="/security/discoveries/#cve-2026-35429">
+        <span class="id">CVE-2026-35429</span>
+        <span class="log-row"><i class=" point" style="left:14.91%;width:0.0%"></i><em style="left:14.91%">12 May</em></span>
+      </a></li>
+      
+            <li><a href="/security/discoveries/#cve-2026-33119">
+        <span class="id">CVE-2026-33119</span>
+        <span class="log-row"><i class=" point" style="left:3.27%;width:0.0%"></i><em style="left:3.27%">10 Apr</em></span>
+      </a></li>
+      
+    </ol>
   </div>
 </section>
 </main>

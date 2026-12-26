@@ -1,10 +1,10 @@
 <header class="page-head">
   <div class="wrap head-in">
     <div>
-      <h1><%= @discoveries.length %> public CVEs</h1>
+      <h1><%= @discoveries.length %> public <span class="as-is">CVEs</span></h1>
       <p class="lede"><%= number_word(android_count).capitalize %> are on Android. <%= number_word(spoofing_count).capitalize %> are spoofing bugs, where a browser showed people something that wasn’t true. Reports that aren’t public yet stay off this page.</p>
     </div>
-    <%= PhoneDrawing.single("address") %>
+    <%= still('address', 'fetchpriority="high"') %>
   </div>
 </header>
 

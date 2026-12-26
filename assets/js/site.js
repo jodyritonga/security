@@ -1,27 +1,66 @@
-// The page is complete without this file: the phone is drawn taken apart, and
-// the CVE list shows every record.
+// The page is complete without this file: the phone is shown whole, and the
+// CVE list shows every record.
 (() => {
-  // Home: open and close the exploded phone.
-  const view = document.querySelector('[data-view]');
-  if (view) {
-    const phone = view.querySelector('.phone');
-    const slider = view.querySelector('[data-spread]');
-    const input = slider.querySelector('input');
-    const set = (value) => phone.style.setProperty('--s', value);
-    let frame = 0;
-    input.addEventListener('input', () => { cancelAnimationFrame(frame); set(input.value / 100); });
-    slider.hidden = false;
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !document.hidden) {
-      const start = performance.now() + 350;
-      const step = (now) => {
-        const t = Math.min(1, Math.max(0, (now - start) / 1500));
-        const eased = 1 - (1 - t) ** 4;
-        set(eased);
-        input.value = Math.round(eased * 100);
-        if (t < 1) frame = requestAnimationFrame(step);
-      };
-      set(0);
-      frame = requestAnimationFrame(step);
+  // Home: the phone opens over the first screen of scrolling, then the layer
+  // being read about lights up. All frames are decoded up front, so scrolling
+  // only copies a picture that is already in memory.
+  const stage = document.querySelector('[data-stage]');
+  if (stage) {
+    const count = 30;
+    const context = stage.querySelector('[data-canvas]').getContext('2d', { alpha: false });
+    const stills = [...stage.querySelectorAll('[data-still]')];
+    const steps = [...stage.querySelectorAll('[data-step]')];
+    const labels = [...stage.querySelectorAll('.labels a')];
+    const frames = new Array(count).fill(null);
+    let tops = [];
+    let openAt = 1; // scroll distance over which the phone opens
+    let shown = '';
+    let drawn = -1;
+    let queued = false;
+
+    const show = (name) => {
+      if (name === shown) return;
+      shown = name;
+      stage.dataset.show = name;
+      // A lit layer sits over the opened phone, so the change is a plain fade.
+      stills.forEach((still) => still.classList.toggle('on', still.dataset.still === name || (still.dataset.still === 'apart' && steps.some((step) => step.dataset.step === name))));
+      labels.forEach((label) => label.classList.toggle('on', label.hash === `#part-${name}`));
+    };
+    const measure = () => {
+      tops = steps.map((step) => step.getBoundingClientRect().top + scrollY);
+      openAt = Math.max(1, (tops[1] - innerHeight * 0.55) * 0.86);
+    };
+    const update = () => {
+      queued = false;
+      const opened = Math.min(1, Math.max(0, scrollY / openAt));
+      if (opened < 1) {
+        const wanted = Math.round(opened * (count - 1));
+        let i = wanted;
+        while (i > 0 && !frames[i]) i -= 1; // still loading: the closest earlier frame
+        if (frames[i] && i !== drawn) { context.drawImage(frames[i], 0, 0); drawn = i; }
+        show(opened === 0 || !frames[i] ? 'whole' : 'opening');
+        return;
+      }
+      const line = scrollY + innerHeight * 0.55;
+      let at = 0;
+      tops.forEach((top, n) => { if (top <= line) at = n; });
+      show(steps[at].dataset.step || 'apart');
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+
+    measure();
+    update();
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', () => { measure(); queue(); });
+    addEventListener('load', () => { measure(); queue(); });
+    if (window.createImageBitmap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      frames.forEach((_, i) => {
+        fetch(`${stage.dataset.frames}${String(i).padStart(2, '0')}.avif`)
+          .then((response) => response.blob())
+          .then((blob) => createImageBitmap(blob))
+          .then((image) => { frames[i] = image; queue(); })
+          .catch(() => {}); // a missing frame only makes the opening coarser
+      });
     }
   }
 
