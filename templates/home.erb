@@ -1,79 +1,47 @@
-<div class="stage" data-stage data-frames="<%= base('/assets/phone/') %>">
-  <div class="figure">
-    <div class="phone" aria-hidden="true">
-      <%= still('whole', 'fetchpriority="high" data-still="whole"') %>
-      <canvas width="1000" height="1000" data-canvas></canvas>
-      <%= still('apart', 'data-still="apart"') %>
-      <% parts.each do |part| %><%= still(part.fetch(:key), %(data-still="#{part.fetch(:key)}")) %><% end %>
+<div class="stage" data-scene="mybank.example|evil.test">
+  <div class="view">
+    <canvas aria-hidden="true"></canvas>
+    <noscript><img class="poster" src="<%= base('/assets/images/viewpoint.avif') %>" alt="" width="1512" height="860"></noscript>
+    <div class="say first" data-clear="0">
+      <h1>Jody Ritonga</h1>
+      <p>I look for places where Android and browsers show you something that isn’t true.</p>
     </div>
-    <ol class="labels">
-      <% parts.each do |part| %><li class="at-<%= part.fetch(:key) %>"><a href="#part-<%= part.fetch(:key) %>"><%= h(part.fetch(:name)) %></a></li><% end %>
-    </ol>
-  </div>
-
-  <div class="steps-film">
-    <section class="step first" data-step="">
-      <h1>Jody<br>Ritonga</h1>
-      <p class="lede">I take Android and browsers apart to find where they can be fooled.</p>
-      <p class="actions"><a href="<%= base('/discoveries/') %>"><%= @discoveries.length %> public CVEs</a><a href="mailto:jodyritonga@gmail.com">Email me</a></p>
-    </section>
-    <% parts.each do |part| %>
-    <section class="step" id="part-<%= part.fetch(:key) %>" data-step="<%= part.fetch(:key) %>">
-      <h2><%= h(part.fetch(:name)) %></h2>
-      <p class="dim"><%= h(part.fetch(:problem)) %></p>
-      <ul>
-        <% part.fetch(:records).each do |d| %>
-        <li><a href="<%= base('/discoveries/') %>#<%= record_anchor(d) %>"><%= h(d.fetch('title')) %><span class="id"><%= h(d.fetch('id')) %></span></a></li>
-        <% end %>
-      </ul>
-    </section>
-    <% end %>
+    <div class="say second" data-clear="1">
+      <h2>It only looked right from one side.</h2>
+      <p>Same phones, seen from somewhere else.</p>
+      <p class="actions"><a href="#cves">See the real bugs</a></p>
+    </div>
   </div>
 </div>
 
-<section class="wrap band">
-  <div class="split">
-    <h2>Mostly Android</h2>
-    <p>Eight of my ten CVEs are on Android, in Chrome, Edge and Firefox. Beyond browsers, I look at how Android apps trust each other: intents, deep links, content providers, WebViews and shared files.</p>
-  </div>
-  <dl class="thirds">
-    <div><dt>On Android</dt><dd><b><%= android_count %></b> of <%= @discoveries.length %></dd></div>
-    <div><dt>Spoofing bugs</dt><dd><b><%= spoofing_count %></b> of <%= @discoveries.length %></dd></div>
-    <div><dt>Rated High by Chromium</dt><dd><b><%= high_count %></b> of <%= @discoveries.length %></dd></div>
-  </dl>
-</section>
-
-<section class="wrap band">
-  <div class="split">
-    <h2>What you see is a window</h2>
-    <p>On a phone, a long address doesn’t fit. In <a href="<%= base('/discoveries/') %>#cve-2026-102312">CVE-2026-102312</a>, Chrome for Android left out the end, which is the part that says whose site it is. Slide the window to see it.</p>
-  </div>
-  <div class="gauge" data-gauge>
-    <div class="track">
-      <span class="full" aria-hidden="true">login.mybank.example<b>.id-44.evil.test</b></span>
-      <span class="frame" aria-hidden="true"></span>
-      <input type="range" min="0" max="16" value="0" step="1" aria-label="Move the window along the address" aria-valuetext="Shows login.mybank.example">
+<section class="paper" id="cves">
+  <div class="wrap">
+    <div class="intro">
+      <h2><%= number_word(@discoveries.length).capitalize %> CVEs.<br><%= number_word(android_count).capitalize %> on Android.</h2>
+      <fieldset class="switch">
+        <legend class="sr">What the drawings show</legend>
+        <label><input type="radio" name="look" checked>What you see</label>
+        <label><input type="radio" name="look" data-real>What’s really there</label>
+      </fieldset>
     </div>
-    <p class="verdict" role="status"><span data-verdict>Looks like mybank.example</span></p>
-  </div>
-</section>
-
-<section class="wrap band">
-  <% days = @discoveries.map { |d| days_to_release(d) }.compact -%>
-  <div class="split">
-    <h2>Report to release</h2>
-    <p>The fastest fix shipped <%= days.min %> days after I reported it, the slowest <%= days.max %>. Microsoft and Apple don’t publish report dates, so those show the release only. Red bugs were rated High.</p>
-  </div>
-  <div class="log">
-    <div class="log-axis" aria-hidden="true"><% log_months.each do |name, x| %><span style="left:<%= x %>%"><%= name %></span><% end %></div>
-    <ol>
-      <% @discoveries.each do |d| %>
-      <% x = log_at(d['reported'] || d.fetch('date')); w = (log_at(d.fetch('date')) - x).round(2); n = days_to_release(d) -%>
-      <li><a href="<%= base('/discoveries/') %>#<%= record_anchor(d) %>">
-        <span class="id"><%= h(d.fetch('id')) %></span>
-        <span class="log-row"><i class="<%= d['rating'] == 'High' ? 'high' : '' %><%= n ? '' : ' point' %>" style="left:<%= x %>%;width:<%= w %>%"></i><em style="<%= x + w > 82 ? "right:#{(100 - x).round(2)}%" : "left:#{(x + w).round(2)}%" %>"><%= n ? "#{n} days" : h(Time.parse(d.fetch('date')).strftime('%-d %b')) %></em></span>
-      </a></li>
+    <div class="figures">
+      <% drawn.each do |d| %>
+      <a class="figure" href="<%= base('/discoveries/') %>#<%= record_anchor(d) %>">
+        <span class="plate"><%= figure(d) %></span>
+        <div><h3><%= h(d.fetch('title')) %></h3><span class="meta"><span class="id"><%= h(d.fetch('id')) %></span><span><%= h(d.fetch('product')) %></span><%= level(d) %></span></div>
+      </a>
       <% end %>
-    </ol>
+    </div>
+    <% if undrawn.any? %>
+    <div class="closed">
+      <h3>No details published</h3>
+      <ul>
+        <% undrawn.each do |d| %>
+        <li><a href="<%= base('/discoveries/') %>#<%= record_anchor(d) %>"><span class="id"><%= h(d.fetch('id')) %></span><span><%= h(d.fetch('product')) %></span><%= level(d) %></a></li>
+        <% end %>
+      </ul>
+    </div>
+    <% end %>
+    <p class="small">Drawings are simplified and the addresses are made up. The records link to what each vendor published.</p>
   </div>
 </section>

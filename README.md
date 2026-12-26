@@ -14,11 +14,10 @@ ruby scripts/build.rb
 | --- | --- |
 | `id`, `cve_url` | The CVE number and its cve.org link |
 | `date` | Day the vendor published the advisory |
-| `reported` | Optional: day of the report, only if the vendor publishes it. Drives the report-to-release chart |
+| `reported` | Optional: day of the report, only if the vendor publishes it. Drives “Report to release” |
 | `component` | Optional: the affected component, as the vendor names it |
 | `vendor`, `browser`, `product` | For example `Google`, `Chrome`, `Chrome for Android`. `browser` drives the counts and filters |
 | `android` | `true` if the bug is on Android. Drives the Android count and filter |
-| `part` | `address`, `interface`, `engine` or `files` |
 | `kind` | `spoofing` or `data`. The spoofing total on the CVE page is counted from this |
 | `class`, `title`, `summary` | Bug class, then plain-language text based only on public sources |
 | `fixed` | First fixed version |
@@ -28,7 +27,9 @@ ruby scripts/build.rb
 
 Only add a record once the vendor has published it. Reports that Chrome has fixed and opened to the public, but that have no CVE, go in `content/data/fixed.json`; move them to `discoveries.json` when the CVE is published. Thank-you mentions go in `content/data/acknowledgements.json`.
 
-The home page groups records by `part`, the layer of the phone where the bug was. The layers are listed in `PARTS` in `scripts/build.rb`.
+### Draw it on the home page
+
+A CVE gets a drawing when there is a `templates/figures/<cve id>.svg` for it and its number is in `FIGURES` in `scripts/build.rb`, which also sets the order. Every other CVE is listed below the drawings. Only draw what the vendor or the public bug report explains. In a drawing, `class="seen"` is what the screen showed and `class="real"` is what was behind it.
 
 ## Preview
 
@@ -41,13 +42,13 @@ Open `http://127.0.0.1:8000/security/`.
 
 ## Design
 
-One phone, one idea at a time. The phone stays still beside the text, opens during the first screen of scrolling, and then lights up the layer being read about.
+One idea: it only looks right from one side.
 
-- **The phone** is pre-rendered in `assets/phone` (about 0.8 MB in total): 30 numbered frames for the opening, plus the stills `whole`, `apart`, and one per layer in `PARTS`. Every screen size uses the same square pictures. All frames are decoded before they are needed, so scrolling only copies pictures that are already in memory.
-- **The 3D source** is not in this repository. It lives in `/Users/jody/Sites/security-render`: `scene.js` is the model, `shots.js` the camera. To render again: `node phone.mjs <site>/assets/phone`.
-- **Colour:** `#f2f2f0` on pure black. Red `#ff5b45` is reserved for what was hidden from the user and for High ratings.
-- **Type:** Inter, with Geist Mono for CVE numbers and addresses. Both are self-hosted in `assets/fonts/` under the SIL Open Font License. The site makes no third-party requests.
-- **Fallbacks:** without JavaScript the phone is shown whole and all text is there. With reduced motion on, it switches from whole to apart without the frames in between.
+- **The phones** at the top of every page are drawn live by `assets/js/scene.js` (WebGL 2, no library). Phones are placed at random depths until their screens cover the address; the address is then projected onto them from one fixed viewpoint, so it is whole from there and in pieces from anywhere else. On the home page, scrolling moves the camera to a second viewpoint, where the same phones spell the second address. The words come from `data-scene` in the templates: two addresses separated by `|`, or one title.
+- **`assets/js/site.js`** sets the viewpoints, camera path, pointer lean and colours, and runs the CVE filters. `data-clear` marks text that phones must not sit behind. It only draws when something moves.
+- **Colour:** bone `#e9e6dd` and near-black `#101110`, swapped between the top and the reading part. Red is reserved for what was really there and for High ratings.
+- **Type:** Roboto Flex, wide, for headings; Geist Mono for everything else. Both are self-hosted in `assets/fonts/` under the SIL Open Font License. The site makes no third-party requests.
+- **Fallbacks:** without WebGL or JavaScript the home page shows `assets/images/viewpoint.avif` and the other pages show their title as text. With reduced motion on, the camera jumps between the two viewpoints instead of travelling.
 
 To redraw the social card, save the output of `ruby scripts/build.rb card` as `_card.html` in the repository root, open it through the preview server at 1200 by 630, take a screenshot into `assets/images/social-card.png`, and delete `_card.html`.
 

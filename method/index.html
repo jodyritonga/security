@@ -6,8 +6,8 @@
     <title>How I work — Jody Ritonga</title>
     <meta name="description" content="How Jody Ritonga approaches human-led, LLM-assisted vulnerability research and evidence-driven validation.">
     <meta name="author" content="Jody Ritonga">
-    <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#000000">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#101110">
     <link rel="icon" type="image/svg+xml" href="/security/assets/images/favicon.svg">
     <link rel="canonical" href="https://jodyritonga.github.io/security/method/">
     <link rel="alternate" type="application/rss+xml" title="Jody Ritonga — Security Research" href="/security/feed.xml">
@@ -16,14 +16,15 @@
     <meta property="og:description" content="How Jody Ritonga approaches human-led, LLM-assisted vulnerability research and evidence-driven validation.">
     <meta property="og:url" content="https://jodyritonga.github.io/security/method/">
     <meta property="og:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
-    <meta property="og:image:alt" content="Jody Ritonga, Android and browser security research. A phone taken apart into four layers, with the hidden end of its address bar in red.">
+    <meta property="og:image:alt" content="Jody Ritonga, Android and browser security research. Dozens of phones floating in space, lined up so their screens spell one web address.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
     <meta name="twitter:title" content="How I work — Jody Ritonga">
     <meta name="twitter:description" content="How Jody Ritonga approaches human-led, LLM-assisted vulnerability research and evidence-driven validation.">
     <link rel="preload" href="/security/assets/fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/security/assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/security/assets/fonts/RobotoFlex.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/security/assets/css/site.css">
+    <script defer src="/security/assets/js/scene.js"></script>
     <script defer src="/security/assets/js/site.js"></script>
   </head>
   <body class="">
@@ -38,43 +39,36 @@
         </nav>
       </div>
     </header>
-    <main id="content"><header class="page-head">
-  <div class="wrap head-in">
-    <div>
-      <h1>How I work</h1>
-      <p class="lede">LLMs help me move through large systems quickly and come up with adversarial ideas I might not have reached alone. They don’t get the final vote. A reproducible test does, and most ideas don’t survive one.</p>
-    </div>
-    <img src="/security/assets/phone/interface.avif" alt="" width="1600" height="1600" decoding="async" fetchpriority="high">
+    <main id="content"><header class="banner" data-scene="How I work">
+  <div class="view">
+    <canvas aria-hidden="true"></canvas>
+    <div class="say" data-clear="0"><h1>How I work</h1><p>LLMs help me move through large systems quickly and come up with ideas I might not have reached alone. They don’t get the final vote. A reproducible test does, and most ideas don’t survive one.</p></div>
   </div>
 </header>
 
-<ol class="wrap steps">
+
+<div class="paper"><ol class="wrap steps">
   <li>
-    <span class="step-no" aria-hidden="true">1</span>
     <h2>Understand the promise</h2>
     <div><p class="step-q">What must stay true?</p><p>I start with people, assets, authority, and the boundary that is supposed to hold. A threat model keeps the hunt pointed at consequences that matter.</p></div>
   </li>
   <li>
-    <span class="step-no" aria-hidden="true">2</span>
     <h2>Trace one thin path</h2>
     <div><p class="step-q">Source to sink, one at a time.</p><p>I follow one attacker-controlled source through its guards and transformations to one sensitive sink. Keeping the path narrow is what makes the assumptions along it visible.</p></div>
   </li>
   <li>
-    <span class="step-no" aria-hidden="true">3</span>
     <h2>Build the cheapest oracle</h2>
     <div><p class="step-q">Try to kill the idea first.</p><p>Exact artifacts, positive controls, direct-boundary probes, and guarded negatives separate real product behaviour from a coincidence that only looks convincing.</p></div>
   </li>
   <li>
-    <span class="step-no" aria-hidden="true">4</span>
     <h2>Prove the human impact</h2>
     <div><p class="step-q">What did the attacker actually get?</p><p>A primitive becomes a finding only when the attacker gains something and the victim demonstrably loses something. The limitations go into the report too.</p></div>
   </li>
   <li>
-    <span class="step-no" aria-hidden="true">5</span>
     <h2>Disclose responsibly</h2>
     <div><p class="step-q">Make the fix easy to ship.</p><p>I package a reproducible path, the evidence, the root cause, and a practical fix, then give the vendor room to investigate before anything becomes public.</p></div>
   </li>
-</ol>
+</ol></div>
 </main>
     <footer class="foot">
       <div class="wrap foot-in">

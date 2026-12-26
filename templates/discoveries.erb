@@ -1,14 +1,7 @@
-<header class="page-head">
-  <div class="wrap head-in">
-    <div>
-      <h1><%= @discoveries.length %> public <span class="as-is">CVEs</span></h1>
-      <p class="lede"><%= number_word(android_count).capitalize %> are on Android. <%= number_word(spoofing_count).capitalize %> are spoofing bugs, where a browser showed people something that wasn’t true. Reports that aren’t public yet stay off this page.</p>
-    </div>
-    <%= still('address', 'fetchpriority="high"') %>
-  </div>
-</header>
+<%= banner("#{@discoveries.length} public CVEs", "#{number_word(android_count).capitalize} are on Android. #{number_word(spoofing_count).capitalize} are spoofing bugs, where a browser showed people something that wasn’t true.") %>
 
-<div class="wrap records" data-records>
+<div class="paper"><div class="wrap">
+<div class="records" data-records>
   <div class="filters" data-filters hidden>
     <button type="button" data-filter="" aria-pressed="true">All <b><%= @discoveries.length %></b></button>
     <% filters.each do |label, count| %>
@@ -21,16 +14,16 @@
   <% end %>
 </div>
 
-<section class="wrap thanks">
+<section class="thanks">
   <h2>Fixed, no CVE yet</h2>
-  <p class="note dim">Marked fixed in Chrome’s bug tracker, where anyone can read the reports. Dates are when I reported them.</p>
+  <p class="note">Marked fixed in Chrome’s bug tracker, where anyone can read the reports. Dates are when I reported them.</p>
   <% @fixed.each do |f| %>
   <article class="record" id="issue-<%= h(f.fetch('issue')) %>">
     <div class="record-side">
       <p class="id">Issue <%= h(f.fetch('issue')) %></p>
       <p><%= h(f.fetch('product')) %></p>
       <time datetime="<%= h(f.fetch('date')) %>"><%= h(format_date(f.fetch('date'))) %></time>
-      <span class="rating"><%= h(f.fetch('rating')) %>, rated by Chromium</span>
+      <span class="rating"><%= h(f.fetch('rating')) %></span>
     </div>
     <div class="record-main">
       <h3><%= h(f.fetch('title')) %></h3>
@@ -41,7 +34,7 @@
   <% end %>
 </section>
 
-<section class="wrap thanks">
+<section class="thanks">
   <h2>Also credited</h2>
   <% @acknowledgements.each do |a| %>
   <div class="record">
@@ -57,3 +50,4 @@
   </div>
   <% end %>
 </section>
+</div></div>

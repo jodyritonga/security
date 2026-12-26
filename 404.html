@@ -6,8 +6,8 @@
     <title>Page not found — Jody Ritonga</title>
     <meta name="description" content="The requested page could not be found.">
     <meta name="author" content="Jody Ritonga">
-    <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#000000">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#101110">
     <link rel="icon" type="image/svg+xml" href="/security/assets/images/favicon.svg">
     <link rel="canonical" href="https://jodyritonga.github.io/security/404.html">
     <link rel="alternate" type="application/rss+xml" title="Jody Ritonga — Security Research" href="/security/feed.xml">
@@ -16,14 +16,15 @@
     <meta property="og:description" content="The requested page could not be found.">
     <meta property="og:url" content="https://jodyritonga.github.io/security/404.html">
     <meta property="og:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
-    <meta property="og:image:alt" content="Jody Ritonga, Android and browser security research. A phone taken apart into four layers, with the hidden end of its address bar in red.">
+    <meta property="og:image:alt" content="Jody Ritonga, Android and browser security research. Dozens of phones floating in space, lined up so their screens spell one web address.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
     <meta name="twitter:title" content="Page not found — Jody Ritonga">
     <meta name="twitter:description" content="The requested page could not be found.">
     <link rel="preload" href="/security/assets/fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/security/assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/security/assets/fonts/RobotoFlex.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/security/assets/css/site.css">
+    <script defer src="/security/assets/js/scene.js"></script>
     <script defer src="/security/assets/js/site.js"></script>
   </head>
   <body class="">
@@ -38,16 +39,13 @@
         </nav>
       </div>
     </header>
-    <main id="content"><header class="page-head lost">
-  <div class="wrap head-in">
-    <div>
-      <h1>Nothing at this address</h1>
-      <p class="lede">The link may be old, or the page has moved.</p>
-      <p class="actions"><a href="/security/">Go to the home page</a><a href="/security/discoveries/">See the CVEs</a></p>
-    </div>
-    <img src="/security/assets/phone/whole.avif" alt="" width="1600" height="1600" decoding="async" fetchpriority="high">
+    <main id="content"><header class="banner" data-scene="nothing here">
+  <div class="view">
+    <canvas aria-hidden="true"></canvas>
+    <div class="say" data-clear="0"><h1>Nothing at this address</h1><p>The link may be old, or the page has moved.</p><p class="actions"><a href="/security/">Go to the home page</a><a href="/security/discoveries/">See the CVEs</a></p></div>
   </div>
 </header>
+
 </main>
     <footer class="foot">
       <div class="wrap foot-in">

@@ -14,14 +14,10 @@ SITE_ORIGIN = "https://jodyritonga.github.io"
 # Order of the browser tiles and filters. New browsers are appended after these.
 BROWSER_ORDER = %w[Chrome Edge Safari Firefox].freeze
 
-# The layers of the phone on the home page, top first. Every record names one of
-# these keys in its "part" field.
-PARTS = [
-  { key: "address", name: "Address bar", problem: "Showed the wrong address, or none at all." },
-  { key: "interface", name: "Browser interface", problem: "Prompts and sheets that misled the person using them." },
-  { key: "engine", name: "Page engine", problem: "Let a website read what it shouldn’t." },
-  { key: "files", name: "Files and apps", problem: "Let another app reach Chrome’s private files." }
-].freeze
+# CVEs with a drawing on the home page, in the order they are shown. Each one is
+# templates/figures/<id>.svg. Any other CVE is listed below the drawings, so only
+# draw a bug once the vendor has published how it worked.
+FIGURES = %w[CVE-2026-102312 CVE-2026-113204 CVE-2026-95321 CVE-2026-12323 CVE-2026-40416 CVE-2026-91717 CVE-2026-141706].freeze
 
 NUMBER_WORDS = %w[zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty].freeze
 
@@ -128,20 +124,39 @@ class SiteBuilder
           <h2>#{h(discovery.fetch("title"))}</h2>
           <p>#{h(discovery.fetch("summary"))}</p>
           <dl class="specs">#{specs(discovery)}</dl>
-          #{also ? "<p class=\"dim\">Shared credit with #{h(sentence_list(also))}</p>" : ""}
+          #{also ? "<p class=\"small\">Shared credit with #{h(sentence_list(also))}</p>" : ""}
           <p class="links">#{record_links(discovery)}</p>
         </div>
       </article>
     HTML
   end
 
-  def parts
-    PARTS.map { |part| part.merge(records: @discoveries.select { |d| d.fetch("part") == part.fetch(:key) }) }
+  def drawn
+    FIGURES.map { |id| @discoveries.find { |d| d.fetch("id") == id } }.compact
   end
 
-  # A render of the phone: whole, apart, or one of the PARTS keys lit up.
-  def still(name, extra = "")
-    %(<img src="#{base("/assets/phone/#{name}.avif")}" alt="" width="1600" height="1600" decoding="async" #{extra}>)
+  def undrawn
+    @discoveries - drawn
+  end
+
+  def figure(discovery)
+    File.read(File.join(ROOT, "templates", "figures", "#{record_anchor(discovery)}.svg")).strip
+  end
+
+  def level(discovery)
+    discovery["rating"] ? %(<span class="#{discovery["rating"] == "High" ? "high" : ""}">#{h(discovery["rating"])}</span>) : ""
+  end
+
+  # The dark top of every page but the home page. The phones spell its title.
+  def banner(title, text, extra = "", heading = title)
+    <<~HTML
+      <header class="banner" data-scene="#{h(title)}">
+        <div class="view">
+          <canvas aria-hidden="true"></canvas>
+          <div class="say" data-clear="0"><h1>#{h(heading)}</h1><p>#{h(text)}</p>#{extra}</div>
+        </div>
+      </header>
+    HTML
   end
 
   def days_to_release(discovery)
@@ -150,36 +165,10 @@ class SiteBuilder
     (Date.parse(discovery.fetch("date")) - Date.parse(discovery.fetch("reported"))).to_i
   end
 
-  # The log runs over whole months, from the first report to the last release.
-  def log_range
-    dates = @discoveries.flat_map { |d| [d["reported"], d.fetch("date")] }.compact.map { |d| Date.parse(d) }
-    first = Date.new(dates.min.year, dates.min.month, 1)
-    [first, Date.new(dates.max.year, dates.max.month, 1) >> 1]
-  end
-
-  def log_at(date)
-    first, last = log_range
-    ((Date.parse(date.to_s) - first).to_f / (last - first).to_f * 100).round(2)
-  end
-
-  def log_months
-    first, last = log_range
-    months = []
-    while first < last
-      months << [first.strftime("%b"), log_at(first)]
-      first >>= 1
-    end
-    months
-  end
-
   def specs(discovery)
     days = days_to_release(discovery)
     rows = [["Component", discovery["component"]], ["Bug class", discovery["class"]], ["Fixed in", discovery["fixed"]], ["Report to release", days && "#{days} days"]]
     rows.select(&:last).map { |k, v| "<div><dt>#{h(k)}</dt><dd>#{h(v)}</dd></div>" }.join
-  end
-
-  def high_count
-    @discoveries.count { |d| d["rating"] == "High" }
   end
 
   def render(template)

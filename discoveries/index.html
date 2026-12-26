@@ -6,8 +6,8 @@
     <title>CVEs — Jody Ritonga</title>
     <meta name="description" content="Every public CVE credited to Jody Ritonga, newest first, with what went wrong and where it was fixed.">
     <meta name="author" content="Jody Ritonga">
-    <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#000000">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#101110">
     <link rel="icon" type="image/svg+xml" href="/security/assets/images/favicon.svg">
     <link rel="canonical" href="https://jodyritonga.github.io/security/discoveries/">
     <link rel="alternate" type="application/rss+xml" title="Jody Ritonga — Security Research" href="/security/feed.xml">
@@ -16,14 +16,15 @@
     <meta property="og:description" content="Every public CVE credited to Jody Ritonga, newest first, with what went wrong and where it was fixed.">
     <meta property="og:url" content="https://jodyritonga.github.io/security/discoveries/">
     <meta property="og:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
-    <meta property="og:image:alt" content="Jody Ritonga, Android and browser security research. A phone taken apart into four layers, with the hidden end of its address bar in red.">
+    <meta property="og:image:alt" content="Jody Ritonga, Android and browser security research. Dozens of phones floating in space, lined up so their screens spell one web address.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
     <meta name="twitter:title" content="CVEs — Jody Ritonga">
     <meta name="twitter:description" content="Every public CVE credited to Jody Ritonga, newest first, with what went wrong and where it was fixed.">
     <link rel="preload" href="/security/assets/fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/security/assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/security/assets/fonts/RobotoFlex.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/security/assets/css/site.css">
+    <script defer src="/security/assets/js/scene.js"></script>
     <script defer src="/security/assets/js/site.js"></script>
   </head>
   <body class="">
@@ -38,17 +39,16 @@
         </nav>
       </div>
     </header>
-    <main id="content"><header class="page-head">
-  <div class="wrap head-in">
-    <div>
-      <h1>10 public <span class="as-is">CVEs</span></h1>
-      <p class="lede">Eight are on Android. Seven are spoofing bugs, where a browser showed people something that wasn’t true. Reports that aren’t public yet stay off this page.</p>
-    </div>
-    <img src="/security/assets/phone/address.avif" alt="" width="1600" height="1600" decoding="async" fetchpriority="high">
+    <main id="content"><header class="banner" data-scene="10 public CVEs">
+  <div class="view">
+    <canvas aria-hidden="true"></canvas>
+    <div class="say" data-clear="0"><h1>10 public CVEs</h1><p>Eight are on Android. Seven are spoofing bugs, where a browser showed people something that wasn’t true.</p></div>
   </div>
 </header>
 
-<div class="wrap records" data-records>
+
+<div class="paper"><div class="wrap">
+<div class="records" data-records>
   <div class="filters" data-filters hidden>
     <button type="button" data-filter="" aria-pressed="true">All <b>10</b></button>
     
@@ -188,7 +188,7 @@
     <h2>Edge showed the wrong part of some domains</h2>
     <p>When Edge shortened a domain with right-to-left characters, the address bar displayed the wrong part of it.</p>
     <dl class="specs"><div><dt>Bug class</dt><dd>UI misrepresentation</dd></div><div><dt>Fixed in</dt><dd>Edge 148.0.3967.55</dd></div></dl>
-    <p class="dim">Shared credit with Barath Stalin K</p>
+    <p class="small">Shared credit with Barath Stalin K</p>
     <p class="links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-40416" rel="noreferrer">CVE record<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-40416" rel="noreferrer">Microsoft advisory<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p>
   </div>
 </article>
@@ -204,7 +204,7 @@
     <h2>Spoofing in Edge for Android</h2>
     <p>A malicious website could make Edge misrepresent important information in its own interface. Microsoft hasn’t published more detail.</p>
     <dl class="specs"><div><dt>Bug class</dt><dd>UI misrepresentation</dd></div><div><dt>Fixed in</dt><dd>Edge 148.0.3967.55</dd></div></dl>
-    <p class="dim">Shared credit with Alfaz Hossain, Riski Muhammad Ivan and Rifat Abdul Manaf</p>
+    <p class="small">Shared credit with Alfaz Hossain, Riski Muhammad Ivan and Rifat Abdul Manaf</p>
     <p class="links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-35429" rel="noreferrer">CVE record<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-35429" rel="noreferrer">Microsoft advisory<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p>
   </div>
 </article>
@@ -220,23 +220,23 @@
     <h2>An earlier spoofing bug in Edge for Android</h2>
     <p>Another case where Edge could misrepresent important information in its own interface. Microsoft hasn’t published more detail.</p>
     <dl class="specs"><div><dt>Bug class</dt><dd>UI misrepresentation</dd></div><div><dt>Fixed in</dt><dd>Edge 147.0.3912.60</dd></div></dl>
-    <p class="dim">Shared credit with Renwa</p>
+    <p class="small">Shared credit with Renwa</p>
     <p class="links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-33119" rel="noreferrer">CVE record<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-33119" rel="noreferrer">Microsoft advisory<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p>
   </div>
 </article>
   
 </div>
 
-<section class="wrap thanks">
+<section class="thanks">
   <h2>Fixed, no CVE yet</h2>
-  <p class="note dim">Marked fixed in Chrome’s bug tracker, where anyone can read the reports. Dates are when I reported them.</p>
+  <p class="note">Marked fixed in Chrome’s bug tracker, where anyone can read the reports. Dates are when I reported them.</p>
   
   <article class="record" id="issue-582927053">
     <div class="record-side">
       <p class="id">Issue 582927053</p>
       <p>Chrome for Android</p>
       <time datetime="2026-11-07">7 Nov 2026</time>
-      <span class="rating">Medium, rated by Chromium</span>
+      <span class="rating">Medium</span>
     </div>
     <div class="record-main">
       <h3>Reloading a page could put any address in the bar</h3>
@@ -250,7 +250,7 @@
       <p class="id">Issue 551306024</p>
       <p>Chrome for Android</p>
       <time datetime="2026-08-24">24 Aug 2026</time>
-      <span class="rating">Low, rated by Chromium</span>
+      <span class="rating">Low</span>
     </div>
     <div class="record-main">
       <h3>Right-to-left domain endings pushed the real site out of view</h3>
@@ -264,7 +264,7 @@
       <p class="id">Issue 548945727</p>
       <p>Chrome for Android</p>
       <time datetime="2026-08-19">19 Aug 2026</time>
-      <span class="rating">Low, rated by Chromium</span>
+      <span class="rating">Low</span>
     </div>
     <div class="record-main">
       <h3>The Bookmarks widget leaked Chrome’s trust token</h3>
@@ -278,7 +278,7 @@
       <p class="id">Issue 513983289</p>
       <p>Chrome</p>
       <time datetime="2026-05-17">17 May 2026</time>
-      <span class="rating">Medium, rated by Chromium</span>
+      <span class="rating">Medium</span>
     </div>
     <div class="record-main">
       <h3>A file permission prompt appeared over the wrong site</h3>
@@ -289,7 +289,7 @@
   
 </section>
 
-<section class="wrap thanks">
+<section class="thanks">
   <h2>Also credited</h2>
   
   <div class="record">
@@ -305,6 +305,7 @@
   </div>
   
 </section>
+</div></div>
 </main>
     <footer class="foot">
       <div class="wrap foot-in">

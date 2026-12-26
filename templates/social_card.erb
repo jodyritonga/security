@@ -1,9 +1,5 @@
 <!doctype html>
 <meta charset="utf-8"><meta name="robots" content="noindex"><link rel="stylesheet" href="<%= base('/assets/css/site.css') %>">
-<style>
-body{width:1200px;height:630px;overflow:hidden;position:relative}
-img{position:absolute;left:560px;top:-8px;width:660px;height:auto}
-h1{position:absolute;left:60px;bottom:128px;font-size:104px}
-p{position:absolute;left:64px;bottom:62px;font-size:28px;font-weight:500}
-</style>
-<%= still('apart') %><h1>Jody<br>Ritonga</h1><p>Android and browser security research</p>
+<style>body,.banner .view{width:1200px;height:630px;min-height:0;overflow:hidden}.live .banner .say h1{position:static;width:auto;height:auto;clip-path:none;overflow:visible;font-size:72px}.say{left:44px;bottom:40px;max-width:none}.say p{font-size:24px;max-width:none}</style>
+<header class="top"></header><header class="banner" data-scene="mybank.example"><div class="view"><canvas></canvas><div class="say" data-clear="0"><h1>Jody Ritonga</h1><p>Android and browser security research</p></div></div></header>
+<script src="<%= base('/assets/js/scene.js') %>"></script><script src="<%= base('/assets/js/site.js') %>"></script>
