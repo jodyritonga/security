@@ -1,51 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>Jody Ritonga — Security Research</title><link>https://jodyritonga.github.io/security/discoveries/</link><description>Public CVE records and coordinated vulnerability disclosures by Jody Ritonga.</description><item>
-  <title>CVE-2026-95321: UI misrepresentation in Chrome Payments</title>
+  <title>CVE-2026-141706: A web page could read images from other sites</title>
+  <link>https://jodyritonga.github.io/security/discoveries/#cve-2026-141706</link>
+  <guid>https://jodyritonga.github.io/security/discoveries/#cve-2026-141706</guid>
+  <pubDate>Tue, 01 Dec 2026 00:00:00 +0700</pubDate>
+  <description>Drawing through a filter on a 2D canvas could write another site’s image into a copy that Chrome still treated as safe to read. That included images meant only for a user who was signed in.</description>
+</item>
+<item>
+  <title>CVE-2026-113204: The address bar stayed hidden after another site took over</title>
+  <link>https://jodyritonga.github.io/security/discoveries/#cve-2026-113204</link>
+  <guid>https://jodyritonga.github.io/security/discoveries/#cve-2026-113204</guid>
+  <pubDate>Tue, 20 Oct 2026 00:00:00 +0700</pubDate>
+  <description>Some Android apps show their own website full screen, with no address bar, once Chrome has checked that the site belongs to the app. When a page from a different site took over, the bar stayed hidden, so a fake sign-in looked like part of the app.</description>
+</item>
+<item>
+  <title>CVE-2026-102312: The address bar showed the wrong part of the address</title>
+  <link>https://jodyritonga.github.io/security/discoveries/#cve-2026-102312</link>
+  <guid>https://jodyritonga.github.io/security/discoveries/#cve-2026-102312</guid>
+  <pubDate>Tue, 29 Sep 2026 00:00:00 +0700</pubDate>
+  <description>In a Custom Tab, Chrome reused the previous page’s scroll position. With a long enough address, the end of it, which names the real site, stayed out of view with no sign that anything was cut off.</description>
+</item>
+<item>
+  <title>CVE-2026-95321: The payment sheet left out the card’s last digits</title>
   <link>https://jodyritonga.github.io/security/discoveries/#cve-2026-95321</link>
   <guid>https://jodyritonga.github.io/security/discoveries/#cve-2026-95321</guid>
   <pubDate>Tue, 22 Sep 2026 00:00:00 +0700</pubDate>
-  <description>A user-interface misrepresentation issue in the Payments component of Chrome before 154.0.8037.57 could allow a remote attacker to spoof payment UI via a crafted HTML page. Rated Medium by Google.</description>
+  <description>Chrome’s payment confirmation cut long card names short without showing it. The last four digits could disappear, so two cards of the same type looked identical.</description>
 </item>
 <item>
-  <title>CVE-2026-91717: Missing authorization in Chrome for Android</title>
+  <title>CVE-2026-91717: An installed app could make Chrome upload its private files</title>
   <link>https://jodyritonga.github.io/security/discoveries/#cve-2026-91717</link>
   <guid>https://jodyritonga.github.io/security/discoveries/#cve-2026-91717</guid>
   <pubDate>Tue, 15 Sep 2026 00:00:00 +0700</pubDate>
-  <description>A missing authorization issue in Chrome for Android before 153.0.8010.47 could allow a local attacker with a co-installed app to obtain sensitive information.</description>
+  <description>Chrome’s share feature for web apps opened any file an app pointed to, without checking that the app was allowed to read it. An app with no permissions could name one of Chrome’s own files and have it sent to a website the attacker controls.</description>
 </item>
 <item>
-  <title>CVE-2026-43713: Permission restriction issue in Safari and Apple platforms</title>
+  <title>CVE-2026-43713: Visiting a website could leak sensitive data</title>
   <link>https://jodyritonga.github.io/security/discoveries/#cve-2026-43713</link>
   <guid>https://jodyritonga.github.io/security/discoveries/#cve-2026-43713</guid>
   <pubDate>Mon, 29 Jun 2026 00:00:00 +0700</pubDate>
-  <description>A permissions issue affecting Safari and multiple Apple platforms was addressed with additional restrictions.</description>
+  <description>A permissions issue in WebKit, the engine behind Safari, fixed with additional restrictions. Apple hasn’t published more detail.</description>
 </item>
 <item>
-  <title>CVE-2026-12323: DOM and HTML spoofing issue in Firefox</title>
+  <title>CVE-2026-12323: The Paste button stayed up after the page changed</title>
   <link>https://jodyritonga.github.io/security/discoveries/#cve-2026-12323</link>
   <guid>https://jodyritonga.github.io/security/discoveries/#cve-2026-12323</guid>
   <pubDate>Tue, 16 Jun 2026 00:00:00 +0700</pubDate>
-  <description>A spoofing issue in the DOM Core and HTML component was fixed in Firefox 152 and Thunderbird 152.</description>
+  <description>A page could ask to read the clipboard, then send the user to a different site. The Paste button stayed on screen, and tapping it gave the clipboard to the first page.</description>
 </item>
 <item>
-  <title>CVE-2026-40416: UI misrepresentation and network spoofing in Microsoft Edge</title>
+  <title>CVE-2026-40416: Edge showed the wrong part of some domains</title>
   <link>https://jodyritonga.github.io/security/discoveries/#cve-2026-40416</link>
   <guid>https://jodyritonga.github.io/security/discoveries/#cve-2026-40416</guid>
   <pubDate>Tue, 12 May 2026 00:00:00 +0700</pubDate>
-  <description>A user-interface misrepresentation issue could allow an unauthenticated remote attacker to perform spoofing over a network.</description>
+  <description>When Edge shortened a domain with right-to-left characters, the address bar displayed the wrong part of it.</description>
 </item>
 <item>
-  <title>CVE-2026-35429: UI misrepresentation and network spoofing in Edge for Android</title>
+  <title>CVE-2026-35429: Spoofing in Edge for Android</title>
   <link>https://jodyritonga.github.io/security/discoveries/#cve-2026-35429</link>
   <guid>https://jodyritonga.github.io/security/discoveries/#cve-2026-35429</guid>
   <pubDate>Tue, 12 May 2026 00:00:00 +0700</pubDate>
-  <description>A user-interface misrepresentation issue in Edge for Android could allow an unauthenticated remote attacker to perform spoofing.</description>
+  <description>A malicious website could make Edge misrepresent important information in its own interface. Microsoft hasn’t published more detail.</description>
 </item>
 <item>
-  <title>CVE-2026-33119: UI misrepresentation and network spoofing in Edge for Android</title>
+  <title>CVE-2026-33119: An earlier spoofing bug in Edge for Android</title>
   <link>https://jodyritonga.github.io/security/discoveries/#cve-2026-33119</link>
   <guid>https://jodyritonga.github.io/security/discoveries/#cve-2026-33119</guid>
   <pubDate>Fri, 10 Apr 2026 00:00:00 +0700</pubDate>
-  <description>A user-interface misrepresentation issue in Edge for Android could allow an unauthenticated remote attacker to perform spoofing.</description>
+  <description>Another case where Edge could misrepresent important information in its own interface. Microsoft hasn’t published more detail.</description>
 </item>
 </channel></rss>

@@ -1,0 +1,30 @@
+[
+  {
+    "vendor": "Apple",
+    "title": "Safari, additional recognition",
+    "date": "2026-10-26",
+    "summary": "Named in the acknowledgements of Apple’s October 2026 security updates.",
+    "links": [
+      {
+        "label": "Safari 27.2",
+        "url": "https://support.apple.com/en-us/149527"
+      },
+      {
+        "label": "iOS and iPadOS 27.2",
+        "url": "https://support.apple.com/en-us/149230"
+      },
+      {
+        "label": "macOS 27.2",
+        "url": "https://support.apple.com/en-us/149521"
+      },
+      {
+        "label": "iOS and iPadOS 26.7.2",
+        "url": "https://support.apple.com/en-us/149227"
+      },
+      {
+        "label": "visionOS 27.2",
+        "url": "https://support.apple.com/en-us/149526"
+      }
+    ]
+  }
+]

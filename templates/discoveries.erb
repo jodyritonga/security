@@ -1,12 +1,59 @@
-<header class="chapter-head frame">
-  <p class="kicker">Chapter I</p>
-  <h1>Catalogue</h1>
-  <p class="lede">Every vulnerability I’ve reported that now has a public CVE record, filed newest first. Each card links to the CVE entry and to the vendor’s own advisory. Work still under embargo stays off the shelf until it’s fixed.</p>
-  <p class="filed-under"><span class="kicker">Filed under</span><% vendor_counts.each do |vendor, count| %><span><%= h(vendor) %> <b><%= count %></b></span><% end %></p>
+<header class="page-head">
+  <div class="wrap head-in">
+    <div>
+      <h1><%= @discoveries.length %> public CVEs</h1>
+      <p class="lede"><%= number_word(android_count).capitalize %> are on Android. <%= number_word(spoofing_count).capitalize %> are spoofing bugs, where a browser showed people something that wasn’t true. Reports that aren’t public yet stay off this page.</p>
+    </div>
+    <%= PhoneDrawing.single("address") %>
+  </div>
 </header>
 
-<section class="drawer frame" aria-label="Public CVE records">
+<div class="wrap records" data-records>
+  <div class="filters" data-filters hidden>
+    <button type="button" data-filter="" aria-pressed="true">All <b><%= @discoveries.length %></b></button>
+    <% filters.each do |label, count| %>
+    <button type="button" data-filter="<%= h(label.downcase) %>" aria-pressed="false"><%= h(label) %> <b><%= count %></b></button>
+    <% end %>
+    <span class="sr" role="status" data-status></span>
+  </div>
   <% @discoveries.each do |discovery| %>
-  <%= catalog_card(discovery) %>
+  <%= record(discovery) %>
+  <% end %>
+</div>
+
+<section class="wrap thanks">
+  <h2>Fixed, no CVE yet</h2>
+  <p class="note dim">Marked fixed in Chrome’s bug tracker, where anyone can read the reports. Dates are when I reported them.</p>
+  <% @fixed.each do |f| %>
+  <article class="record" id="issue-<%= h(f.fetch('issue')) %>">
+    <div class="record-side">
+      <p class="id">Issue <%= h(f.fetch('issue')) %></p>
+      <p><%= h(f.fetch('product')) %></p>
+      <time datetime="<%= h(f.fetch('date')) %>"><%= h(format_date(f.fetch('date'))) %></time>
+      <span class="rating"><%= h(f.fetch('rating')) %>, rated by Chromium</span>
+    </div>
+    <div class="record-main">
+      <h3><%= h(f.fetch('title')) %></h3>
+      <p><%= h(f.fetch('summary')) %></p>
+      <p class="links"><%= out_link('Bug report', f.fetch('url')) %></p>
+    </div>
+  </article>
+  <% end %>
+</section>
+
+<section class="wrap thanks">
+  <h2>Also credited</h2>
+  <% @acknowledgements.each do |a| %>
+  <div class="record">
+    <div class="record-side">
+      <p class="id"><%= h(a.fetch('vendor')) %></p>
+      <time datetime="<%= h(a.fetch('date')) %>"><%= h(format_date(a.fetch('date'))) %></time>
+    </div>
+    <div class="record-main">
+      <h3><%= h(a.fetch('title')) %></h3>
+      <p><%= h(a.fetch('summary')) %></p>
+      <p class="links"><% a.fetch('links').each do |l| %><%= out_link(l.fetch('label'), l.fetch('url')) %><% end %></p>
+    </div>
+  </div>
   <% end %>
 </section>

@@ -1,43 +1,60 @@
-<section class="titlepage frame">
-  <div class="titlepage-copy">
-    <p class="kicker">Security research</p>
-    <h1>Jody Ritonga</h1>
-    <p class="lede">I’m an independent security researcher in Tangerang, Indonesia. I read browser and Android code for the small assumptions that turn into real vulnerabilities, then write them up clearly enough to get them fixed.</p>
-    <p class="imprint"><%= number_word(@discoveries.length).capitalize %> public CVEs so far, disclosed to <%= sentence_list(vendors) %>.</p>
-    <p class="titlepage-links"><a href="<%= base('/discoveries/') %>">Open the catalogue</a><a href="mailto:jodyritonga@gmail.com">jodyritonga@gmail.com</a></p>
-  </div>
-  <div class="titlepage-shelf">
-    <p class="shelf-caption"><span class="kicker">On the shelf</span><span>One book for each public CVE, newest on the left. Pick a spine to read its record.</span></p>
-    <%= shelf %>
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1>Jody Ritonga</h1>
+      <p class="lede">I take Android and browsers apart to find where they can be fooled.</p>
+      <p class="dim">Independent security researcher in Tangerang, Indonesia.</p>
+      <p class="actions"><a href="<%= base('/discoveries/') %>"><%= @discoveries.length %> public CVEs</a><a href="mailto:jodyritonga@gmail.com">Email me</a></p>
+    </div>
+    <div class="view" data-view>
+      <%= phone_drawing %>
+      <label class="slider" data-spread hidden><span>Assembled</span><input type="range" min="0" max="100" value="100" aria-label="Take the phone apart"><span>Apart</span></label>
+    </div>
   </div>
 </section>
 
-<section class="contents frame" aria-labelledby="contents-title">
-  <h2 class="kicker" id="contents-title">Contents</h2>
-  <div class="contents-grid">
-    <ol class="toc">
-      <li>
-        <a href="<%= base('/discoveries/') %>">
-          <span class="toc-line"><span class="toc-num">I</span><span class="toc-title">Catalogue</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page"><%= @discoveries.length %> records</span></span>
-          <span class="toc-desc">Every public vulnerability record, filed newest first, with the CVE entry and the vendor’s own advisory.</span>
-        </a>
-      </li>
-      <li>
-        <a href="<%= base('/method/') %>">
-          <span class="toc-line"><span class="toc-num">II</span><span class="toc-title">Method</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">5 steps</span></span>
-          <span class="toc-desc">How an idea becomes a report: the threat model, one thin path, the cheapest oracle, real impact, then disclosure.</span>
-        </a>
-      </li>
-      <li>
-        <a href="<%= base('/about/') %>">
-          <span class="toc-line"><span class="toc-num">III</span><span class="toc-title">About the author</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">since 2023</span></span>
-          <span class="toc-desc">Background, a short chronology, and where to find me.</span>
-        </a>
-      </li>
-    </ol>
-    <blockquote class="epigraph">
-      <p>The model can suggest where to look. The evidence decides what is real.</p>
-      <footer>A working rule for research with LLMs</footer>
-    </blockquote>
+<section class="wrap band">
+  <h2>Where the bugs were</h2>
+  <ol class="parts">
+    <% parts.each_with_index do |part, i| %>
+    <li id="part-<%= part.fetch(:key) %>">
+      <span class="part-no" aria-hidden="true"><%= i + 1 %></span>
+      <div class="part-name"><h3><%= h(part.fetch(:name)) %></h3><p class="dim"><%= h(part.fetch(:problem)) %></p></div>
+      <ul>
+        <% part.fetch(:records).each do |d| %>
+        <li><a href="<%= base('/discoveries/') %>#<%= record_anchor(d) %>"><span class="id"><%= h(d.fetch('id')) %></span><span class="what"><%= h(d.fetch('title')) %></span></a></li>
+        <% end %>
+      </ul>
+    </li>
+    <% end %>
+  </ol>
+</section>
+
+<section class="wrap band">
+  <div class="split">
+    <h2>What you see is a window</h2>
+    <p>On a phone, a long address doesn’t fit. In <a href="<%= base('/discoveries/') %>#cve-2026-102312">CVE-2026-102312</a>, Chrome for Android kept the window over the front and left out the end, which is the part that says whose site it is. Slide it.</p>
+  </div>
+  <div class="gauge" data-gauge>
+    <div class="track">
+      <span class="ghost" aria-hidden="true"></span>
+      <span class="full" aria-hidden="true">login.mybank.example<b>.id-44.evil.test</b></span>
+      <span class="frame" aria-hidden="true"></span>
+      <input type="range" min="0" max="16" value="0" step="1" aria-label="Move the window along the address" aria-valuetext="Shows login.mybank.example">
+    </div>
+    <p class="verdict" role="status"><span data-verdict>Looks like mybank.example</span></p>
+  </div>
+</section>
+
+<section class="wrap band split">
+  <div class="counts">
+    <p><span>On Android</span><span class="cells" aria-hidden="true"><%= cells(android_count) %></span><b><%= android_count %></b></p>
+    <p><span>Spoofing</span><span class="cells" aria-hidden="true"><%= cells(spoofing_count) %></span><b><%= spoofing_count %></b></p>
+    <p><span>Rated High</span><span class="cells" aria-hidden="true"><%= cells(high_count) %></span><b><%= high_count %></b></p>
+  </div>
+  <div>
+    <h2>Mostly Android</h2>
+    <p><%= number_word(android_count).capitalize %> of my <%= number_word(@discoveries.length) %> CVEs are on Android, in Chrome, Edge and Firefox. Beyond browsers, I look at how Android apps trust each other: intents, deep links, content providers, WebViews and shared files.</p>
+    <p class="actions"><a href="<%= base('/discoveries/') %>?show=android">Android CVEs</a><a href="<%= base('/method/') %>">How I work</a></p>
   </div>
 </section>

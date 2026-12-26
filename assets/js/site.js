@@ -1,54 +1,72 @@
-// The shelf: spines are plain links to the catalogue until this runs, then they
-// become a tab list that shows each record on the slip under the shelf.
+// The page is complete without this file: the phone is drawn taken apart, and
+// the CVE list shows every record.
 (() => {
-  document.querySelectorAll('[data-shelf]').forEach((shelf) => {
-    const row = shelf.querySelector('[data-shelf-row]');
-    const spines = [...shelf.querySelectorAll('.spine')];
-    if (!row || !spines.length) return;
+  // Home: open and close the exploded phone.
+  const view = document.querySelector('[data-view]');
+  if (view) {
+    const phone = view.querySelector('.phone');
+    const slider = view.querySelector('[data-spread]');
+    const input = slider.querySelector('input');
+    const set = (value) => phone.style.setProperty('--s', value);
+    let frame = 0;
+    input.addEventListener('input', () => { cancelAnimationFrame(frame); set(input.value / 100); });
+    slider.hidden = false;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !document.hidden) {
+      const start = performance.now() + 350;
+      const step = (now) => {
+        const t = Math.min(1, Math.max(0, (now - start) / 1500));
+        const eased = 1 - (1 - t) ** 4;
+        set(eased);
+        input.value = Math.round(eased * 100);
+        if (t < 1) frame = requestAnimationFrame(step);
+      };
+      set(0);
+      frame = requestAnimationFrame(step);
+    }
+  }
 
-    row.setAttribute('role', 'tablist');
-    row.setAttribute('aria-label', 'Public CVE records');
-
-    const slipFor = (spine) => document.getElementById(spine.dataset.slip);
-
-    spines.forEach((spine, index) => {
-      const slip = slipFor(spine);
-      spine.setAttribute('role', 'tab');
-      spine.setAttribute('aria-controls', spine.dataset.slip);
-      spine.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
-      spine.tabIndex = index === 0 ? 0 : -1;
-      if (slip) {
-        slip.setAttribute('role', 'tabpanel');
-        slip.setAttribute('aria-labelledby', spine.id);
-        slip.tabIndex = -1;
-      }
-    });
-
-    const select = (next, focus) => {
-      spines.forEach((spine) => {
-        const on = spine === next;
-        spine.setAttribute('aria-selected', on ? 'true' : 'false');
-        spine.tabIndex = on ? 0 : -1;
-        const slip = slipFor(spine);
-        if (slip) slip.hidden = !on;
-      });
-      if (focus) next.focus();
+  // Home: slide a 20-character window along a 36-character address.
+  const gauge = document.querySelector('[data-gauge]');
+  if (gauge) {
+    const input = gauge.querySelector('input');
+    const verdict = gauge.querySelector('[data-verdict]');
+    const address = gauge.querySelector('.full').textContent;
+    const update = () => {
+      const at = Number(input.value);
+      const out = at === Number(input.max);
+      gauge.style.setProperty('--p', at);
+      gauge.classList.toggle('out', out);
+      input.setAttribute('aria-valuetext', `Shows ${address.slice(at, at + 20)}`);
+      const words = out ? 'The site is evil.test' : 'Looks like mybank.example';
+      if (verdict.textContent !== words) verdict.textContent = words;
     };
+    input.addEventListener('input', update);
+    update();
+  }
 
-    spines.forEach((spine, index) => {
-      spine.addEventListener('click', (event) => {
-        // Modified clicks still open the catalogue card in a new tab.
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        select(spine, false);
+  // CVE list: filter by platform or browser. The choice lives in the URL (?show=android).
+  const list = document.querySelector('[data-records]');
+  if (list) {
+    const bar = list.querySelector('[data-filters]');
+    const buttons = [...bar.querySelectorAll('button')];
+    const records = [...list.querySelectorAll('.record')];
+    const apply = (name) => {
+      let count = 0;
+      records.forEach((record) => {
+        record.hidden = Boolean(name) && !record.dataset.tags.split(' ').includes(name);
+        if (!record.hidden) count += 1;
       });
-      spine.addEventListener('keydown', (event) => {
-        const keys = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: spines.length - 1 };
-        if (!(event.key in keys)) return;
-        event.preventDefault();
-        const target = (keys[event.key] + spines.length) % spines.length;
-        select(spines[target], true);
-      });
-    });
-  });
+      buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.filter === name)));
+      bar.querySelector('[data-status]').textContent = `Showing ${count} of ${records.length}`;
+    };
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      const name = button.dataset.filter;
+      apply(name);
+      history.replaceState(null, '', name ? `?show=${name}` : location.pathname);
+    }));
+    bar.hidden = false;
+    const asked = new URLSearchParams(location.search).get('show');
+    const match = buttons.find((button) => asked && button.dataset.filter === asked.toLowerCase());
+    if (match) apply(match.dataset.filter);
+  }
 })();

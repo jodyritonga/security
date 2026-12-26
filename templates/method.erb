@@ -1,46 +1,37 @@
-<article class="chapter frame">
-  <header class="chapter-head">
-    <p class="kicker">Chapter II</p>
-    <h1>Method</h1>
-  </header>
-
-  <blockquote class="epigraph">
-    <p>The model can suggest where to look. The evidence decides what is real.</p>
-    <footer>A working rule for research with LLMs</footer>
-  </blockquote>
-
-  <div class="prose">
-    <p class="opening">LLMs help me move through large systems quickly and come up with adversarial ideas I might not have reached alone. They don’t get the final vote. A reproducible test does, and most ideas don’t survive one. These are the five steps an idea has to get through before it turns into a report.</p>
-
-    <ol class="steps">
-      <li>
-        <h2><span class="step-no">1</span>Understand the promise</h2>
-        <p>I start with people, assets, authority, and the boundary that is supposed to hold. A threat model keeps the hunt pointed at consequences that matter.</p>
-        <p class="margin-note">What must stay true?</p>
-      </li>
-      <li>
-        <h2><span class="step-no">2</span>Trace one thin path</h2>
-        <p>I follow one attacker-controlled source through its guards and transformations to one sensitive sink. Keeping the path narrow is what makes the assumptions along it visible.</p>
-        <p class="margin-note">Source to sink, one at a time.</p>
-      </li>
-      <li>
-        <h2><span class="step-no">3</span>Build the cheapest oracle</h2>
-        <p>Exact artifacts, positive controls, direct-boundary probes, and guarded negatives separate real product behaviour from a coincidence that only looks convincing.</p>
-        <p class="margin-note">Try to kill the idea first.</p>
-      </li>
-      <li>
-        <h2><span class="step-no">4</span>Prove the human impact</h2>
-        <p>A primitive becomes a finding only when the attacker gains something and the victim demonstrably loses something. The limitations go into the report too.</p>
-        <p class="margin-note">What did the attacker actually get?</p>
-      </li>
-      <li>
-        <h2><span class="step-no">5</span>Disclose responsibly</h2>
-        <p>I package a reproducible path, the evidence, the root cause, and a practical fix, then give the vendor room to investigate before anything becomes public.</p>
-        <p class="margin-note">Make the fix easy to ship.</p>
-      </li>
-    </ol>
-
-    <p class="end-mark" aria-hidden="true">❧</p>
-    <p class="next-chapter"><span class="kicker">Next</span><a href="<%= base('/about/') %>">Chapter III, About the author</a></p>
+<header class="page-head">
+  <div class="wrap head-in">
+    <div>
+      <h1>How I work</h1>
+      <p class="lede">LLMs help me move through large systems quickly and come up with adversarial ideas I might not have reached alone. They don’t get the final vote. A reproducible test does, and most ideas don’t survive one.</p>
+    </div>
+    <%= PhoneDrawing.single("engine") %>
   </div>
-</article>
+</header>
+
+<ol class="wrap steps">
+  <li>
+    <span class="step-no" aria-hidden="true">1</span>
+    <h2>Understand the promise</h2>
+    <div><p class="step-q">What must stay true?</p><p>I start with people, assets, authority, and the boundary that is supposed to hold. A threat model keeps the hunt pointed at consequences that matter.</p></div>
+  </li>
+  <li>
+    <span class="step-no" aria-hidden="true">2</span>
+    <h2>Trace one thin path</h2>
+    <div><p class="step-q">Source to sink, one at a time.</p><p>I follow one attacker-controlled source through its guards and transformations to one sensitive sink. Keeping the path narrow is what makes the assumptions along it visible.</p></div>
+  </li>
+  <li>
+    <span class="step-no" aria-hidden="true">3</span>
+    <h2>Build the cheapest oracle</h2>
+    <div><p class="step-q">Try to kill the idea first.</p><p>Exact artifacts, positive controls, direct-boundary probes, and guarded negatives separate real product behaviour from a coincidence that only looks convincing.</p></div>
+  </li>
+  <li>
+    <span class="step-no" aria-hidden="true">4</span>
+    <h2>Prove the human impact</h2>
+    <div><p class="step-q">What did the attacker actually get?</p><p>A primitive becomes a finding only when the attacker gains something and the victim demonstrably loses something. The limitations go into the report too.</p></div>
+  </li>
+  <li>
+    <span class="step-no" aria-hidden="true">5</span>
+    <h2>Disclose responsibly</h2>
+    <div><p class="step-q">Make the fix easy to ship.</p><p>I package a reproducible path, the evidence, the root cause, and a practical fix, then give the vendor room to investigate before anything becomes public.</p></div>
+  </li>
+</ol>

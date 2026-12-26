@@ -3,106 +3,87 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Method — Jody Ritonga</title>
+    <title>How I work — Jody Ritonga</title>
     <meta name="description" content="How Jody Ritonga approaches human-led, LLM-assisted vulnerability research and evidence-driven validation.">
     <meta name="author" content="Jody Ritonga">
-    <meta name="color-scheme" content="light">
-    <meta name="theme-color" content="#f6f1e7">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0b0b0b">
     <link rel="icon" type="image/svg+xml" href="/security/assets/images/favicon.svg">
     <link rel="canonical" href="https://jodyritonga.github.io/security/method/">
     <link rel="alternate" type="application/rss+xml" title="Jody Ritonga — Security Research" href="/security/feed.xml">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Method — Jody Ritonga">
+    <meta property="og:title" content="How I work — Jody Ritonga">
     <meta property="og:description" content="How Jody Ritonga approaches human-led, LLM-assisted vulnerability research and evidence-driven validation.">
     <meta property="og:url" content="https://jodyritonga.github.io/security/method/">
     <meta property="og:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
-    <meta property="og:image:alt" content="Jody Ritonga, security research: a row of cloth-bound books, one for each public CVE.">
+    <meta property="og:image:alt" content="Jody Ritonga, Android and browser security research. A technical line drawing of a phone taken apart into layers.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
-    <meta name="twitter:title" content="Method — Jody Ritonga">
+    <meta name="twitter:title" content="How I work — Jody Ritonga">
     <meta name="twitter:description" content="How Jody Ritonga approaches human-led, LLM-assisted vulnerability research and evidence-driven validation.">
-    <link rel="preload" href="/security/assets/fonts/EBGaramond.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/security/assets/css/library.css">
+    <link rel="preload" href="/security/assets/fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/security/assets/css/site.css">
     <script defer src="/security/assets/js/site.js"></script>
   </head>
   <body class="">
     <a class="skip" href="#content">Skip to content</a>
-    <header class="masthead">
-      <div class="frame masthead-inner">
-        <a class="brand" href="/security/">Jody Ritonga</a>
-        <span class="running-head" aria-hidden="true">Method</span>
-        <nav class="nav" aria-label="Primary">
-          <a href="/security/discoveries/">Catalogue</a>
-          <a href="/security/method/" aria-current="page">Method</a>
+    <header class="top">
+      <div class="wrap top-in">
+        <a class="name" href="/security/">Jody Ritonga</a>
+        <nav aria-label="Main">
+          <a href="/security/discoveries/">CVEs</a>
+          <a href="/security/method/" aria-current="page">How I work</a>
           <a href="/security/about/">About</a>
-          <a class="nav-mail" href="mailto:jodyritonga@gmail.com">Write to me</a>
         </nav>
       </div>
     </header>
-    <main id="content"><article class="chapter frame">
-  <header class="chapter-head">
-    <p class="kicker">Chapter II</p>
-    <h1>Method</h1>
-  </header>
-
-  <blockquote class="epigraph">
-    <p>The model can suggest where to look. The evidence decides what is real.</p>
-    <footer>A working rule for research with LLMs</footer>
-  </blockquote>
-
-  <div class="prose">
-    <p class="opening">LLMs help me move through large systems quickly and come up with adversarial ideas I might not have reached alone. They don’t get the final vote. A reproducible test does, and most ideas don’t survive one. These are the five steps an idea has to get through before it turns into a report.</p>
-
-    <ol class="steps">
-      <li>
-        <h2><span class="step-no">1</span>Understand the promise</h2>
-        <p>I start with people, assets, authority, and the boundary that is supposed to hold. A threat model keeps the hunt pointed at consequences that matter.</p>
-        <p class="margin-note">What must stay true?</p>
-      </li>
-      <li>
-        <h2><span class="step-no">2</span>Trace one thin path</h2>
-        <p>I follow one attacker-controlled source through its guards and transformations to one sensitive sink. Keeping the path narrow is what makes the assumptions along it visible.</p>
-        <p class="margin-note">Source to sink, one at a time.</p>
-      </li>
-      <li>
-        <h2><span class="step-no">3</span>Build the cheapest oracle</h2>
-        <p>Exact artifacts, positive controls, direct-boundary probes, and guarded negatives separate real product behaviour from a coincidence that only looks convincing.</p>
-        <p class="margin-note">Try to kill the idea first.</p>
-      </li>
-      <li>
-        <h2><span class="step-no">4</span>Prove the human impact</h2>
-        <p>A primitive becomes a finding only when the attacker gains something and the victim demonstrably loses something. The limitations go into the report too.</p>
-        <p class="margin-note">What did the attacker actually get?</p>
-      </li>
-      <li>
-        <h2><span class="step-no">5</span>Disclose responsibly</h2>
-        <p>I package a reproducible path, the evidence, the root cause, and a practical fix, then give the vendor room to investigate before anything becomes public.</p>
-        <p class="margin-note">Make the fix easy to ship.</p>
-      </li>
-    </ol>
-
-    <p class="end-mark" aria-hidden="true">❧</p>
-    <p class="next-chapter"><span class="kicker">Next</span><a href="/security/about/">Chapter III, About the author</a></p>
+    <main id="content"><header class="page-head">
+  <div class="wrap head-in">
+    <div>
+      <h1>How I work</h1>
+      <p class="lede">LLMs help me move through large systems quickly and come up with adversarial ideas I might not have reached alone. They don’t get the final vote. A reproducible test does, and most ideas don’t survive one.</p>
+    </div>
+    <svg class="phone solo" viewBox="-6 -254 790 424" aria-hidden="true"><g class="layer"><g transform="translate(0 6)"><g transform="matrix(0.8 0.42 -0.86 0.4 533 -248)"><rect class="o" x="0" y="0" width="300" height="620" rx="40"/></g></g><path class="e" d="M19.2 1.1v6M753.6 -123.1v6"/><g transform="matrix(0.8 0.42 -0.86 0.4 533 -248)"><rect class="o" x="0" y="0" width="300" height="620" rx="40"/><path class="s" d="M30 88h150"/><path class="d" d="M30 120h240M30 138h226M30 156h168M30 192h240M30 210h232M30 228h214M30 246h150M30 282h240M30 300h96"/><rect class="s" x="30" y="330" width="240" height="180" rx="0"/><path class="s" d="M30 420.0L31 417.3L35 406.7L39 396.7L43 387.6L47 379.8L51 373.7L55 369.2L59 366.7L63 365.9L67 366.8L71 369.1L75 372.6L79 376.9L83 381.6L87 386.5L91 391.1L95 395.2L99 398.6L103 401.2L107 402.9L111 403.8L115 404.0L119 403.8L123 403.5L127 403.3L131 403.5L135 404.4L139 406.3L143 409.3L147 413.6"/><path class="d" d="M30 470L34 489.7L38 488.7L42 487.2L46 485.2L50 482.8L54 480.1L58 477.2L62 474.3L66 471.4L70 468.8L74 466.4L78 464.5L82 463.1L86 462.2L90 462.0L94 462.4L98 463.4L102 464.9L106 466.9L110 469.4L114 472.1L118 475.0L122 477.9L126 480.8L130 483.4L134 485.7L138 487.6L142 489.0L146 489.8L150 490.0"/><rect class="p" x="150" y="426" width="12" height="12" rx="0"/><rect class="d" x="150" y="438" width="12" height="12" rx="0"/><rect class="p" x="150" y="450" width="12" height="12" rx="0"/><rect class="d" x="150" y="462" width="12" height="12" rx="0"/><rect class="p" x="150" y="474" width="12" height="12" rx="0"/><rect class="p" x="150" y="486" width="12" height="12" rx="0"/><rect class="p" x="150" y="498" width="12" height="12" rx="0"/><rect class="d" x="162" y="450" width="12" height="12" rx="0"/><rect class="p" x="162" y="462" width="12" height="12" rx="0"/><rect class="p" x="162" y="474" width="12" height="12" rx="0"/><rect class="p" x="162" y="486" width="12" height="12" rx="0"/><rect class="p" x="162" y="498" width="12" height="12" rx="0"/><rect class="p" x="174" y="474" width="12" height="12" rx="0"/><rect class="p" x="174" y="486" width="12" height="12" rx="0"/><rect class="p" x="174" y="498" width="12" height="12" rx="0"/><rect class="p" x="186" y="486" width="12" height="12" rx="0"/><rect class="p" x="186" y="498" width="12" height="12" rx="0"/><rect class="p" x="198" y="474" width="12" height="12" rx="0"/><rect class="p" x="198" y="486" width="12" height="12" rx="0"/><rect class="p" x="198" y="498" width="12" height="12" rx="0"/><rect class="p" x="210" y="462" width="12" height="12" rx="0"/><rect class="p" x="210" y="474" width="12" height="12" rx="0"/><rect class="p" x="210" y="486" width="12" height="12" rx="0"/><rect class="p" x="210" y="498" width="12" height="12" rx="0"/><rect class="p" x="222" y="426" width="12" height="12" rx="0"/><rect class="d" x="222" y="438" width="12" height="12" rx="0"/><rect class="p" x="222" y="450" width="12" height="12" rx="0"/><rect class="d" x="222" y="462" width="12" height="12" rx="0"/><rect class="p" x="222" y="474" width="12" height="12" rx="0"/><rect class="p" x="222" y="486" width="12" height="12" rx="0"/><rect class="p" x="222" y="498" width="12" height="12" rx="0"/><rect class="d" x="234" y="402" width="12" height="12" rx="0"/><rect class="p" x="234" y="414" width="12" height="12" rx="0"/><rect class="d" x="234" y="426" width="12" height="12" rx="0"/><rect class="p" x="234" y="438" width="12" height="12" rx="0"/><rect class="d" x="234" y="450" width="12" height="12" rx="0"/><rect class="p" x="234" y="462" width="12" height="12" rx="0"/><rect class="p" x="234" y="474" width="12" height="12" rx="0"/><rect class="p" x="234" y="486" width="12" height="12" rx="0"/><rect class="p" x="234" y="498" width="12" height="12" rx="0"/><rect class="d" x="246" y="390" width="12" height="12" rx="0"/><rect class="p" x="246" y="402" width="12" height="12" rx="0"/><rect class="d" x="246" y="414" width="12" height="12" rx="0"/><rect class="p" x="246" y="426" width="12" height="12" rx="0"/><rect class="d" x="246" y="438" width="12" height="12" rx="0"/><rect class="p" x="246" y="450" width="12" height="12" rx="0"/><rect class="d" x="246" y="462" width="12" height="12" rx="0"/><rect class="p" x="246" y="474" width="12" height="12" rx="0"/><rect class="p" x="246" y="486" width="12" height="12" rx="0"/><rect class="p" x="246" y="498" width="12" height="12" rx="0"/><rect class="p" x="258" y="390" width="12" height="12" rx="0"/><rect class="d" x="258" y="402" width="12" height="12" rx="0"/><rect class="p" x="258" y="414" width="12" height="12" rx="0"/><rect class="d" x="258" y="426" width="12" height="12" rx="0"/><rect class="p" x="258" y="438" width="12" height="12" rx="0"/><rect class="d" x="258" y="450" width="12" height="12" rx="0"/><rect class="p" x="258" y="462" width="12" height="12" rx="0"/><rect class="p" x="258" y="474" width="12" height="12" rx="0"/><rect class="p" x="258" y="486" width="12" height="12" rx="0"/><rect class="p" x="258" y="498" width="12" height="12" rx="0"/><circle class="d" cx="72" cy="356" r="11"/><path class="d" d="M30 534h240M30 552h226M30 570h132"/></g></g></svg>
   </div>
-</article>
+</header>
+
+<ol class="wrap steps">
+  <li>
+    <span class="step-no" aria-hidden="true">1</span>
+    <h2>Understand the promise</h2>
+    <div><p class="step-q">What must stay true?</p><p>I start with people, assets, authority, and the boundary that is supposed to hold. A threat model keeps the hunt pointed at consequences that matter.</p></div>
+  </li>
+  <li>
+    <span class="step-no" aria-hidden="true">2</span>
+    <h2>Trace one thin path</h2>
+    <div><p class="step-q">Source to sink, one at a time.</p><p>I follow one attacker-controlled source through its guards and transformations to one sensitive sink. Keeping the path narrow is what makes the assumptions along it visible.</p></div>
+  </li>
+  <li>
+    <span class="step-no" aria-hidden="true">3</span>
+    <h2>Build the cheapest oracle</h2>
+    <div><p class="step-q">Try to kill the idea first.</p><p>Exact artifacts, positive controls, direct-boundary probes, and guarded negatives separate real product behaviour from a coincidence that only looks convincing.</p></div>
+  </li>
+  <li>
+    <span class="step-no" aria-hidden="true">4</span>
+    <h2>Prove the human impact</h2>
+    <div><p class="step-q">What did the attacker actually get?</p><p>A primitive becomes a finding only when the attacker gains something and the victim demonstrably loses something. The limitations go into the report too.</p></div>
+  </li>
+  <li>
+    <span class="step-no" aria-hidden="true">5</span>
+    <h2>Disclose responsibly</h2>
+    <div><p class="step-q">Make the fix easy to ship.</p><p>I package a reproducible path, the evidence, the root cause, and a practical fix, then give the vendor room to investigate before anything becomes public.</p></div>
+  </li>
+</ol>
 </main>
-    <footer class="colophon">
-      <div class="frame colophon-inner">
-        <div class="colophon-sign">
-          <a class="brand" href="/security/">Jody Ritonga</a>
-          <p>Independent security research.<br>Tangerang, Indonesia.</p>
-        </div>
-        <div class="colophon-note">
-          <h2>Colophon</h2>
-          <p>Set in EB Garamond, Georg Duffner’s revival of Claude Garamont’s sixteenth-century type, with IBM Plex Mono for the catalogue cards. Both are served from this site. Built by a small Ruby script and published on GitHub Pages, with no trackers and no third-party requests.</p>
-        </div>
-        <ul class="colophon-links">
-          <li><a href="mailto:jodyritonga@gmail.com">jodyritonga@gmail.com</a></li>
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <a class="foot-mail" href="mailto:jodyritonga@gmail.com">jodyritonga@gmail.com</a>
+        <ul>
           <li><a href="https://github.com/jodyritonga" rel="noreferrer">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/jodyritonga" rel="noreferrer">LinkedIn</a></li>
           <li><a href="/security/feed.xml">RSS</a></li>
-          <li class="colophon-year">© 2026</li>
         </ul>
+        <p>© 2026 Jody Ritonga. No trackers, no third-party requests.</p>
       </div>
     </footer>
   </body>

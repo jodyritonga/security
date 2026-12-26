@@ -1,0 +1,38 @@
+[
+  {
+    "issue": "582927053",
+    "date": "2026-11-07",
+    "product": "Chrome for Android",
+    "rating": "Medium",
+    "title": "Reloading a page could put any address in the bar",
+    "summary": "When someone reloaded a malicious page, it could make the address bar show any address it chose while its own content stayed on screen.",
+    "url": "https://issues.chromium.org/issues/582927053"
+  },
+  {
+    "issue": "551306024",
+    "date": "2026-08-24",
+    "product": "Chrome for Android",
+    "rating": "Low",
+    "title": "Right-to-left domain endings pushed the real site out of view",
+    "summary": "When a long address ended in a right-to-left script, Chrome scrolled past the part that names the site. Only text chosen by the attacker stayed visible.",
+    "url": "https://issues.chromium.org/issues/551306024"
+  },
+  {
+    "issue": "548945727",
+    "date": "2026-08-19",
+    "product": "Chrome for Android",
+    "rating": "Low",
+    "title": "The Bookmarks widget leaked Chrome’s trust token",
+    "summary": "The widget exposed the token Chrome uses to recognise its own requests. An app hosting the widget could take it and have Chrome open an address as if Chrome itself had asked.",
+    "url": "https://issues.chromium.org/issues/548945727"
+  },
+  {
+    "issue": "513983289",
+    "date": "2026-05-17",
+    "product": "Chrome",
+    "rating": "Medium",
+    "title": "A file permission prompt appeared over the wrong site",
+    "summary": "A page could ask for permission to write files, then move to another site. The prompt appeared while the address bar already showed the new one. Chrome’s team found it no longer happened in July 2026, without identifying which change fixed it.",
+    "url": "https://issues.chromium.org/issues/513983289"
+  }
+]

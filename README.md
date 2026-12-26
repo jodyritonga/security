@@ -1,35 +1,52 @@
 # Jody Ritonga — Security Research
 
-Static GitHub Pages portfolio for Jody Ritonga, an independent browser, mobile, and web application security researcher. The published site has a title page, a catalogue of public CVE records, a method chapter, and an about page. Unpublished writing stays local and is excluded from Git.
+Static GitHub Pages portfolio for Jody Ritonga, an independent Android and browser security researcher: a home page, the list of public CVEs, how I work, and an about page. Unpublished writing stays local and is excluded from the build.
 
-## Update the portfolio
+## Add a CVE
 
-Edit `content/data/discoveries.json` for public records, then rebuild the static pages:
+Add a record at the top of `content/data/discoveries.json`, then rebuild:
 
 ```sh
-rtk ruby scripts/build.rb
+ruby scripts/build.rb
 ```
 
-Each record needs `id`, `date`, `vendor`, `product`, `spine` (a short label that fits on a book spine, such as `Edge for Android`), `class`, `title`, `summary`, `reference`, and `cve_url`. A new vendor falls back to a slate cloth; add it to `CLOTH` in `scripts/build.rb` to give it its own colour.
+| Field | What goes in it |
+| --- | --- |
+| `id`, `cve_url` | The CVE number and its cve.org link |
+| `date` | Day the vendor published the advisory |
+| `vendor`, `browser`, `product` | For example `Google`, `Chrome`, `Chrome for Android`. `browser` drives the counts and filters |
+| `android` | `true` if the bug is on Android. Drives the Android count and filter |
+| `part` | `address`, `interface`, `engine` or `files` |
+| `kind` | `spoofing` or `data`. The spoofing total on the CVE page is counted from this |
+| `class`, `title`, `summary` | Bug class, then plain-language text based only on public sources |
+| `fixed` | First fixed version |
+| `rating`, `rated_by` | The vendor's own severity, not a third-party CVSS score. Use `null` if the vendor gives none |
+| `reference` | Vendor advisory |
+| `issue`, `also_credited`, `extra_links` | Optional: public bug report, people who share the credit, other advisories |
 
-The generated site is served from the repository root. To preview the project at the same `/security/` path used by GitHub Pages:
+Only add a record once the vendor has published it. Reports that Chrome has fixed and opened to the public, but that have no CVE, go in `content/data/fixed.json`; move them to `discoveries.json` when the CVE is published. Thank-you mentions go in `content/data/acknowledgements.json`.
+
+The home page groups records by `part`, the layer of the phone where the bug was. The layers are listed in `PARTS` in `scripts/build.rb`.
+
+## Preview
 
 ```sh
-cd /Users/jody/sites
-rtk python3 -m http.server 8000
+cd /Users/jody/Sites
+python3 -m http.server 8000
 ```
 
 Open `http://127.0.0.1:8000/security/`.
 
-## Visual design
+## Design
 
-The site is laid out like a small library. Warm paper (`#f6f1e7`), near-black ink, and one rubric red (`#9b3222`) used the way early printers used red ink: for chapter numbers, drop caps, labels and margin notes. Colour otherwise appears only as book cloth on the shelf.
+An engineering drawing in one ink on black. The home page opens with a phone taken apart into the layers where the bugs were, and each layer is numbered and listed underneath like the parts list on a technical drawing.
 
-- **Title page** (`templates/home.erb`): the name and a short introduction beside a shelf with one book per CVE. Each vendor has its own cloth, so a vendor's records read as a series. Spines carry the product, the bug class, the vendor, and a library call-number sticker. Without JavaScript each spine links to its catalogue card; `assets/js/site.js` turns the shelf into an accessible tab list (click, arrow keys, Home, End) that shows the record on a slip below. A table of contents with dotted leaders follows.
-- **Catalogue** (`templates/discoveries.erb`): each record is a library index card set in IBM Plex Mono, with the call number in the corner, the vendor as main entry, subject tracings, and the rod hole.
-- **Method and About**: book chapters with an epigraph, a drop cap and small-caps first line, hanging step numbers, and margin notes that move into the right margin on wide screens. The about page ends with a cataloguing-in-publication block.
-- **Running head and colophon**: the header shows the current chapter in italics like a book's running head, and the footer is a colophon.
+- **Colour:** `#ededea` on `#0b0b0b`, with greys for detail. Red `#ff5b45` is reserved for what was hidden from the user and for High ratings.
+- **Type:** Geist Mono, self-hosted in `assets/fonts/` under the SIL Open Font License. The site makes no third-party requests.
+- **The phone** is inline SVG built by `scripts/phone_drawing.rb`. Each layer is drawn flat and laid down with one matrix, so adding detail means adding shapes in a 300 by 620 space. The slider sets `--s`, how far apart the layers are.
+- **The address window** is a simplified version of CVE-2026-102312: a 20-character window over a 36-character address.
+- **Without JavaScript** the phone is shown taken apart and the CVE list is complete. With reduced motion on, the opening animation is skipped.
 
-Type is EB Garamond (full version from google/fonts, kept for its true small caps and old-style figures, which the Google Fonts CDN strips) and IBM Plex Mono. Both are subset to Latin and self-hosted in `assets/fonts/` under the SIL Open Font License, so the site makes no third-party requests. There are no images besides the favicon and the social card (`assets/images/social-card.png`, 1200×630). Motion is limited to spines lifting on hover and selection, and is disabled under `prefers-reduced-motion`.
+To redraw the social card, save the output of `ruby scripts/build.rb card` as `_card.html` in the repository root, open it through the preview server at 1200 by 630, take a screenshot into `assets/images/social-card.png`, and delete `_card.html`.
 
-All styles live in `assets/css/library.css`. Shared header and colophon are in `templates/layout.erb`; spine, slip and catalogue-card markup is generated by helpers in `scripts/build.rb`. Rebuild after editing templates.
+Styles are in `assets/css/site.css`, the header and footer in `templates/layout.erb`, and record markup in `scripts/build.rb`.

@@ -5,30 +5,31 @@ require "erb"
 require "fileutils"
 require "json"
 require "time"
+require_relative "phone_drawing"
 
 ROOT = File.expand_path("..", __dir__)
 BASE_PATH = "/security"
 SITE_ORIGIN = "https://jodyritonga.github.io"
 
-# Book-cloth colours, one per vendor, so each vendor's records read as a series
-# on the shelf. Light cloths take dark ink; dark cloths take cream foil.
-CLOTH = {
-  "Google" => { cloth: "#2f4a3b", foil: "#eadfc6" },
-  "Microsoft" => { cloth: "#2b3c55", foil: "#e6dcc4" },
-  "Apple" => { cloth: "#6c2d28", foil: "#efe1c8" },
-  "Mozilla" => { cloth: "#b38d4a", foil: "#241d12" }
-}.freeze
-DEFAULT_CLOTH = { cloth: "#4b4f55", foil: "#e8dec8" }.freeze
+# Order of the browser tiles and filters. New browsers are appended after these.
+BROWSER_ORDER = %w[Chrome Edge Safari Firefox].freeze
 
-# Spine proportions cycle so the shelf never looks machine-ruled.
-SPINE_HEIGHTS = [93, 89, 100, 91, 96, 90, 94].freeze
-SPINE_WIDTHS = [64, 58, 70, 60, 66, 57, 62].freeze
+# The layers of the phone on the home page, top first. Every record names one of
+# these keys in its "part" field.
+PARTS = [
+  { key: "address", name: "Address bar", problem: "Showed the wrong address, or none at all." },
+  { key: "interface", name: "Browser interface", problem: "Prompts and sheets that misled the person using them." },
+  { key: "engine", name: "Page engine", problem: "Let a website read what it shouldn’t." },
+  { key: "files", name: "Files and apps", problem: "Let another app reach Chrome’s private files." }
+].freeze
 
 NUMBER_WORDS = %w[zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty].freeze
 
 class SiteBuilder
   def initialize
     @discoveries = JSON.parse(File.read(File.join(ROOT, "content", "data", "discoveries.json")))
+    @acknowledgements = JSON.parse(File.read(File.join(ROOT, "content", "data", "acknowledgements.json")))
+    @fixed = JSON.parse(File.read(File.join(ROOT, "content", "data", "fixed.json")))
     @writeups = [] # Draft write-ups stay local until publication is authorized.
   end
 
@@ -53,12 +54,26 @@ class SiteBuilder
     NUMBER_WORDS[count] || count.to_s
   end
 
-  def vendors
-    @discoveries.map { |d| d.fetch("vendor") }.uniq.sort
+  def browser_counts
+    found = @discoveries.map { |d| d.fetch("browser") }.uniq
+    (BROWSER_ORDER & found | found).map { |b| [b, @discoveries.count { |d| d.fetch("browser") == b }] }
   end
 
-  def vendor_counts
-    vendors.map { |v| [v, @discoveries.count { |d| d.fetch("vendor") == v }] }
+  def android_count
+    @discoveries.count { |d| d["android"] }
+  end
+
+  # Filter buttons on the CVE page: [label, count]. "Android" cuts across browsers.
+  def filters
+    [["Android", android_count]] + browser_counts
+  end
+
+  def tags(discovery)
+    [discovery.fetch("browser"), ("Android" if discovery["android"])].compact.join(" ").downcase
+  end
+
+  def spoofing_count
+    @discoveries.count { |d| d.fetch("kind") == "spoofing" }
   end
 
   def sentence_list(items)
@@ -75,79 +90,65 @@ class SiteBuilder
     %(<a href="#{base(path)}"#{current}>#{h(label)}</a>)
   end
 
-  def call_number(discovery)
-    discovery.fetch("id").split("-").map { |part| "<span>#{h(part)}</span>" }.join
+  # The local font subsets have no arrow glyphs, so arrows are drawn.
+  def arrow(direction = :out)
+    path = direction == :out ? "M5 11 11 5M6 5h5v5" : "M3 8h10M9 4l4 4-4 4"
+    %(<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="#{path}"/></svg>)
   end
 
-  # One record as a book spine. Without JavaScript the spine is a plain link to
-  # the catalogue card; site.js upgrades the shelf into a tab list.
-  def spine(discovery, index)
-    cloth = CLOTH.fetch(discovery.fetch("vendor"), DEFAULT_CLOTH)
-    anchor = record_anchor(discovery)
-    style = [
-      "--cloth:#{cloth[:cloth]}",
-      "--foil:#{cloth[:foil]}",
-      "--h:#{SPINE_HEIGHTS[index % SPINE_HEIGHTS.length]}%",
-      "--w:#{SPINE_WIDTHS[index % SPINE_WIDTHS.length]}px"
-    ].join(";")
-    band = %w[band-a band-b band-c][index % 3]
+  def out_link(label, url)
+    %(<a href="#{h(url)}" rel="noreferrer">#{h(label)}#{arrow}</a>)
+  end
+
+  def rating(discovery)
+    return "" unless discovery["rating"]
+
+    level = discovery.fetch("rating")
+    %(<span class="rating rating-#{h(level.downcase)}">#{h(level)}<span class="rated-by">, rated by #{h(discovery.fetch("rated_by"))}</span></span>)
+  end
+
+  def record_links(discovery)
+    links = [["CVE record", discovery.fetch("cve_url")], ["#{discovery.fetch("vendor")} advisory", discovery.fetch("reference")]]
+    links << ["Bug report", discovery["issue"]] if discovery["issue"]
+    links.concat(discovery.fetch("extra_links", []).map { |l| [l.fetch("label"), l.fetch("url")] })
+    links.map { |label, url| out_link(label, url) }.join
+  end
+
+  def record(discovery)
+    also = discovery["also_credited"]
     <<~HTML.strip
-      <a class="spine #{band}" id="spine-#{anchor}" href="#{base("/discoveries/")}##{anchor}" data-slip="slip-#{anchor}" style="#{style}" aria-label="#{h(discovery.fetch("id"))}: #{h(discovery.fetch("title"))}">
-        <span class="spine-text"><span class="spine-title">#{h(discovery.fetch("spine", discovery.fetch("product")))}</span><span class="spine-sub">#{h(discovery.fetch("class"))}</span></span>
-        <span class="spine-vendor">#{h(discovery.fetch("vendor"))}</span>
-        <span class="spine-label" aria-hidden="true">#{call_number(discovery)}</span>
-      </a>
-    HTML
-  end
-
-  def slip(discovery, index)
-    anchor = record_anchor(discovery)
-    hidden = index.zero? ? "" : " hidden"
-    <<~HTML.strip
-      <div class="slip" id="slip-#{anchor}"#{hidden}>
-        <p class="slip-meta"><span>#{h(discovery.fetch("id"))}</span><span>#{h(discovery.fetch("vendor"))}</span><time datetime="#{h(discovery.fetch("date"))}">#{h(format_date(discovery.fetch("date")))}</time></p>
-        <h3>#{h(discovery.fetch("title"))}</h3>
-        <p class="slip-summary">#{h(discovery.fetch("summary"))}</p>
-        <p class="slip-links"><a href="#{h(discovery.fetch("cve_url"))}" rel="noreferrer">CVE record&nbsp;↗</a><a href="#{h(discovery.fetch("reference"))}" rel="noreferrer">Vendor advisory&nbsp;↗</a></p>
-      </div>
-    HTML
-  end
-
-  def shelf
-    spines = @discoveries.each_with_index.map { |d, i| spine(d, i) }.join("\n")
-    slips = @discoveries.each_with_index.map { |d, i| slip(d, i) }.join("\n")
-    <<~HTML
-      <div class="shelf" data-shelf>
-        <div class="shelf-row" data-shelf-row>
-          #{spines}
-          <span class="bookend" aria-hidden="true"></span>
+      <article class="record" id="#{record_anchor(discovery)}" data-tags="#{h(tags(discovery))}">
+        <div class="record-side">
+          <p class="id">#{h(discovery.fetch("id"))}</p>
+          <p>#{h(discovery.fetch("product"))}</p>
+          <time datetime="#{h(discovery.fetch("date"))}">#{h(format_date(discovery.fetch("date")))}</time>
+          #{rating(discovery)}
         </div>
-        <div class="shelf-board" aria-hidden="true"></div>
-        <div class="slips" aria-live="polite">
-          #{slips}
+        <div class="record-main">
+          <h2>#{h(discovery.fetch("title"))}</h2>
+          <p>#{h(discovery.fetch("summary"))}</p>
+          <p class="record-facts"><span>Fixed in #{h(discovery.fetch("fixed"))}</span>#{also ? "<span>Shared credit with #{h(sentence_list(also))}</span>" : ""}</p>
+          <p class="links">#{record_links(discovery)}</p>
         </div>
-      </div>
-    HTML
-  end
-
-  # One record as a library index card: call number in the corner, the vendor
-  # as main entry, a typed body, subject tracings, and the rod hole.
-  def catalog_card(discovery)
-    anchor = record_anchor(discovery)
-    <<~HTML.strip
-      <article class="catcard" id="#{anchor}">
-        <p class="catcard-call" aria-label="Call number #{h(discovery.fetch("id"))}">#{call_number(discovery)}</p>
-        <div class="catcard-body">
-          <p class="catcard-main">#{h(discovery.fetch("vendor"))}.</p>
-          <h2>#{h(discovery.fetch("title"))}.</h2>
-          <p class="catcard-imprint">#{h(discovery.fetch("product"))}, <time datetime="#{h(discovery.fetch("date"))}">#{h(format_date(discovery.fetch("date")))}</time>.</p>
-          <p class="catcard-summary">#{h(discovery.fetch("summary"))}</p>
-          <p class="catcard-tracings">1. #{h(discovery.fetch("class"))}. 2. #{h(discovery.fetch("product"))}.</p>
-          <p class="catcard-links"><a href="#{h(discovery.fetch("cve_url"))}" rel="noreferrer">CVE record&nbsp;↗</a><a href="#{h(discovery.fetch("reference"))}" rel="noreferrer">Vendor advisory&nbsp;↗</a></p>
-        </div>
-        <span class="catcard-hole" aria-hidden="true"></span>
       </article>
     HTML
+  end
+
+  def parts
+    PARTS.map { |part| part.merge(records: @discoveries.select { |d| d.fetch("part") == part.fetch(:key) }) }
+  end
+
+  def phone_drawing
+    PhoneDrawing.render(parts.map { |part| part.merge(count: part.fetch(:records).length) })
+  end
+
+  # A count drawn as one cell per CVE.
+  def cells(count)
+    @discoveries.each_index.map { |i| i < count ? '<i class="on"></i>' : "<i></i>" }.join
+  end
+
+  def high_count
+    @discoveries.count { |d| d["rating"] == "High" }
   end
 
   def render(template)
@@ -155,12 +156,11 @@ class SiteBuilder
     ERB.new(File.read(path), trim_mode: "-").result(binding)
   end
 
-  def write_page(output:, template:, title:, description:, active:, canonical:, running_head: nil, body_class: "", social_image: nil, og_type: "website", article: nil)
+  def write_page(output:, template:, title:, description:, active:, canonical:, body_class: "", social_image: nil, og_type: "website", article: nil)
     @page_title = title
     @page_description = description
     @active_nav = active
     @canonical_path = canonical
-    @running_head = running_head
     @body_class = body_class
     @social_image = social_image
     @og_type = og_type
@@ -219,7 +219,7 @@ class SiteBuilder
       output: "index.html",
       template: "home",
       title: "Jody Ritonga — Security Research",
-      description: "Jody Ritonga is an independent security researcher in Tangerang, Indonesia, working on browser and Android security. #{number_word(@discoveries.length).capitalize} public CVEs.",
+      description: "Jody Ritonga is an independent security researcher in Tangerang, Indonesia, working on Android and browser security. #{number_word(@discoveries.length).capitalize} public CVEs.",
       active: "home",
       canonical: "/",
       body_class: "home"
@@ -227,11 +227,10 @@ class SiteBuilder
     write_page(
       output: "discoveries/index.html",
       template: "discoveries",
-      title: "Catalogue — Jody Ritonga",
-      description: "Public CVE records and coordinated vulnerability disclosures by Jody Ritonga, filed newest first.",
+      title: "CVEs — Jody Ritonga",
+      description: "Every public CVE credited to Jody Ritonga, newest first, with what went wrong and where it was fixed.",
       active: "discoveries",
-      canonical: "/discoveries/",
-      running_head: "Catalogue"
+      canonical: "/discoveries/"
     )
     @writeups.each do |writeup|
       @article_content = File.read(File.join(ROOT, writeup.fetch("content_file")))
@@ -242,7 +241,6 @@ class SiteBuilder
         description: writeup.fetch("excerpt"),
         active: "blog",
         canonical: "/blog/#{writeup.fetch("slug")}/",
-        running_head: writeup.fetch("title"),
         body_class: "article",
         social_image: writeup.fetch("cover"),
         og_type: "article",
@@ -252,33 +250,34 @@ class SiteBuilder
     write_page(
       output: "method/index.html",
       template: "method",
-      title: "Method — Jody Ritonga",
+      title: "How I work — Jody Ritonga",
       description: "How Jody Ritonga approaches human-led, LLM-assisted vulnerability research and evidence-driven validation.",
       active: "method",
-      canonical: "/method/",
-      running_head: "Method"
+      canonical: "/method/"
     )
     write_page(
       output: "about/index.html",
       template: "about",
-      title: "About the author — Jody Ritonga",
-      description: "About Jody Ritonga, an independent browser, mobile, and web application security researcher in Indonesia.",
+      title: "About — Jody Ritonga",
+      description: "About Jody Ritonga, an independent Android and browser security researcher in Indonesia.",
       active: "about",
-      canonical: "/about/",
-      running_head: "About the author"
+      canonical: "/about/"
     )
     write_page(
       output: "404.html",
       template: "not_found",
-      title: "Errata — Jody Ritonga",
+      title: "Page not found — Jody Ritonga",
       description: "The requested page could not be found.",
       active: nil,
-      canonical: "/404.html",
-      running_head: "Errata"
+      canonical: "/404.html"
     )
     build_feeds
     puts "Built Jody Ritonga portfolio with #{@discoveries.length} public records and #{@writeups.length} write-ups."
   end
 end
 
-SiteBuilder.new.build
+if ARGV.first == "card"
+  puts SiteBuilder.new.render("social_card")
+else
+  SiteBuilder.new.build
+end

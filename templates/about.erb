@@ -1,44 +1,23 @@
-<article class="chapter frame">
-  <header class="chapter-head">
-    <p class="kicker">Chapter III</p>
-    <h1>About the author</h1>
-  </header>
-
-  <div class="about-grid">
-    <div class="prose">
-      <p class="opening">My name is Jody Ritonga. I’m a security researcher and builder in Tangerang, Indonesia. I like messy systems, precise evidence, and finding the one small assumption that changes everything.</p>
-      <p>My work covers browser security, Android and mobile apps, and web application testing. I use LLMs as research partners for threat modelling and reading source code. The technical judgment stays with me.</p>
-      <p>I’m happiest when an ambiguous behaviour becomes a clean source-to-sink story, a proof of concept anyone can reproduce, and a report that helps someone ship a real fix.</p>
-
-      <h2 class="kicker section-label">Chronology</h2>
-      <ol class="chronology">
-        <li><span class="when">2025 – now</span><div><h3>Independent bug hunter</h3><p>Browser and application security research, reproducible PoCs, source-to-sink analysis, and responsible disclosure.</p></div></li>
-        <li><span class="when">2024</span><div><h3>Technical Consultant Intern, TruVisor.io</h3><p>Client requirements, software and hardware testing, maintenance, and technical solution support.</p></div></li>
-        <li><span class="when">2023</span><div><h3>Freelance web application pentester</h3><p>Black-box testing, manual validation, and remediation guidance for confidential clients.</p></div></li>
-      </ol>
-
-      <p class="about-contact">The quickest way to reach me is by email at <a href="mailto:jodyritonga@gmail.com">jodyritonga@gmail.com</a>. I’m also on <a href="https://github.com/jodyritonga" rel="noreferrer">GitHub</a> and <a href="https://www.linkedin.com/in/jodyritonga" rel="noreferrer">LinkedIn</a>.</p>
+<header class="page-head">
+  <div class="wrap head-in">
+    <div>
+      <h1>About me</h1>
+      <p class="lede">I’m a security researcher and builder in Tangerang, Indonesia. I like messy systems, precise evidence, and finding the one small assumption that changes everything.</p>
     </div>
-
-    <aside class="about-aside">
-      <h2 class="kicker">Particulars</h2>
-      <dl class="particulars">
-        <div><dt>Based in</dt><dd>Tangerang, Indonesia</dd></div>
-        <div><dt>Focused on</dt><dd>Browsers, mobile, web</dd></div>
-        <div><dt>Public record</dt><dd><a href="<%= base('/discoveries/') %>"><%= @discoveries.length %> CVEs</a></dd></div>
-        <div><dt>Research style</dt><dd>Human-led, LLM-assisted</dd></div>
-        <div><dt>Off-screen</dt><dd>Curious tools and good coffee</dd></div>
-      </dl>
-
-      <figure class="cip">
-        <figcaption>Cataloguing-in-publication data</figcaption>
-        <div class="cip-card">
-          <p>Ritonga, Jody.</p>
-          <p class="cip-indent">Security research / Jody Ritonga. — Tangerang, Indonesia, 2023–</p>
-          <p class="cip-indent"><%= @discoveries.length %> public CVE records ; <%= vendors.length %> vendors.</p>
-          <p class="cip-indent">1. Web browsers — Security measures. 2. Android (Electronic resource) — Security measures. 3. Web applications — Security measures. I. Title.</p>
-        </div>
-      </figure>
-    </aside>
+    <%= PhoneDrawing.single("files") %>
   </div>
-</article>
+</header>
+
+<div class="wrap about">
+  <div class="prose">
+    <p>My work covers Android apps and the Android system, browser security, and web application testing. On Android I look at how apps trust each other: intents, deep links, content providers, WebViews and shared files.</p>
+    <p>I use LLMs as research partners for threat modelling and reading source code. The technical judgment stays with me.</p>
+    <p>I’m happiest when an ambiguous behaviour becomes a clean source-to-sink story, a proof of concept anyone can reproduce, and a report that helps someone ship a real fix.</p>
+    <p>Off-screen: curious tools and good coffee.</p>
+  </div>
+  <ol class="jobs">
+    <li><span>2025 to now</span><div><h2>Independent bug hunter</h2><p>Android and browser security research, reproducible PoCs, and responsible disclosure. <a href="<%= base('/discoveries/') %>"><%= @discoveries.length %> public CVEs</a> so far.</p></div></li>
+    <li><span>2024</span><div><h2>Technical Consultant Intern, TruVisor.io</h2><p>Client requirements, software and hardware testing, maintenance, and technical solution support.</p></div></li>
+    <li><span>2023</span><div><h2>Freelance web application pentester</h2><p>Black-box testing, manual validation, and remediation guidance for confidential clients.</p></div></li>
+  </ol>
+</div>
