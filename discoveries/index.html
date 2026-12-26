@@ -16,16 +16,16 @@
     <meta property="og:description" content="Every public CVE credited to Jody Ritonga, newest first, with what went wrong and where it was fixed.">
     <meta property="og:url" content="https://jodyritonga.github.io/security/discoveries/">
     <meta property="og:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
-    <meta property="og:image:alt" content="Jody Ritonga, Android and browser security research. Dozens of phones floating in space, lined up so their screens spell one web address.">
+    <meta property="og:image:alt" content="Jody Ritonga, Android and browser security research. A row of phones, their screens spelling a web address.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
     <meta name="twitter:title" content="CVEs — Jody Ritonga">
     <meta name="twitter:description" content="Every public CVE credited to Jody Ritonga, newest first, with what went wrong and where it was fixed.">
     <link rel="preload" href="/security/assets/fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/security/assets/fonts/RobotoFlex.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/security/assets/css/site.css?v=bb18c49f">
-    <script defer src="/security/assets/js/scene.js?v=a415c01d"></script>
-    <script defer src="/security/assets/js/site.js?v=223f74d0"></script>
+    <link rel="stylesheet" href="/security/assets/css/site.css?v=710b9b55">
+    <script defer src="/security/assets/js/board.js?v=9d402e81"></script>
+    <script defer src="/security/assets/js/site.js?v=138500dc"></script>
   </head>
   <body class="">
     <a class="skip" href="#content">Skip to content</a>
@@ -39,31 +39,55 @@
         </nav>
       </div>
     </header>
-    <main id="content"><header class="banner" data-scene="10 public CVEs">
-  <div class="view">
-    <canvas aria-hidden="true"></canvas>
-    <div class="say" data-clear="0"><h1>10 public CVEs</h1><p>Eight are on Android. Seven are spoofing bugs, where a browser showed people something that wasn’t true.</p></div>
+    <main id="content"><header class="board-head">
+  <div class="wrap">
+    <h1>Ten public CVEs</h1>
+    <div class="filters" data-filters hidden>
+      <button type="button" data-filter="" aria-pressed="true">All <b>10</b></button>
+      
+      <button type="button" data-filter="android" aria-pressed="false">Android <b>8</b></button>
+      
+      <button type="button" data-filter="chrome" aria-pressed="false">Chrome <b>5</b></button>
+      
+      <button type="button" data-filter="edge" aria-pressed="false">Edge <b>3</b></button>
+      
+      <button type="button" data-filter="safari" aria-pressed="false">Safari <b>1</b></button>
+      
+      <button type="button" data-filter="firefox" aria-pressed="false">Firefox <b>1</b></button>
+      
+      <span class="sr" role="status" data-status></span>
+    </div>
+    <div class="board" data-board>
+      <canvas aria-hidden="true"></canvas>
+      <ol>
+        
+        <li data-tags="chrome" data-title="A web page could read images from other sites"><a href="#cve-2026-141706" title="A web page could read images from other sites"><span data-f="id">CVE-2026-141706</span> <span data-f="browser">Chrome</span> <span data-f="on"></span> <span data-f="rating">High</span> <span data-f="days">16 days</span> <span data-f="date">01 Dec</span></a></li>
+        
+        <li data-tags="chrome android" data-title="The address bar stayed hidden after another site took over"><a href="#cve-2026-113204" title="The address bar stayed hidden after another site took over"><span data-f="id">CVE-2026-113204</span> <span data-f="browser">Chrome</span> <span data-f="on">Android</span> <span data-f="rating">Medium</span> <span data-f="days">72 days</span> <span data-f="date">20 Oct</span></a></li>
+        
+        <li data-tags="chrome android" data-title="The address bar showed the wrong part of the address"><a href="#cve-2026-102312" title="The address bar showed the wrong part of the address"><span data-f="id">CVE-2026-102312</span> <span data-f="browser">Chrome</span> <span data-f="on">Android</span> <span data-f="rating">High</span> <span data-f="days">36 days</span> <span data-f="date">29 Sep</span></a></li>
+        
+        <li data-tags="chrome android" data-title="The payment sheet left out the card’s last digits"><a href="#cve-2026-95321" title="The payment sheet left out the card’s last digits"><span data-f="id">CVE-2026-95321</span> <span data-f="browser">Chrome</span> <span data-f="on">Android</span> <span data-f="rating">Medium</span> <span data-f="days">40 days</span> <span data-f="date">22 Sep</span></a></li>
+        
+        <li data-tags="chrome android" data-title="An installed app could make Chrome upload its private files"><a href="#cve-2026-91717" title="An installed app could make Chrome upload its private files"><span data-f="id">CVE-2026-91717</span> <span data-f="browser">Chrome</span> <span data-f="on">Android</span> <span data-f="rating">High</span> <span data-f="days">26 days</span> <span data-f="date">15 Sep</span></a></li>
+        
+        <li data-tags="safari" data-title="Visiting a website could leak sensitive data"><a href="#cve-2026-43713" title="Visiting a website could leak sensitive data"><span data-f="id">CVE-2026-43713</span> <span data-f="browser">Safari</span> <span data-f="on"></span> <span data-f="rating"></span> <span data-f="days"></span> <span data-f="date">29 Jun</span></a></li>
+        
+        <li data-tags="firefox android" data-title="The Paste button stayed up after the page changed"><a href="#cve-2026-12323" title="The Paste button stayed up after the page changed"><span data-f="id">CVE-2026-12323</span> <span data-f="browser">Firefox</span> <span data-f="on">Android</span> <span data-f="rating">Low</span> <span data-f="days">51 days</span> <span data-f="date">16 Jun</span></a></li>
+        
+        <li data-tags="edge android" data-title="Edge showed the wrong part of some domains"><a href="#cve-2026-40416" title="Edge showed the wrong part of some domains"><span data-f="id">CVE-2026-40416</span> <span data-f="browser">Edge</span> <span data-f="on">Android</span> <span data-f="rating">Low</span> <span data-f="days"></span> <span data-f="date">12 May</span></a></li>
+        
+        <li data-tags="edge android" data-title="Spoofing in Edge for Android"><a href="#cve-2026-35429" title="Spoofing in Edge for Android"><span data-f="id">CVE-2026-35429</span> <span data-f="browser">Edge</span> <span data-f="on">Android</span> <span data-f="rating">Moderate</span> <span data-f="days"></span> <span data-f="date">12 May</span></a></li>
+        
+        <li data-tags="edge android" data-title="An earlier spoofing bug in Edge for Android"><a href="#cve-2026-33119" title="An earlier spoofing bug in Edge for Android"><span data-f="id">CVE-2026-33119</span> <span data-f="browser">Edge</span> <span data-f="on">Android</span> <span data-f="rating">Moderate</span> <span data-f="days"></span> <span data-f="date">10 Apr</span></a></li>
+        
+      </ol>
+    </div>
   </div>
 </header>
 
-
 <div class="paper"><div class="wrap">
 <div class="records" data-records>
-  <div class="filters" data-filters hidden>
-    <button type="button" data-filter="" aria-pressed="true">All <b>10</b></button>
-    
-    <button type="button" data-filter="android" aria-pressed="false">Android <b>8</b></button>
-    
-    <button type="button" data-filter="chrome" aria-pressed="false">Chrome <b>5</b></button>
-    
-    <button type="button" data-filter="edge" aria-pressed="false">Edge <b>3</b></button>
-    
-    <button type="button" data-filter="safari" aria-pressed="false">Safari <b>1</b></button>
-    
-    <button type="button" data-filter="firefox" aria-pressed="false">Firefox <b>1</b></button>
-    
-    <span class="sr" role="status" data-status></span>
-  </div>
   
   <article class="record" id="cve-2026-141706" data-tags="chrome">
   <div class="record-side">

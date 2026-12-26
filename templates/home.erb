@@ -1,12 +1,13 @@
-<div class="stage" data-scene="mybank.example|evil.test">
+<div class="stage" data-scene="mybank.example|phish.test">
   <div class="view">
     <canvas aria-hidden="true"></canvas>
     <noscript><img class="poster" src="<%= base('/assets/images/viewpoint.avif') %>" alt="" width="1512" height="860"></noscript>
-    <div class="say first" data-clear="0">
+    <div class="say first">
       <h1>Jody Ritonga</h1>
       <p>I look for places where Android and browsers show you something that isn’t true.</p>
+      <p class="actions"><a href="#rank">#<%= @leaderboard.fetch('rank') %> in <%= h(@leaderboard.fetch('country')) %>, Google Bug Hunters</a></p>
     </div>
-    <div class="say second" data-clear="1">
+    <div class="say second">
       <h2>It only looked right from one side.</h2>
       <p>Same phones, seen from somewhere else.</p>
       <p class="actions"><a href="#cves">See the real bugs</a></p>
@@ -43,5 +44,16 @@
     </div>
     <% end %>
     <p class="small">Drawings are simplified and the addresses are made up. The records link to what each vendor published.</p>
+  </div>
+</section>
+
+<section class="rank" id="rank">
+  <div class="wrap">
+    <p class="rank-no" data-wheel><span class="sr">Number <%= @leaderboard.fetch('rank') %></span><span aria-hidden="true">#</span><span class="wheel" aria-hidden="true" style="--to:<%= 20 + @leaderboard.fetch('rank') %>"><span><% 30.times do |i| %><i><%= i % 10 %></i><% end %></span></span></p>
+    <div>
+      <h2>in <%= h(@leaderboard.fetch('country')) %></h2>
+      <p>On Google’s bug hunter leaderboard: <%= h(@leaderboard.fetch('scope')) %>. Checked on <%= h(format_date(@leaderboard.fetch('checked'))).gsub(' ', '&nbsp;') %>.</p>
+      <p class="actions"><%= out_link('See the leaderboard', @leaderboard.fetch('url')) %></p>
+    </div>
   </div>
 </section>

@@ -29,7 +29,9 @@ Only add a record once the vendor has published it. Reports that Chrome has fixe
 
 ### Draw it on the home page
 
-A CVE gets a drawing when there is a `templates/figures/<cve id>.svg` for it and its number is in `FIGURES` in `scripts/build.rb`, which also sets the order. Every other CVE is listed below the drawings. Only draw what the vendor or the public bug report explains. In a drawing, `class="seen"` is what the screen showed and `class="real"` is what was behind it.
+A CVE gets a drawing when there is a `templates/figures/<cve id>.svg` for it and its number is in `FIGURES` in `scripts/build.rb`, which also sets the order. Every other CVE is listed below the drawings. Only draw what the vendor or the public bug report explains. `--on` runs from 0 (what the screen showed) to 1 (what was behind it); `class="seen"` and `class="real"` fade with it, and each drawing has its own movement in `site.css` (`.tail`, `.drop`, `.shutter` and so on). Give a new drawing a movement of its own.
+
+The leaderboard rank is in `content/data/leaderboard.json`. Update `checked` whenever you look it up again.
 
 ## Preview
 
@@ -42,13 +44,26 @@ Open `http://127.0.0.1:8000/security/`.
 
 ## Design
 
-One idea: it only looks right from one side.
+One look, one machine per page. No page repeats another page's idea.
 
-- **The phones** at the top of every page are drawn live by `assets/js/scene.js` (WebGL 2, no library). Phones are placed at random depths until their screens cover the address; the address is then projected onto them from one fixed viewpoint, so it is whole from there and in pieces from anywhere else. On the home page, scrolling moves the camera to a second viewpoint, where the same phones spell the second address. The words come from `data-scene` in the templates: two addresses separated by `|`, or one title.
-- **`assets/js/site.js`** sets the viewpoints, camera path, pointer lean and colours, and runs the CVE filters. `data-clear` marks text that phones must not sit behind. It only draws when something moves.
-- **Colour:** bone `#e9e6dd` and near-black `#101110`, swapped between the top and the reading part. Red is reserved for what was really there and for High ratings.
+| Page | Machine | File |
+| --- | --- | --- |
+| Home | A row of phones that spells one address from one side and another from the other side | `assets/js/scene.js` |
+| CVEs | A split-flap board; filters turn it, pointing at a row tells the story of that bug | `assets/js/board.js` |
+| How I work | A marble machine with real physics. One idea in six passes the test and is shipped in a box with a CVE number | `assets/js/machine.js` |
+| About | One wire that untangles into a name | `assets/js/wire.js` |
+| 404 | An address that runs away from the pointer | `assets/js/site.js` |
+
+All of them are drawn with WebGL 2, without libraries. Each page loads only its own machine (`script:` in `scripts/build.rb`), and machines only draw while they move and are on screen.
+
+- **Nothing covers text.** The phones and the wire measure the free space between the menu and the text. On the home page, text leaves before the phones move and comes back after they stop.
+- **Nothing blinks.** Things slide, roll or turn; colours do not cross-fade.
+- **The phones** stand where a line of sight from the first view crosses one from the second, so both rows are exact. The words come from `data-scene` in `templates/home.erb`. Use addresses with an even number of characters, so no letter falls on a gap.
+- **Colour:** bone `#e9e6dd`, near-black `#101110`, red `#ff5a36`.
 - **Type:** Roboto Flex, wide, for headings; Geist Mono for everything else. Both are self-hosted in `assets/fonts/` under the SIL Open Font License. The site makes no third-party requests.
-- **Fallbacks:** without WebGL or JavaScript the home page shows `assets/images/viewpoint.avif` and the other pages show their title as text. With reduced motion on, the camera jumps between the two viewpoints instead of travelling.
+- **Fallbacks:** without WebGL or JavaScript the home page shows `assets/images/viewpoint.avif` and the board is a plain list. With reduced motion on, every machine stands still in its finished state.
+
+Styles and scripts get an address that changes with their contents (`asset` in `scripts/build.rb`), so browsers never mix an old file with a new page.
 
 To redraw the social card, save the output of `ruby scripts/build.rb card` as `_card.html` in the repository root, open it through the preview server at 1200 by 630, take a screenshot into `assets/images/social-card.png`, and delete `_card.html`.
 

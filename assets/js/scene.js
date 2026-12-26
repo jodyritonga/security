@@ -1,86 +1,67 @@
-// A cloud of phones that lines up into one address from exactly one viewpoint.
+// One tidy row of phones, seen from two sides.
 //
-// Every phone is an instanced slab; its outline is drawn in the fragment shader, so
-// lines stay sharp at any size. The address is not a texture on a phone: it is
-// projected into the scene from a fixed viewpoint, like paint from a projector. Seen
-// from that viewpoint it looks flat and whole. Seen from anywhere else it falls apart.
+// From the first viewpoint the phones stand side by side and their screens hold one
+// address. From the second they stand side by side again, in another order, and hold
+// a different one. Both rows are exact: every phone sits where a line of sight from
+// the first view crosses one from the second. In between you see how far apart they
+// really are.
+//
+// The addresses are projected into the scene like paint from a projector, and all
+// outlines are drawn in the fragment shader, so lines stay sharp at any size.
 (() => {
   const W = 72, H = 154, T = 7, R = 11; // one phone, in millimetres
-  const FOV = 24;
   const rad = (d) => (d * Math.PI) / 180;
 
-  const random = (s) => () => {
-    s = Math.imul(s ^ (s >>> 15), 1 | s);
-    s ^= s + Math.imul(s ^ (s >>> 7), 61 | s);
-    return ((s ^ (s >>> 14)) >>> 0) / 4294967296;
-  };
-
-  // A camera on a sphere around the origin, looking in. Angles in degrees.
-  function camera(yaw, pitch, D, aspect) {
+  // A camera at distance D, looking at the origin, that sees `tall` millimetres there.
+  // Far away it is close to a flat engineering view; near by, perspective takes over.
+  function camera(yaw, pitch, D, tall, aspect) {
     const [a, b] = [rad(yaw), rad(pitch)];
     const [cy, sy, cp, sp] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)];
     const x = [cy, 0, -sy], y = [-sy * sp, cp, -cy * sp], z = [sy * cp, sp, cy * cp];
-    const f = 1 / Math.tan(rad(FOV) / 2), n = 60, F = 5000;
+    const f = (2 * D) / tall, n = Math.max(40, D - 2600), F = D + 2600;
     const A = (F + n) / (n - F), B = (2 * F * n) / (n - F), g = f / aspect;
     const m = new Float32Array(16);
     for (let c = 0; c < 3; c += 1) m.set([g * x[c], f * y[c], A * z[c], -z[c]], c * 4);
     m.set([0, 0, -A * D + B, D], 12);
-    return { m, x, y, z, D, tx: aspect / f, ty: 1 / f };
+    return m;
   }
-  const project = ({ m }, p) => {
-    const w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15];
-    return [(m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w, (m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w, w];
-  };
-  // The point seen at (nx, ny), at distance t in front of the camera.
-  const unproject = (c, nx, ny, t) => [0, 1, 2].map((i) => c.x[i] * nx * c.tx * t + c.y[i] * ny * c.ty * t + c.z[i] * (c.D - t));
-
-  const CORNERS = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
-  const face = (c, p, inset) => CORNERS.map(([i, j]) => project(c, [p[0] + i * (W / 2 - inset), p[1] + j * (H / 2 - inset), p[2] + T / 2]));
-  const covers = (q, x, y) => {
-    for (let i = 0; i < 4; i += 1) {
-      const a = q[i], b = q[(i + 1) % 4];
-      if ((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]) <= 0) return false;
-    }
-    return true;
-  };
-
-  // Place phones until each address has a screen behind every part of it, then
-  // scatter a few more. `clear` keeps the space behind text empty.
-  function place(cams, boxes, clear, o) {
-    const rand = random(o.seed), phones = [];
-    const hidesText = (p) => clear.some(([k, x0, y0, x1, y1]) => {
-      const q = face(cams[k], p, 0);
-      if (q.some((e) => e[2] < 80)) return true;
-      const X = q.map((e) => e[0]), Y = q.map((e) => e[1]);
-      return Math.max(...X) > x0 && Math.min(...X) < x1 && Math.max(...Y) > y0 && Math.min(...Y) < y1;
+  // The row, fitted between `top` and `bottom` (parts of the canvas height, from the
+  // top), and where each phone really is.
+  function arrange(aspect, angle, { top, bottom }) {
+    const [c, z] = [Math.cos(rad(angle)), Math.sin(rad(angle))], narrow = aspect < 1;
+    const step = W * c + T * z + 4;
+    const tall = Math.max(((narrow ? 3.12 : 9.3) * step) / aspect, H / Math.min(0.6, (bottom - top) * 0.94));
+    const n = Math.ceil((tall * aspect) / step / 2) * 2 + 1, middle = (n - 1) / 2, y = tall * (0.5 - (top + bottom) / 2);
+    // The second order: a fixed shuffle that keeps neighbours apart.
+    const order = Array.from({ length: n }, (_, i) => i).sort((i, j) => ((i * 0.618 + 0.21) % 1) - ((j * 0.618 + 0.21) % 1));
+    const phones = order.map((j, i) => {
+      const u = (i - middle) * step, v = (j - middle) * step;
+      return [(u + v) / (2 * c), y, (u - v) / (2 * z)];
     });
-    const clash = (p) => phones.some((q) => Math.abs(p[0] - q[0]) < W + 6 && Math.abs(p[1] - q[1]) < H + 6 && Math.abs(p[2] - q[2]) < o.gap);
-    cams.forEach((c, k) => {
-      const [bx, by, bw, bh] = boxes[k];
-      let cells = [];
-      for (let i = 0; i <= 60; i += 1) for (let j = 0; j <= 12; j += 1) cells.push([bx + bw * (i / 60 - 0.5), by + bh * (j / 12 - 0.5)]);
-      const cover = (p) => { const q = face(c, p, 3); cells = cells.filter((e) => !covers(q, e[0], e[1])); };
-      phones.forEach(cover);
-      for (let n = 0; cells.length && n < 200; n += 1) {
-        const cell = cells[Math.floor(rand() * cells.length)];
-        let best, most = 0;
-        for (let t = 0; t < 22; t += 1) {
-          const p = unproject(c, cell[0], cell[1], c.D + (rand() * 2 - 1) * o.depth);
-          p[0] += (rand() - 0.5) * W * 0.8;
-          p[1] += (rand() - 0.5) * H * 0.8;
-          if (Math.abs(p[2]) > o.depth || clash(p) || hidesText(p)) continue;
-          const q = face(c, p, 3), hit = cells.reduce((s, e) => s + covers(q, e[0], e[1]), 0);
-          if (hit > most) { most = hit; best = p; }
-        }
-        if (best) { phones.push(best); cover(best); }
-      }
-    });
-    const want = phones.length + o.extra;
-    for (let n = 0; n < 6000 && phones.length < want; n += 1) {
-      const p = o.spread.map((s) => (rand() * 2 - 1) * s);
-      if (!clash(p) && !hidesText(p)) phones.push(p);
+    return { tall, y, phones, step, face: W * c, lean: (T / 2) * z, per: narrow ? 6 : 2 };
+  }
+
+  // An address, set so that every letter sits whole on one phone. Red channel: the
+  // pill. Green channel: its letters. Sizes in millimetres along the row.
+  function write({ text, lock }, row, side) {
+    const cell = row.face / row.per, em = Math.min((cell / 0.6) * 0.93, 47), high = em * (row.per > 2 ? 2 : 1.7), half = text.length / 2;
+    const at = (i) => { const phone = Math.floor((i + row.per / 2) / row.per); return phone * row.step + side * row.lean + (i + 0.5 - phone * row.per) * cell; };
+    const first = at(-half - (lock ? 1 : 0)) - cell / 2, last = at(half - 1) + cell / 2, pad = high * 0.36, edge = 3;
+    const [left, right] = [first - pad - edge, last + pad + edge], k = Math.min(4096 / (right - left), 700 / high), e = edge * k;
+    const canvas = document.createElement('canvas'), x = canvas.getContext('2d');
+    canvas.width = Math.round((right - left) * k); canvas.height = Math.round((high + 2 * edge) * k);
+    x.fillStyle = '#000'; x.fillRect(0, 0, canvas.width, canvas.height);
+    x.globalCompositeOperation = 'lighter';
+    x.fillStyle = '#f00'; x.beginPath(); x.roundRect(e, e, canvas.width - 2 * e, canvas.height - 2 * e, canvas.height / 2 - e); x.fill();
+    x.fillStyle = x.strokeStyle = '#0f0'; x.font = `500 ${em * k}px "Geist Mono"`; x.textAlign = 'center';
+    [...text].forEach((letter, i) => x.fillText(letter, (at(i - half) - left) * k, canvas.height / 2 + em * k * 0.3));
+    if (lock) {
+      const f = em * k, X = (at(-half - 1) - left) * k - f * (row.per > 2 ? 0.36 : 0.26), Y = canvas.height / 2;
+      x.beginPath(); x.roundRect(X, Y - f * 0.06, f * 0.52, f * 0.39, f * 0.07); x.fill();
+      x.lineWidth = f * 0.085; x.beginPath(); x.moveTo(X + f * 0.1, Y - f * 0.06); x.lineTo(X + f * 0.1, Y - f * 0.15);
+      x.arc(X + f * 0.26, Y - f * 0.15, f * 0.16, Math.PI, 0); x.lineTo(X + f * 0.42, Y - f * 0.06); x.stroke();
     }
-    return phones;
+    return { canvas, x: (left + right) / 2, wide: right - left, high: high + 2 * edge };
   }
 
   // A slab with rounded corners: position and normal per vertex.
@@ -112,16 +93,16 @@
   const FRAGMENT = `#version 300 es
     precision highp float; precision highp sampler2DShadow;
     in vec3 q, N; in vec4 A, B; in float w; flat in float turn; out vec4 color;
-    uniform vec3 ground, body, ink, red; uniform vec2 fog; uniform vec4 boxA, boxB; uniform vec3 mixing; uniform float px;
+    uniform vec3 ground, body, ink, red; uniform vec2 fog; uniform float haze; uniform vec4 boxA, boxB; uniform float turned, travel, px;
     uniform sampler2D wordsA, wordsB; uniform sampler2DShadow depthA, depthB;
     float box(vec2 p, vec2 h, float r) { vec2 d = abs(p) - h + r; return length(max(d, 0.)) + min(max(d.x, d.y), 0.) - r; }
     float line(float d, float s) { return 1. - smoothstep(s * px - .5, s * px + .5, abs(d) / fwidth(d)); }
-    // r: is the address painted here; g: is this one of its letters
-    vec2 paint(sampler2D words, sampler2DShadow depth, vec4 P, vec4 r, float whole) {
-      vec3 u = P.xyz / P.w; vec2 m = (u.xy - r.xy) / r.zw + .5;
+    // x: is the address painted here; y: is this one of its letters
+    vec2 paint(sampler2D words, sampler2DShadow depth, vec4 P, vec4 r, float roll) {
+      vec3 u = P.xyz / P.w; vec2 m = (u.xy - vec2(0., roll) - r.xy) / r.zw + .5;
       vec2 v = texture(words, vec2(m.x, 1. - m.y)).rg;
       if (any(greaterThan(abs(m - .5), vec2(.5)))) v = vec2(0.);
-      return v * mix(texture(depth, vec3(u.xy * .5 + .5, u.z * .5 + .5 - .0005)), 1., whole);
+      return v * texture(depth, vec3(u.xy * .5 + .5, u.z * .5 + .5 - .0005));
     }
     void main() {
       float l, shade = 1.; vec3 base = body;
@@ -132,13 +113,13 @@
         l = max(l, .34 * line(box(q.xy - vec2(0., ${H / 2 - 20}.), vec2(28., 4.6), 4.6), .5));
       } else {
         float e = ${T / 2} - abs(q.z), thick = ${T}. / fwidth(q.z) / px;
-        l = N.z < -.5 ? 0. : mix(.85, line(e - .7 * px * fwidth(e), .7), smoothstep(2.5, 5., thick)); // too thin for two lines: one base = mix(body, ground, .65); shade = .6;
+        l = N.z < -.5 ? 0. : mix(.85, line(e - .7 * px * fwidth(e), .7), smoothstep(2.5, 5., thick)); // too thin for two lines: one base = mix(body, ground, .65); shade = .55;
         if (abs(N.x) > .9) l = max(l, .5 * line(box(vec2(q.y - 26., q.z), vec2(11., 1.4), 1.4), .5));
       }
-      float far = smoothstep(fog.x, fog.y, w);
-      // Phones switch from the first address to the second one by one.
-      float second = smoothstep(turn - .04, turn + .04, mixing.x * 1.08 - .04);
-      vec2 u = paint(wordsA, depthA, A, boxA, mixing.y) * vec2(1. - second, 1.), v = paint(wordsB, depthB, B, boxB, mixing.z) * vec2(second, 1.);
+      float far = smoothstep(fog.x, fog.y, w) * haze;
+      // Each phone rolls the first address out at the top while the second comes in below.
+      float second = smoothstep(turn * .5, turn * .5 + .5, turned);
+      vec2 u = paint(wordsA, depthA, A, boxA, second * travel), v = paint(wordsB, depthB, B, boxB, (second - 1.) * travel);
       vec3 c = mix(mix(base, ink, l * (1. - .88 * far) * .92), ground, far * .55);
       c = mix(c, mix(ink * shade, ground, max(u.y, l * .42)), u.x);
       c = mix(c, mix(red * shade, ground, max(v.y, l * .42)), v.x);
@@ -150,8 +131,7 @@
   const DEPTH_FRAGMENT = `#version 300 es
     precision mediump float; void main() {}`;
 
-  // options: labels (1 or 2 canvases: red = painted, green = letters), views, boxes,
-  // clear, colors, distance(aspect), and the numbers used by place().
+  // options: words (two addresses), angle, colors, and room(): the free part of the canvas.
   window.Viewpoint = function Viewpoint(canvas, o) {
     const gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
     if (!gl) return null;
@@ -186,9 +166,6 @@
     const smooth = gl.getExtension('EXT_texture_filter_anisotropic');
     [0, 1].forEach((i) => {
       bind(i);
-      if (o.labels[i]) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, o.labels[i]);
-      else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
-      gl.generateMipmap(gl.TEXTURE_2D);
       set([[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], ...clamp]);
       if (smooth) gl.texParameterf(gl.TEXTURE_2D, smooth.TEXTURE_MAX_ANISOTROPY_EXT, 8);
     });
@@ -206,7 +183,8 @@
     });
     gl.enable(gl.DEPTH_TEST);
 
-    let count = 0, aspect = 1, D = 1300;
+    const FLAT = 120000, NEAR = 2300;
+    let count = 0, aspect = 1, tall = 400;
     const drawAll = () => gl.drawArraysInstanced(gl.TRIANGLES, 0, mesh.length / 6, count);
 
     return {
@@ -217,40 +195,45 @@
         canvas.width = Math.round(canvas.clientWidth * scale);
         canvas.height = Math.round(canvas.clientHeight * scale);
         aspect = canvas.width / canvas.height;
-        D = o.distance(aspect);
-        const cams = o.labels.map((_, i) => camera(...o.views[i], D, aspect));
-        const boxes = o.boxes(aspect).map(([x, y, w], i) => [x, y, w, (w * aspect * o.labels[i].height) / o.labels[i].width]);
-        const phones = place(cams, boxes, o.clear(), { ...o, spread: [Math.max(300, D * 0.42 * aspect), D * 0.34, 430] });
-        count = phones.length;
+        const row = arrange(aspect, o.angle, o.room());
+        tall = row.tall; count = row.phones.length;
+        const cams = [-o.angle, o.angle].map((yaw) => camera(yaw, 0, FLAT, tall, aspect));
+        const labels = o.words.map((word, i) => write(word, row, i ? -1 : 1));
+        labels.forEach(({ canvas: words }, i) => { bind(i); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, words); gl.generateMipmap(gl.TEXTURE_2D); });
+        const boxes = labels.map((l) => [(2 * l.x) / (tall * aspect), (2 * row.y) / tall, (2 * l.wide) / (tall * aspect), (2 * l.high) / tall]);
         gl.bindBuffer(gl.ARRAY_BUFFER, places);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(phones.flat()), gl.STATIC_DRAW);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(row.phones.flat()), gl.STATIC_DRAW);
         gl.useProgram(depth);
         gl.viewport(0, 0, SIZE, SIZE);
         cams.forEach((c, i) => {
           gl.bindFramebuffer(gl.FRAMEBUFFER, frames[i]);
           gl.clear(gl.DEPTH_BUFFER_BIT);
-          gl.uniformMatrix4fv(gl.getUniformLocation(depth, 'view'), false, c.m);
+          gl.uniformMatrix4fv(gl.getUniformLocation(depth, 'view'), false, c);
           drawAll();
         });
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         gl.useProgram(main);
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.clearColor(...o.colors.ground, 1);
-        gl.uniformMatrix4fv(at('a'), false, cams[0].m);
-        gl.uniformMatrix4fv(at('b'), false, (cams[1] || cams[0]).m);
+        gl.uniformMatrix4fv(at('a'), false, cams[0]);
+        gl.uniformMatrix4fv(at('b'), false, cams[1]);
         gl.uniform4fv(at('boxA'), boxes[0]);
-        gl.uniform4fv(at('boxB'), boxes[1] || boxes[0]);
+        gl.uniform4fv(at('boxB'), boxes[1]);
         ['wordsA', 'wordsB', 'depthA', 'depthB'].forEach((n, i) => { bind(i); gl.uniform1i(at(n), i); });
         Object.entries(o.colors).forEach(([n, v]) => gl.uniform3fv(at(n), v));
-        gl.uniform2f(at('fog'), D * 0.85, D * 1.5);
         gl.uniform1f(at('px'), scale);
+        gl.uniform1f(at('travel'), (H + labels[0].high) / tall);
         return count;
       },
-      // mixing: how many phones show the second address (0 to 1), then how close the camera is to each viewpoint
-      draw(yaw, pitch, mixing, near = 1) {
+      // turned: 0 shows the first address, 1 the second. depth: 0 is the flat view, 1 is
+      // the camera close by.
+      draw(yaw, pitch, turned, depth) {
+        const D = 1 / ((1 - depth) / FLAT + depth / NEAR);
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-        gl.uniformMatrix4fv(at('view'), false, camera(yaw, pitch, D * near, aspect).m);
-        gl.uniform3fv(at('mixing'), mixing);
+        gl.uniformMatrix4fv(at('view'), false, camera(yaw, pitch, D, tall, aspect));
+        gl.uniform2f(at('fog'), D - 200, D + 1500);
+        gl.uniform1f(at('haze'), depth);
+        gl.uniform1f(at('turned'), turned);
         drawAll();
       },
     };

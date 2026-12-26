@@ -27,6 +27,7 @@ class SiteBuilder
     @discoveries = JSON.parse(File.read(File.join(ROOT, "content", "data", "discoveries.json")))
     @acknowledgements = JSON.parse(File.read(File.join(ROOT, "content", "data", "acknowledgements.json")))
     @fixed = JSON.parse(File.read(File.join(ROOT, "content", "data", "fixed.json")))
+    @leaderboard = JSON.parse(File.read(File.join(ROOT, "content", "data", "leaderboard.json")))
     @writeups = [] # Draft write-ups stay local until publication is authorized.
   end
 
@@ -154,18 +155,6 @@ class SiteBuilder
     discovery["rating"] ? %(<span class="#{discovery["rating"] == "High" ? "high" : ""}">#{h(discovery["rating"])}</span>) : ""
   end
 
-  # The dark top of every page but the home page. The phones spell its title.
-  def banner(title, text, extra = "", heading = title)
-    <<~HTML
-      <header class="banner" data-scene="#{h(title)}">
-        <div class="view">
-          <canvas aria-hidden="true"></canvas>
-          <div class="say" data-clear="0"><h1>#{h(heading)}</h1><p>#{h(text)}</p>#{extra}</div>
-        </div>
-      </header>
-    HTML
-  end
-
   def days_to_release(discovery)
     return unless discovery["reported"]
 
@@ -183,7 +172,7 @@ class SiteBuilder
     ERB.new(File.read(path), trim_mode: "-").result(binding)
   end
 
-  def write_page(output:, template:, title:, description:, active:, canonical:, body_class: "", social_image: nil, og_type: "website", article: nil)
+  def write_page(output:, template:, title:, description:, active:, canonical:, body_class: "", social_image: nil, og_type: "website", article: nil, script: nil)
     @page_title = title
     @page_description = description
     @active_nav = active
@@ -192,6 +181,7 @@ class SiteBuilder
     @social_image = social_image
     @og_type = og_type
     @article = article
+    @script = script # the page's own machine, from assets/js
     @content = render(template)
     destination = File.join(ROOT, output)
     FileUtils.mkdir_p(File.dirname(destination))
@@ -249,7 +239,8 @@ class SiteBuilder
       description: "Jody Ritonga is an independent security researcher in Tangerang, Indonesia, working on Android and browser security. #{number_word(@discoveries.length).capitalize} public CVEs.",
       active: "home",
       canonical: "/",
-      body_class: "home"
+      body_class: "home",
+      script: "scene"
     )
     write_page(
       output: "discoveries/index.html",
@@ -257,7 +248,8 @@ class SiteBuilder
       title: "CVEs — Jody Ritonga",
       description: "Every public CVE credited to Jody Ritonga, newest first, with what went wrong and where it was fixed.",
       active: "discoveries",
-      canonical: "/discoveries/"
+      canonical: "/discoveries/",
+      script: "board"
     )
     @writeups.each do |writeup|
       @article_content = File.read(File.join(ROOT, writeup.fetch("content_file")))
@@ -280,7 +272,9 @@ class SiteBuilder
       title: "How I work — Jody Ritonga",
       description: "How Jody Ritonga approaches human-led, LLM-assisted vulnerability research and evidence-driven validation.",
       active: "method",
-      canonical: "/method/"
+      canonical: "/method/",
+      body_class: "on-paper",
+      script: "machine"
     )
     write_page(
       output: "about/index.html",
@@ -288,7 +282,9 @@ class SiteBuilder
       title: "About — Jody Ritonga",
       description: "About Jody Ritonga, an independent Android and browser security researcher in Indonesia.",
       active: "about",
-      canonical: "/about/"
+      canonical: "/about/",
+      body_class: "on-red",
+      script: "wire"
     )
     write_page(
       output: "404.html",
@@ -296,7 +292,8 @@ class SiteBuilder
       title: "Page not found — Jody Ritonga",
       description: "The requested page could not be found.",
       active: nil,
-      canonical: "/404.html"
+      canonical: "/404.html",
+      body_class: "on-red"
     )
     build_feeds
     puts "Built Jody Ritonga portfolio with #{@discoveries.length} public records and #{@writeups.length} write-ups."

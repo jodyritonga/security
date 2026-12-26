@@ -1,14 +1,26 @@
-<%= banner("#{@discoveries.length} public CVEs", "#{number_word(android_count).capitalize} are on Android. #{number_word(spoofing_count).capitalize} are spoofing bugs, where a browser showed people something that wasn’t true.") %>
+<header class="board-head">
+  <div class="wrap">
+    <h1><%= number_word(@discoveries.length).capitalize %> public CVEs</h1>
+    <div class="filters" data-filters hidden>
+      <button type="button" data-filter="" aria-pressed="true">All <b><%= @discoveries.length %></b></button>
+      <% filters.each do |label, count| %>
+      <button type="button" data-filter="<%= h(label.downcase) %>" aria-pressed="false"><%= h(label) %> <b><%= count %></b></button>
+      <% end %>
+      <span class="sr" role="status" data-status></span>
+    </div>
+    <div class="board" data-board>
+      <canvas aria-hidden="true"></canvas>
+      <ol>
+        <% @discoveries.each do |d| %>
+        <li data-tags="<%= h(tags(d)) %>" data-title="<%= h(d.fetch('title')) %>"><a href="#<%= record_anchor(d) %>" title="<%= h(d.fetch('title')) %>"><span data-f="id"><%= h(d.fetch('id')) %></span> <span data-f="browser"><%= h(d.fetch('browser')) %></span> <span data-f="on"><%= d['android'] ? 'Android' : '' %></span> <span data-f="rating"><%= h(d['rating']) %></span> <span data-f="days"><%= (n = days_to_release(d)) ? "#{n} days" : '' %></span> <span data-f="date"><%= h(Time.parse(d.fetch('date')).strftime('%d %b')) %></span></a></li>
+        <% end %>
+      </ol>
+    </div>
+  </div>
+</header>
 
 <div class="paper"><div class="wrap">
 <div class="records" data-records>
-  <div class="filters" data-filters hidden>
-    <button type="button" data-filter="" aria-pressed="true">All <b><%= @discoveries.length %></b></button>
-    <% filters.each do |label, count| %>
-    <button type="button" data-filter="<%= h(label.downcase) %>" aria-pressed="false"><%= h(label) %> <b><%= count %></b></button>
-    <% end %>
-    <span class="sr" role="status" data-status></span>
-  </div>
   <% @discoveries.each do |discovery| %>
   <%= record(discovery) %>
   <% end %>

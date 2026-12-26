@@ -16,18 +16,18 @@
     <meta property="og:description" content="How Jody Ritonga approaches human-led, LLM-assisted vulnerability research and evidence-driven validation.">
     <meta property="og:url" content="https://jodyritonga.github.io/security/method/">
     <meta property="og:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
-    <meta property="og:image:alt" content="Jody Ritonga, Android and browser security research. Dozens of phones floating in space, lined up so their screens spell one web address.">
+    <meta property="og:image:alt" content="Jody Ritonga, Android and browser security research. A row of phones, their screens spelling a web address.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
     <meta name="twitter:title" content="How I work — Jody Ritonga">
     <meta name="twitter:description" content="How Jody Ritonga approaches human-led, LLM-assisted vulnerability research and evidence-driven validation.">
     <link rel="preload" href="/security/assets/fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/security/assets/fonts/RobotoFlex.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/security/assets/css/site.css?v=bb18c49f">
-    <script defer src="/security/assets/js/scene.js?v=a415c01d"></script>
-    <script defer src="/security/assets/js/site.js?v=223f74d0"></script>
+    <link rel="stylesheet" href="/security/assets/css/site.css?v=710b9b55">
+    <script defer src="/security/assets/js/machine.js?v=44963a2e"></script>
+    <script defer src="/security/assets/js/site.js?v=138500dc"></script>
   </head>
-  <body class="">
+  <body class="on-paper">
     <a class="skip" href="#content">Skip to content</a>
     <header class="top">
       <div class="wrap top-in">
@@ -39,36 +39,35 @@
         </nav>
       </div>
     </header>
-    <main id="content"><header class="banner" data-scene="How I work">
-  <div class="view">
-    <canvas aria-hidden="true"></canvas>
-    <div class="say" data-clear="0"><h1>How I work</h1><p>LLMs help me move through large systems quickly and come up with ideas I might not have reached alone. They don’t get the final vote. A reproducible test does, and most ideas don’t survive one.</p></div>
-  </div>
-</header>
-
-
-<div class="paper"><ol class="wrap steps">
-  <li>
-    <h2>Understand the promise</h2>
-    <div><p class="step-q">What must stay true?</p><p>I start with people, assets, authority, and the boundary that is supposed to hold. A threat model keeps the hunt pointed at consequences that matter.</p></div>
-  </li>
-  <li>
-    <h2>Trace one thin path</h2>
-    <div><p class="step-q">Source to sink, one at a time.</p><p>I follow one attacker-controlled source through its guards and transformations to one sensitive sink. Keeping the path narrow is what makes the assumptions along it visible.</p></div>
-  </li>
-  <li>
-    <h2>Build the cheapest oracle</h2>
-    <div><p class="step-q">Try to kill the idea first.</p><p>Exact artifacts, positive controls, direct-boundary probes, and guarded negatives separate real product behaviour from a coincidence that only looks convincing.</p></div>
-  </li>
-  <li>
-    <h2>Prove the human impact</h2>
-    <div><p class="step-q">What did the attacker actually get?</p><p>A primitive becomes a finding only when the attacker gains something and the victim demonstrably loses something. The limitations go into the report too.</p></div>
-  </li>
-  <li>
-    <h2>Disclose responsibly</h2>
-    <div><p class="step-q">Make the fix easy to ship.</p><p>I package a reproducible path, the evidence, the root cause, and a practical fix, then give the vendor room to investigate before anything becomes public.</p></div>
-  </li>
-</ol></div>
+    <main id="content"><div class="paper machine" data-machine="[&quot;CVE-2026-141706&quot;,&quot;CVE-2026-113204&quot;,&quot;CVE-2026-102312&quot;,&quot;CVE-2026-95321&quot;,&quot;CVE-2026-91717&quot;,&quot;CVE-2026-43713&quot;,&quot;CVE-2026-12323&quot;,&quot;CVE-2026-40416&quot;,&quot;CVE-2026-35429&quot;,&quot;CVE-2026-33119&quot;]">
+  <header class="wrap machine-head">
+    <h1>How I work</h1>
+    <p>Every marble is an idea. LLMs help me have a lot of them. They don’t get the final vote: a test does, and most ideas don’t survive it.</p>
+    <button type="button" data-more>Drop more ideas</button>
+  </header>
+  <ol class="wrap stations">
+    <li>
+      <div class="station-text"><h2>Understand the promise</h2><p class="step-q">What must stay true?</p><p>I start with people, assets, authority, and the boundary that is supposed to hold. A threat model keeps the hunt pointed at consequences that matter.</p></div>
+      <div class="station" data-station style="--tall:470"><canvas aria-hidden="true"></canvas></div>
+    </li>
+    <li>
+      <div class="station-text"><h2>Trace one thin path</h2><p class="step-q">Source to sink, one at a time.</p><p>I follow one attacker-controlled source through its guards and transformations to one sensitive sink. Keeping the path narrow is what makes the assumptions along it visible.</p></div>
+      <div class="station" data-station style="--tall:430"><canvas aria-hidden="true"></canvas></div>
+    </li>
+    <li>
+      <div class="station-text"><h2>Build the cheapest oracle</h2><p class="step-q">Try to kill the idea first.</p><p>Exact artifacts, positive controls, direct-boundary probes, and guarded negatives separate real product behaviour from a coincidence that only looks convincing.</p></div>
+      <div class="station" data-station style="--tall:470"><canvas aria-hidden="true"></canvas></div>
+    </li>
+    <li>
+      <div class="station-text"><h2>Prove the human impact</h2><p class="step-q">What did the attacker actually get?</p><p>A primitive becomes a finding only when the attacker gains something and the victim demonstrably loses something. The limitations go into the report too.</p></div>
+      <div class="station" data-station style="--tall:450"><canvas aria-hidden="true"></canvas></div>
+    </li>
+    <li>
+      <div class="station-text"><h2>Disclose responsibly</h2><p class="step-q">Make the fix easy to ship.</p><p>I package a reproducible path, the evidence, the root cause, and a practical fix, then give the vendor room to investigate before anything becomes public.</p></div>
+      <div class="station" data-station style="--tall:330"><canvas aria-hidden="true"></canvas></div>
+    </li>
+  </ol>
+</div>
 </main>
     <footer class="foot">
       <div class="wrap foot-in">

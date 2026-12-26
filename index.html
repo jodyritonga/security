@@ -16,16 +16,16 @@
     <meta property="og:description" content="Jody Ritonga is an independent security researcher in Tangerang, Indonesia, working on Android and browser security. Ten public CVEs.">
     <meta property="og:url" content="https://jodyritonga.github.io/security/">
     <meta property="og:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
-    <meta property="og:image:alt" content="Jody Ritonga, Android and browser security research. Dozens of phones floating in space, lined up so their screens spell one web address.">
+    <meta property="og:image:alt" content="Jody Ritonga, Android and browser security research. A row of phones, their screens spelling a web address.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
     <meta name="twitter:title" content="Jody Ritonga — Security Research">
     <meta name="twitter:description" content="Jody Ritonga is an independent security researcher in Tangerang, Indonesia, working on Android and browser security. Ten public CVEs.">
     <link rel="preload" href="/security/assets/fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/security/assets/fonts/RobotoFlex.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/security/assets/css/site.css?v=bb18c49f">
-    <script defer src="/security/assets/js/scene.js?v=a415c01d"></script>
-    <script defer src="/security/assets/js/site.js?v=223f74d0"></script>
+    <link rel="stylesheet" href="/security/assets/css/site.css?v=710b9b55">
+    <script defer src="/security/assets/js/scene.js?v=f3a3be69"></script>
+    <script defer src="/security/assets/js/site.js?v=138500dc"></script>
   </head>
   <body class="home">
     <a class="skip" href="#content">Skip to content</a>
@@ -39,15 +39,16 @@
         </nav>
       </div>
     </header>
-    <main id="content"><div class="stage" data-scene="mybank.example|evil.test">
+    <main id="content"><div class="stage" data-scene="mybank.example|phish.test">
   <div class="view">
     <canvas aria-hidden="true"></canvas>
     <noscript><img class="poster" src="/security/assets/images/viewpoint.avif" alt="" width="1512" height="860"></noscript>
-    <div class="say first" data-clear="0">
+    <div class="say first">
       <h1>Jody Ritonga</h1>
       <p>I look for places where Android and browsers show you something that isn’t true.</p>
+      <p class="actions"><a href="#rank">#5 in Indonesia, Google Bug Hunters</a></p>
     </div>
-    <div class="say second" data-clear="1">
+    <div class="say second">
       <h2>It only looked right from one side.</h2>
       <p>Same phones, seen from somewhere else.</p>
       <p class="actions"><a href="#cves">See the real bugs</a></p>
@@ -71,8 +72,9 @@
         <span class="plate"><svg viewBox="0 0 720 440" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Chrome’s address bar shows login.mybank.example. The rest of the address, .id-44.evil.test, continues past the edge of the phone.">
   <rect class="l" x="44" y="58" width="400" height="640" rx="50"/><rect class="l thin" x="54" y="68" width="380" height="620" rx="41"/><circle class="l thin" cx="244" cy="96" r="7"/>
   <path class="l thin seen" stroke-dasharray="5 7" d="M440 132h208a32 32 0 0 1 0 64H440"/>
-  <g class="real"><path class="red-fill" d="M390 132h258a32 32 0 0 1 0 64H390z"/><text class="t on" x="397" y="172" font-size="24">.id-44.evil.test</text></g>
-  <path class="fill" d="M104 132h293v64H104a32 32 0 0 1 0-64z"/><path class="fill seen" d="M396 132h10a32 32 0 0 1 0 64h-10z"/>
+  <g class="move tail"><path class="red-fill" d="M390 132h258a32 32 0 0 1 0 64H390z"/><text class="t on" x="397" y="172" font-size="24">.id-44.evil.test</text></g>
+  <path class="fill move cap" d="M340 132h66a32 32 0 0 1 0 64h-66z"/>
+  <path class="fill" d="M104 132h293v64H104a32 32 0 0 1 0-64z"/>
   <text class="t on" x="109" y="172" font-size="24">login.mybank.example</text>
   <g class="l thin"><rect x="84" y="236" width="150" height="112" rx="10"/><path d="M258 248h146M258 274h146M258 300h96M84 382h320M84 408h240"/></g>
 </svg></span>
@@ -83,7 +85,8 @@
         <span class="plate"><svg viewBox="0 0 480 440" preserveAspectRatio="xMidYMin meet" role="img" aria-label="A banking app’s sign-in screen with no address bar. The page really comes from evil.test.">
   <rect class="l" x="70" y="40" width="340" height="640" rx="48"/><rect class="l thin" x="80" y="50" width="320" height="620" rx="39"/><circle class="l thin" cx="240" cy="76" r="6"/>
   <rect class="l thin seen" stroke-dasharray="5 7" x="98" y="98" width="284" height="50" rx="25"/>
-  <g class="real"><rect class="red-fill" x="98" y="98" width="284" height="50" rx="25"/><text class="t on" x="240" y="130" font-size="21" text-anchor="middle">evil.test</text></g>
+  <clipPath id="screen"><rect x="80" y="50" width="320" height="620" rx="39"/></clipPath>
+  <g clip-path="url(#screen)"><g class="move drop"><rect class="red-fill" x="98" y="98" width="284" height="50" rx="25"/><text class="t on" x="240" y="130" font-size="21" text-anchor="middle">evil.test</text></g></g>
   <path class="l" d="M212 196l28-16 28 16zM218 202v22M240 202v22M262 202v22M210 230h60"/>
   <text class="t" x="240" y="266" font-size="20" text-anchor="middle">My Bank</text>
   <rect class="l thin" x="110" y="292" width="260" height="44" rx="8"/><rect class="l thin" x="110" y="348" width="260" height="44" rx="8"/><text class="t dim" x="126" y="320" font-size="15">Email</text><text class="t dim" x="126" y="376" font-size="15">Password</text>
@@ -99,7 +102,7 @@
   <text class="t" x="108" y="118" font-size="22">Pay with</text>
   <g id="card"><rect class="l" x="108" y="152" width="46" height="32" rx="5"/><path class="l" d="M108 163h46"/><text class="t" x="172" y="174" font-size="16">Personal debit card</text></g>
   <path class="l thin" d="M108 214h264"/><use href="#card" y="84"/>
-  <g class="real"><text class="t red" x="172" y="198" font-size="16">•••• 4417</text><text class="t red" x="172" y="282" font-size="16">•••• 9020</text></g>
+  <g><text class="t red typed" x="172" y="198" font-size="16">•••• 4417</text><text class="t red typed" x="172" y="282" font-size="16">•••• 9020</text></g>
   <rect class="fill" x="108" y="316" width="264" height="50" rx="25"/><text class="t on" x="240" y="347" font-size="18" text-anchor="middle">Pay</text>
 </svg></span>
         <div><h3>The payment sheet left out the card’s last digits</h3><span class="meta"><span class="id">CVE-2026-95321</span><span>Chrome for Android</span><span class="">Medium</span></span></div>
@@ -107,12 +110,12 @@
       
       <a class="figure" href="/security/discoveries/#cve-2026-12323">
         <span class="plate"><svg viewBox="0 0 480 440" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Firefox shows news.example with a Paste button on top. The button belongs to the page before it, evil.test.">
-  <g class="real"><rect class="l red-line" x="20" y="104" width="240" height="420" rx="34"/><text class="t red" x="38" y="146" font-size="17">evil.test</text></g>
+  <g class="move page"><rect class="l red-line" x="20" y="104" width="240" height="420" rx="34"/><text class="t red" x="38" y="146" font-size="17">evil.test</text></g>
   <path class="ground" d="M182 40h236a40 40 0 0 1 40 40v560H142V80a40 40 0 0 1 40-40z"/>
   <path class="l" d="M142 640V84a44 44 0 0 1 44-44h228a44 44 0 0 1 44 44v556"/><path class="l thin" d="M152 640V85a35 35 0 0 1 35-35h226a35 35 0 0 1 35 35v555"/><circle class="l thin" cx="300" cy="74" r="6"/>
   <rect class="l" x="168" y="96" width="264" height="46" rx="23"/><text class="t" x="188" y="125" font-size="18">news.example</text>
   <g class="l thin"><path d="M176 178h248M176 202h180"/><rect x="176" y="226" width="248" height="120" rx="8"/><path d="M176 376h248M176 400h248M176 424h140"/></g>
-  <path class="l red-line real" d="M62 164v122h182"/><circle class="red-fill real" cx="62" cy="164" r="5"/>
+  <path class="l red-line draw" pathLength="1" d="M244 286H62V170"/><circle class="red-fill real late" cx="62" cy="164" r="5"/>
   <rect class="fill" x="244" y="262" width="112" height="48" rx="10"/><text class="t on" x="300" y="292" font-size="19" text-anchor="middle">Paste</text>
 </svg></span>
         <div><h3>The Paste button stayed up after the page changed</h3><span class="meta"><span class="id">CVE-2026-12323</span><span>Firefox for Android</span><span class="">Low</span></span></div>
@@ -121,8 +124,8 @@
       <a class="figure" href="/security/discoveries/#cve-2026-40416">
         <span class="plate"><svg viewBox="0 0 480 440" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Edge’s address bar shows mybank.example. The site is really a right-to-left domain under .test.">
   <rect class="l" x="40" y="70" width="400" height="640" rx="54"/><rect class="l thin" x="50" y="80" width="380" height="620" rx="45"/><circle class="l thin" cx="240" cy="110" r="7"/>
-  <rect class="fill seen" x="72" y="148" width="336" height="66" rx="33"/><text class="t on seen" x="240" y="190" font-size="26" text-anchor="middle">mybank.example</text>
-  <g class="real"><rect class="red-fill" x="72" y="148" width="336" height="66" rx="33"/><text class="t on" x="232" y="190" font-size="26">.test</text><text class="t on" x="228" y="190" font-size="28" text-anchor="end" style="font-family:'Geeza Pro','Noto Sans Arabic',sans-serif">موقع</text></g>
+  <clipPath id="bar"><rect x="72" y="148" width="336" height="66" rx="33"/></clipPath>
+  <g clip-path="url(#bar)"><g class="move out"><rect class="fill" x="72" y="148" width="337" height="66"/><text class="t on" x="240" y="190" font-size="26" text-anchor="middle">mybank.example</text></g><g class="move in"><rect class="red-fill" x="72" y="148" width="337" height="66"/><text class="t on" x="232" y="190" font-size="26">.test</text><text class="t on" x="228" y="190" font-size="28" text-anchor="end" style="font-family:'Geeza Pro','Noto Sans Arabic',sans-serif">موقع</text></g></g>
   <g class="l thin"><rect x="80" y="252" width="320" height="104" rx="10"/><path d="M80 390h320M80 416h210"/></g>
 </svg></span>
         <div><h3>Edge showed the wrong part of some domains</h3><span class="meta"><span class="id">CVE-2026-40416</span><span>Edge for Android</span><span class="">Low</span></span></div>
@@ -132,10 +135,11 @@
         <span class="plate"><svg viewBox="0 0 720 440" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Chrome’s private files, closed to other apps. One of them is sent to evil.test.">
   <path class="l" d="M60 640V108a36 36 0 0 1 36-36h268a36 36 0 0 1 36 36v532"/>
   <text class="t" x="92" y="122" font-size="18">Chrome’s private files</text>
-  <g class="l thin"><path id="doc" d="M96 160h40l18 18v62H96zM136 160v18h18"/><use href="#doc" x="100"/><use href="#doc" x="200"/><use href="#doc" y="118"/><use href="#doc" x="100" y="118"/><use href="#doc" x="200" y="118"/><use href="#doc" y="236"/><use href="#doc" x="100" y="236"/><use href="#doc" x="200" y="236"/></g>
-  <g class="real"><rect class="ground" x="194" y="276" width="62" height="84"/><path class="red-fill" d="M196 278h40l18 18v62h-58z"/><path class="l red-line" d="M254 318h236"/></g>
+  <g class="l thin"><path id="doc" d="M96 160h40l18 18v62H96zM136 160v18h18"/><use href="#doc" x="100"/><use href="#doc" x="200"/><use href="#doc" y="118"/><path stroke-dasharray="4 6" d="M196 278h40l18 18v62h-58z"/><use href="#doc" x="200" y="118"/><use href="#doc" y="236"/><use href="#doc" x="100" y="236"/><use href="#doc" x="200" y="236"/></g>
+  <path class="l red-line draw" pathLength="1" d="M254 318h176"/>
+  <path class="stolen move" d="M196 278h40l18 18v62h-58z"/>
   <g class="seen"><rect class="l thin" x="490" y="286" width="178" height="64" rx="32"/><text class="t dim" x="579" y="325" font-size="22" text-anchor="middle">evil.test</text></g>
-  <g class="real"><rect class="red-fill" x="490" y="286" width="178" height="64" rx="32"/><text class="t on" x="579" y="325" font-size="22" text-anchor="middle">evil.test</text></g>
+  <g class="fills"><rect class="red-fill" x="490" y="286" width="178" height="64" rx="32"/><text class="t on" x="579" y="325" font-size="22" text-anchor="middle">evil.test</text></g>
 </svg></span>
         <div><h3>An installed app could make Chrome upload its private files</h3><span class="meta"><span class="id">CVE-2026-91717</span><span>Chrome for Android</span><span class="high">High</span></span></div>
       </a>
@@ -145,10 +149,12 @@
   <defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="l thin" d="M0 0v9"/></pattern><clipPath id="frame"><rect x="130" y="150" width="460" height="262" rx="6"/></clipPath></defs>
   <path class="l" d="M70 640V88a28 28 0 0 1 28-28h524a28 28 0 0 1 28 28v552"/><path class="l thin" d="M70 122h580"/>
   <rect class="l thin" x="96" y="74" width="220" height="34" rx="17"/><text class="t dim" x="116" y="97" font-size="17">evil.test</text>
-  <g clip-path="url(#frame)"><g class="seen"><rect x="130" y="150" width="460" height="262" fill="url(#hatch)"/></g>
-    <g class="real"><rect class="red-fill" x="130" y="150" width="460" height="262"/><circle class="ground" cx="470" cy="214" r="30"/><path class="ground" d="M130 412V340l110-104 92 88 60-52 198 140z"/></g></g>
+  <g clip-path="url(#frame)">
+    <rect class="red-fill" x="130" y="150" width="460" height="262"/><circle class="ground" cx="470" cy="214" r="30"/><path class="ground" d="M130 412V340l110-104 92 88 60-52 198 140z"/>
+    <g class="move shutter"><rect class="ground" x="130" y="150" width="460" height="262"/><rect x="130" y="150" width="460" height="262" fill="url(#hatch)"/><path class="l" d="M130 411h460"/>
+      <rect class="ground" x="238" y="258" width="244" height="46" rx="23"/><rect class="l" x="238" y="258" width="244" height="46" rx="23"/><text class="t" x="360" y="287" font-size="18" text-anchor="middle">Not readable</text></g>
+  </g>
   <rect class="l" x="130" y="150" width="460" height="262" rx="6"/>
-  <g class="seen"><rect class="ground" x="238" y="258" width="244" height="46" rx="23"/><rect class="l" x="238" y="258" width="244" height="46" rx="23"/><text class="t" x="360" y="287" font-size="18" text-anchor="middle">Not readable</text></g>
 </svg></span>
         <div><h3>A web page could read images from other sites</h3><span class="meta"><span class="id">CVE-2026-141706</span><span>Chrome</span><span class="high">High</span></span></div>
       </a>
@@ -169,6 +175,17 @@
     </div>
     
     <p class="small">Drawings are simplified and the addresses are made up. The records link to what each vendor published.</p>
+  </div>
+</section>
+
+<section class="rank" id="rank">
+  <div class="wrap">
+    <p class="rank-no" data-wheel><span class="sr">Number 5</span><span aria-hidden="true">#</span><span class="wheel" aria-hidden="true" style="--to:25"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></p>
+    <div>
+      <h2>in Indonesia</h2>
+      <p>On Google’s bug hunter leaderboard: all programs, all time. Checked on 26&nbsp;Dec&nbsp;2026.</p>
+      <p class="actions"><a href="https://bughunters.google.com/leaderboard?country=ID&amp;order=asc&amp;sort=rank&amp;config=hof_all&amp;pageSize=20&amp;pageIndex=0&amp;program=HOF" rel="noreferrer">See the leaderboard<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p>
+    </div>
   </div>
 </section>
 </main>

@@ -1,24 +1,29 @@
-<%= banner("How I work", "LLMs help me move through large systems quickly and come up with ideas I might not have reached alone. They don’t get the final vote. A reproducible test does, and most ideas don’t survive one.") %>
-
-<div class="paper"><ol class="wrap steps">
-  <li>
-    <h2>Understand the promise</h2>
-    <div><p class="step-q">What must stay true?</p><p>I start with people, assets, authority, and the boundary that is supposed to hold. A threat model keeps the hunt pointed at consequences that matter.</p></div>
-  </li>
-  <li>
-    <h2>Trace one thin path</h2>
-    <div><p class="step-q">Source to sink, one at a time.</p><p>I follow one attacker-controlled source through its guards and transformations to one sensitive sink. Keeping the path narrow is what makes the assumptions along it visible.</p></div>
-  </li>
-  <li>
-    <h2>Build the cheapest oracle</h2>
-    <div><p class="step-q">Try to kill the idea first.</p><p>Exact artifacts, positive controls, direct-boundary probes, and guarded negatives separate real product behaviour from a coincidence that only looks convincing.</p></div>
-  </li>
-  <li>
-    <h2>Prove the human impact</h2>
-    <div><p class="step-q">What did the attacker actually get?</p><p>A primitive becomes a finding only when the attacker gains something and the victim demonstrably loses something. The limitations go into the report too.</p></div>
-  </li>
-  <li>
-    <h2>Disclose responsibly</h2>
-    <div><p class="step-q">Make the fix easy to ship.</p><p>I package a reproducible path, the evidence, the root cause, and a practical fix, then give the vendor room to investigate before anything becomes public.</p></div>
-  </li>
-</ol></div>
+<div class="paper machine" data-machine="<%= h(JSON.generate(@discoveries.map { |d| d.fetch('id') })) %>">
+  <header class="wrap machine-head">
+    <h1>How I work</h1>
+    <p>Every marble is an idea. LLMs help me have a lot of them. They don’t get the final vote: a test does, and most ideas don’t survive it.</p>
+    <button type="button" data-more>Drop more ideas</button>
+  </header>
+  <ol class="wrap stations">
+    <li>
+      <div class="station-text"><h2>Understand the promise</h2><p class="step-q">What must stay true?</p><p>I start with people, assets, authority, and the boundary that is supposed to hold. A threat model keeps the hunt pointed at consequences that matter.</p></div>
+      <div class="station" data-station style="--tall:470"><canvas aria-hidden="true"></canvas></div>
+    </li>
+    <li>
+      <div class="station-text"><h2>Trace one thin path</h2><p class="step-q">Source to sink, one at a time.</p><p>I follow one attacker-controlled source through its guards and transformations to one sensitive sink. Keeping the path narrow is what makes the assumptions along it visible.</p></div>
+      <div class="station" data-station style="--tall:430"><canvas aria-hidden="true"></canvas></div>
+    </li>
+    <li>
+      <div class="station-text"><h2>Build the cheapest oracle</h2><p class="step-q">Try to kill the idea first.</p><p>Exact artifacts, positive controls, direct-boundary probes, and guarded negatives separate real product behaviour from a coincidence that only looks convincing.</p></div>
+      <div class="station" data-station style="--tall:470"><canvas aria-hidden="true"></canvas></div>
+    </li>
+    <li>
+      <div class="station-text"><h2>Prove the human impact</h2><p class="step-q">What did the attacker actually get?</p><p>A primitive becomes a finding only when the attacker gains something and the victim demonstrably loses something. The limitations go into the report too.</p></div>
+      <div class="station" data-station style="--tall:450"><canvas aria-hidden="true"></canvas></div>
+    </li>
+    <li>
+      <div class="station-text"><h2>Disclose responsibly</h2><p class="step-q">Make the fix easy to ship.</p><p>I package a reproducible path, the evidence, the root cause, and a practical fix, then give the vendor room to investigate before anything becomes public.</p></div>
+      <div class="station" data-station style="--tall:330"><canvas aria-hidden="true"></canvas></div>
+    </li>
+  </ol>
+</div>

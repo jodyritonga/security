@@ -16,7 +16,7 @@
     <meta property="og:description" content="<%= h(@page_description) %>">
     <meta property="og:url" content="<%= absolute(@canonical_path) %>">
 <% share_image = @social_image || '/assets/images/social-card.png' -%>
-<% share_alt = (@article && @article['cover_alt']) || 'Jody Ritonga, Android and browser security research. Dozens of phones floating in space, lined up so their screens spell one web address.' -%>
+<% share_alt = (@article && @article['cover_alt']) || 'Jody Ritonga, Android and browser security research. A row of phones, their screens spelling a web address.' -%>
     <meta property="og:image" content="<%= absolute(share_image) %>">
     <meta property="og:image:alt" content="<%= h(share_alt) %>">
     <meta name="twitter:card" content="summary_large_image">
@@ -30,7 +30,9 @@
     <link rel="preload" href="<%= base('/assets/fonts/GeistMono.woff2') %>" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="<%= base('/assets/fonts/RobotoFlex.woff2') %>" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<%= asset('/assets/css/site.css') %>">
-    <script defer src="<%= asset('/assets/js/scene.js') %>"></script>
+<% if @script -%>
+    <script defer src="<%= asset("/assets/js/#{@script}.js") %>"></script>
+<% end -%>
     <script defer src="<%= asset('/assets/js/site.js') %>"></script>
   </head>
   <body class="<%= h(@body_class) %>">

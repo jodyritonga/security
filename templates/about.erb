@@ -1,4 +1,7 @@
-<%= banner("About me", "I’m a security researcher and builder in Tangerang, Indonesia. I like messy systems, precise evidence, and finding the one small assumption that changes everything.") %>
+<header class="wire" data-wire>
+  <canvas aria-hidden="true"></canvas>
+  <div class="say"><h1>About me</h1><p>I’m a security researcher and builder in Tangerang, Indonesia. I like messy systems, precise evidence, and finding the one small assumption that changes everything.</p></div>
+</header>
 
 <div class="paper"><div class="wrap about">
   <div class="prose">
@@ -8,7 +11,7 @@
     <p>Off-screen: curious tools and good coffee.</p>
   </div>
   <ol class="jobs">
-    <li><span>2025 to now</span><div><h2>Independent bug hunter</h2><p>Android and browser security research, reproducible PoCs, and responsible disclosure. <a href="<%= base('/discoveries/') %>"><%= @discoveries.length %> public CVEs</a> so far.</p></div></li>
+    <li><span>2025 to now</span><div><h2>Independent bug hunter</h2><p>Android and browser security research, reproducible PoCs, and responsible disclosure. <a href="<%= base('/discoveries/') %>"><%= @discoveries.length %> public CVEs</a> so far, and <a href="<%= h(@leaderboard.fetch('url')) %>" rel="noreferrer">#<%= @leaderboard.fetch('rank') %> in <%= h(@leaderboard.fetch('country')) %></a> on Google’s bug hunter leaderboard.</p></div></li>
     <li><span>2024</span><div><h2>Technical Consultant Intern, TruVisor.io</h2><p>Client requirements, software and hardware testing, maintenance, and technical solution support.</p></div></li>
     <li><span>2023</span><div><h2>Freelance web application pentester</h2><p>Black-box testing, manual validation, and remediation guidance for confidential clients.</p></div></li>
   </ol>
