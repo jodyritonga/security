@@ -1,6 +1,7 @@
 #!/usr/bin/env ruby
 
 require "cgi"
+require "digest"
 require "erb"
 require "fileutils"
 require "json"
@@ -40,6 +41,12 @@ class SiteBuilder
 
   def absolute(path = "/")
     "#{SITE_ORIGIN}#{base(path)}"
+  end
+
+  # A file's address changes with its contents, so a browser never pairs a new
+  # page with an old stylesheet or script.
+  def asset(path)
+    "#{base(path)}?v=#{Digest::SHA256.file(File.join(ROOT, path)).hexdigest[0, 8]}"
   end
 
   def format_date(value)

@@ -8,7 +8,7 @@
     <meta name="author" content="Jody Ritonga">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#101110">
-    <link rel="icon" type="image/svg+xml" href="<%= base('/assets/images/favicon.svg') %>">
+    <link rel="icon" type="image/svg+xml" href="<%= asset('/assets/images/favicon.svg') %>">
     <link rel="canonical" href="<%= absolute(@canonical_path) %>">
     <link rel="alternate" type="application/rss+xml" title="Jody Ritonga — Security Research" href="<%= base('/feed.xml') %>">
     <meta property="og:type" content="<%= h(@og_type || 'website') %>">
@@ -29,9 +29,9 @@
 <% end -%>
     <link rel="preload" href="<%= base('/assets/fonts/GeistMono.woff2') %>" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="<%= base('/assets/fonts/RobotoFlex.woff2') %>" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="<%= base('/assets/css/site.css') %>">
-    <script defer src="<%= base('/assets/js/scene.js') %>"></script>
-    <script defer src="<%= base('/assets/js/site.js') %>"></script>
+    <link rel="stylesheet" href="<%= asset('/assets/css/site.css') %>">
+    <script defer src="<%= asset('/assets/js/scene.js') %>"></script>
+    <script defer src="<%= asset('/assets/js/site.js') %>"></script>
   </head>
   <body class="<%= h(@body_class) %>">
     <a class="skip" href="#content">Skip to content</a>
