@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The address bar kept the real name on a fake page — Jody Ritonga</title>
+    <meta name="description" content="Chrome scrolled a long address to the right spot. When the site changed, it forgot to do that again.">
+    <meta name="author" content="Jody Ritonga">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#101110">
+    <link rel="icon" type="image/svg+xml" href="/security/assets/images/favicon.svg?v=8a2fc2f1">
+    <link rel="canonical" href="https://jodyritonga.github.io/security/blog/custom-tab-address-bar/">
+    <link rel="alternate" type="application/rss+xml" title="Jody Ritonga — Security Research" href="/security/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="The address bar kept the real name on a fake page — Jody Ritonga">
+    <meta property="og:description" content="Chrome scrolled a long address to the right spot. When the site changed, it forgot to do that again.">
+    <meta property="og:url" content="https://jodyritonga.github.io/security/blog/custom-tab-address-bar/">
+    <meta property="og:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
+    <meta property="og:image:alt" content="Jody Ritonga, Android and browser security research. A row of phones, their screens spelling a web address.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
+    <meta name="twitter:title" content="The address bar kept the real name on a fake page — Jody Ritonga">
+    <meta name="twitter:description" content="Chrome scrolled a long address to the right spot. When the site changed, it forgot to do that again.">
+    <meta property="article:published_time" content="2027-01-01">
+    <meta property="article:author" content="Jody Ritonga">
+    <link rel="preload" href="/security/assets/fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/security/assets/fonts/RobotoFlex.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/security/assets/css/site.css?v=5cb4ccd4">
+    <script defer src="/security/assets/js/try.js?v=7f9d89f9"></script>
+    <script defer src="/security/assets/js/tape.js?v=f2f2a359"></script>
+    <script defer src="/security/assets/js/site.js?v=138500dc"></script>
+  </head>
+  <body class="on-paper">
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="top">
+      <div class="wrap top-in">
+        <a class="name" href="/security/" aria-label="Jody Ritonga">Jody<span class="last"> Ritonga</span></a>
+        <nav aria-label="Main">
+          <a href="/security/discoveries/">CVEs</a>
+          <a href="/security/blog/" aria-current="page">Blog</a>
+          <a href="/security/method/">How I work</a>
+          <a href="/security/about/">About</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content"><article class="paper article">
+  <div class="wrap">
+    <header class="article-head">
+      <h1>The address bar kept the real name on a fake page</h1>
+      <p class="standfirst">Chrome scrolled a long address to the right spot. When the site changed, it forgot to do that again.</p>
+      <p class="small"><time datetime="2027-01-01">1 Jan 2027</time>, 3 minute read</p>
+      <dl class="specs"><div><dt>App</dt><dd>Chrome for Android</dd></div><div><dt>CVE</dt><dd>CVE-2026-102312</dd></div><div><dt>Rating</dt><dd>High</dd></div><div><dt>Fixed in</dt><dd>Chrome 154</dd></div><div><dt>Reward</dt><dd>$5,000</dd></div></dl>
+    </header>
+    <section class="part">
+  <h2>The short version</h2>
+  <div>
+    <p>When you tap a link in an app like Gmail or WhatsApp, the page often opens in a small Chrome window on top of that app. It’s called a Custom Tab, and the address bar at the top is the only thing that tells you which site you’re on.</p>
+    <p>I found a way to take you from a real site to a fake one without that bar changing. You’d see the real site’s name, right above my sign-in form.</p>
+    <p>There was nothing to install. It only took a link, and one tap on my page.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>Read an address from the end</h2>
+  <div>
+    <p>In <code>login.mybank.example.evil.test</code>, the site is <em>evil.test</em>. Everything in front of it is decoration. Whoever owns evil.test can put any name there, including your bank’s.</p>
+    <p>So the end is the part that matters. When an address is too long for the bar, Chrome scrolls it until you can see the end.</p>
+  </div>
+</section>
+
+<section class="try" data-story="tape">
+  <div class="try-text">
+    <h2>Try it</h2>
+    <p>The address is on a tape, and you only see what’s behind the window. Send the page on to the fake site, and watch the tape.</p>
+    <fieldset class="switch" data-controls hidden><legend class="sr">Which Chrome</legend><label><input type="radio" name="which" value="before" checked>Before the fix</label><label><input type="radio" name="which" value="after">After the fix</label></fieldset>
+    <button type="button" data-tap data-controls hidden>Go to the fake page</button>
+    <ol class="log" data-log aria-live="polite"></ol>
+  </div>
+  <div class="plate"><svg viewBox="0 0 600 540" role="img" aria-label="A long address on a tape between two reels. A phone in the middle shows only the part of the tape behind its address bar.">
+  <defs><clipPath id="t-out"><rect x="58" y="60" width="484" height="80"/></clipPath><clipPath id="t-in"><rect x="167" y="60" width="268" height="80"/></clipPath><clipPath id="t-page"><rect x="151" y="146" width="298" height="394"/></clipPath><clipPath id="t-more"><rect data-more x="434" y="60" width="0" height="80"/></clipPath>
+    <g id="t-words"><text class="t" x="77.6" y="106" font-size="22">secure.login.mybank.example</text><g clip-path="url(#t-more)"><text class="t red" x="434" y="106" font-size="22">.evil.test</text></g></g>
+    <g id="t-form"><circle class="l thin" cx="300" cy="216" r="26"/><text class="t" x="300" y="284" font-size="24" text-anchor="middle">Sign in</text><rect class="l thin" x="186" y="312" width="228" height="46" rx="8"/><rect class="l thin" x="186" y="372" width="228" height="46" rx="8"/></g></defs>
+  <path class="l thin" d="M58 70H542M58 126H542"/>
+  <g clip-path="url(#t-out)"><g data-tape><use href="#t-words"/></g></g>
+  <path class="l ground" d="M150 640V58a32 32 0 0 1 32-32h236a32 32 0 0 1 32 32v582z"/>
+  <rect class="fill" x="160" y="70" width="280" height="56" rx="28" fill-opacity=".14"/><rect class="l" x="160" y="70" width="280" height="56" rx="28"/>
+  <g clip-path="url(#t-in)"><g data-tape><use href="#t-words"/></g></g>
+  <path class="l thin" d="M150 145h300"/>
+  <g clip-path="url(#t-page)"><g data-page><use href="#t-form"/><rect class="l" x="186" y="440" width="228" height="50" rx="25"/><text class="t" x="300" y="472" font-size="20" text-anchor="middle">Next</text></g><g data-page transform="translate(300 0)"><use href="#t-form"/><rect class="red-fill" x="186" y="440" width="228" height="50" rx="25"/><text class="t on" x="300" y="472" font-size="20" text-anchor="middle">Next</text></g></g>
+  <g data-reel transform="translate(58 98)"><circle class="l ground" r="40"/><circle class="l thin" r="30"/><path class="l" d="M0-10V-28M8.7 5 24.2 14M-8.7 5-24.2 14"/><circle class="fill" r="8"/></g>
+  <g data-reel transform="translate(542 98)"><circle class="l ground" r="40"/><circle class="l thin" r="30"/><path class="l" d="M0-10V-28M8.7 5 24.2 14M-8.7 5-24.2 14"/><circle class="fill" r="8"/></g>
+</svg></div>
+</section>
+
+
+<section class="part">
+  <h2>What went wrong</h2>
+  <div>
+    <p>Working out where to scroll takes time, so Chrome remembers the last position. If the new address starts with the same text, it uses that position again.</p>
+    <p>That’s risky when the site has changed, and Chrome’s developers knew it. A comment in the code warns about going from <code>domain.com</code> to <code>domain.com.sub</code>. So there’s a flag, <code>originChanged</code>, that says: this is a different site, work it out again.</p>
+    <p>In a Custom Tab, the bar isn’t ready to scroll yet when the address changes. Chrome puts the scrolling off for a moment. But it didn’t keep the flag. When it finally scrolled, the code just said <code>false</code>: same site as before. And the tape stayed where it was.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>How you’d use it</h2>
+  <div>
+    <ol class="steps">
+      <li>Someone taps a link in an app, and my page opens in a Custom Tab.</li>
+      <li>They tap a button on it, like “Open your bank”. My page opens the real site in a new tab. The bar is right.</li>
+      <li>Five seconds later, my page sends that tab to the same name with my own site stuck on the end. Browsers allow that, because my page opened the tab.</li>
+      <li>The bar still shows the real name.</li>
+    </ol>
+    <p>I tried it with a real site that isn’t mine, <code>detectportal.firefox.com</code>, which belongs to Mozilla. The bar kept saying that while my page was open. It was still there after 30 seconds, and after scrolling and tapping around.</p>
+    <p>Chrome knew the right address the whole time. It just wasn’t the part you could see, and nothing showed that some of it was missing.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>What it couldn’t do</h2>
+  <div>
+    <p>The real name had to be too long for the bar, around 24 characters or more on the phone I used. The fake address also had to start with the real one. And normal Chrome tabs were fine, because their bar is built differently.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>The fix</h2>
+  <div>
+    <p>Chrome now holds on to the flag until it really scrolls. It also checks that the site’s name ends in the same place before it uses an old position again. My report suggested the same two changes.</p>
+    <p>If you write code that puts work off until later, put off the reason for the work along with it.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>Timeline</h2>
+  <div>
+    <dl class="dates">
+      <div><dt>24 Aug 2026</dt><dd>I reported it to Chrome</dd></div>
+      <div><dt>18 Sep 2026</dt><dd>Fixed in the code</dd></div>
+      <div><dt>29 Sep 2026</dt><dd>Released in Chrome 154, as CVE-2026-102312</dd></div>
+      <div><dt>2 Oct 2026</dt><dd>$5,000 reward</dd></div>
+      <div><dt>19 Oct 2026</dt><dd>Chrome made the report public</dd></div>
+    </dl>
+    <p class="links"><a href="https://issues.chromium.org/issues/551668264" rel="noreferrer">The full report<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a href="https://www.cve.org/CVERecord?id=CVE-2026-102312" rel="noreferrer">CVE record<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p>
+    <p class="small">The drawing is simplified, and its addresses are made up. I tested on Chrome 151.</p>
+  </div>
+</section>
+
+    <p class="more"><a href="/security/blog/">Back to the blog</a></p>
+  </div>
+</article>
+</main>
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <a class="foot-mail" href="mailto:jodyritonga@gmail.com">jodyritonga@gmail.com</a>
+        <ul>
+          <li><a href="https://github.com/jodyritonga" rel="noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/jodyritonga" rel="noreferrer">LinkedIn</a></li>
+          <li><a href="/security/feed.xml">RSS</a></li>
+        </ul>
+        <p>© 2027 Jody Ritonga. No trackers, no third-party requests.</p>
+      </div>
+    </footer>
+  </body>
+</html>

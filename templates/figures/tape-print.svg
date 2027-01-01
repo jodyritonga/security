@@ -1,0 +1,9 @@
+<svg viewBox="0 0 440 236" aria-hidden="true">
+  <defs><clipPath id="tp-in"><rect x="104" y="60" width="232" height="60"/></clipPath><clipPath id="tp-l"><rect x="70" y="60" width="24" height="60"/><rect x="346" y="60" width="24" height="60"/></clipPath></defs>
+  <path class="l thin" d="M40 60H94M346 60H400M40 110H94M346 110H400"/>
+  <g clip-path="url(#tp-l)"><text class="t dim" x="26.5" y="92" font-size="19">secure.login.mybank.example.evil.test</text></g>
+  <path class="l" d="M88 234V34a26 26 0 0 1 26-26h212a26 26 0 0 1 26 26v200"/><rect class="l" x="98" y="60" width="244" height="50" rx="25"/>
+  <g clip-path="url(#tp-in)"><text class="t" x="26.5" y="92" font-size="19">secure.login.mybank.example.evil.test</text></g>
+  <path class="l thin" d="M88 128h264M120 168h200M120 196h140"/>
+  <g class="l"><circle cx="40" cy="85" r="34"/><circle cx="400" cy="85" r="34"/><path d="M40 77V61M47 89l14 8M33 89l-14 8M400 77V61M407 89l14 8M393 89l-14 8"/></g>
+</svg>

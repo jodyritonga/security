@@ -1,0 +1,14 @@
+<svg viewBox="0 0 600 540" role="img" aria-label="A long address on a tape between two reels. A phone in the middle shows only the part of the tape behind its address bar.">
+  <defs><clipPath id="t-out"><rect x="58" y="60" width="484" height="80"/></clipPath><clipPath id="t-in"><rect x="167" y="60" width="268" height="80"/></clipPath><clipPath id="t-page"><rect x="151" y="146" width="298" height="394"/></clipPath><clipPath id="t-more"><rect data-more x="434" y="60" width="0" height="80"/></clipPath>
+    <g id="t-words"><text class="t" x="77.6" y="106" font-size="22">secure.login.mybank.example</text><g clip-path="url(#t-more)"><text class="t red" x="434" y="106" font-size="22">.evil.test</text></g></g>
+    <g id="t-form"><circle class="l thin" cx="300" cy="216" r="26"/><text class="t" x="300" y="284" font-size="24" text-anchor="middle">Sign in</text><rect class="l thin" x="186" y="312" width="228" height="46" rx="8"/><rect class="l thin" x="186" y="372" width="228" height="46" rx="8"/></g></defs>
+  <path class="l thin" d="M58 70H542M58 126H542"/>
+  <g clip-path="url(#t-out)"><g data-tape><use href="#t-words"/></g></g>
+  <path class="l ground" d="M150 640V58a32 32 0 0 1 32-32h236a32 32 0 0 1 32 32v582z"/>
+  <rect class="fill" x="160" y="70" width="280" height="56" rx="28" fill-opacity=".14"/><rect class="l" x="160" y="70" width="280" height="56" rx="28"/>
+  <g clip-path="url(#t-in)"><g data-tape><use href="#t-words"/></g></g>
+  <path class="l thin" d="M150 145h300"/>
+  <g clip-path="url(#t-page)"><g data-page><use href="#t-form"/><rect class="l" x="186" y="440" width="228" height="50" rx="25"/><text class="t" x="300" y="472" font-size="20" text-anchor="middle">Next</text></g><g data-page transform="translate(300 0)"><use href="#t-form"/><rect class="red-fill" x="186" y="440" width="228" height="50" rx="25"/><text class="t on" x="300" y="472" font-size="20" text-anchor="middle">Next</text></g></g>
+  <g data-reel transform="translate(58 98)"><circle class="l ground" r="40"/><circle class="l thin" r="30"/><path class="l" d="M0-10V-28M8.7 5 24.2 14M-8.7 5-24.2 14"/><circle class="fill" r="8"/></g>
+  <g data-reel transform="translate(542 98)"><circle class="l ground" r="40"/><circle class="l thin" r="30"/><path class="l" d="M0-10V-28M8.7 5 24.2 14M-8.7 5-24.2 14"/><circle class="fill" r="8"/></g>
+</svg>

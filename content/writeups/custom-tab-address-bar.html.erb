@@ -1,0 +1,71 @@
+<section class="part">
+  <h2>The short version</h2>
+  <div>
+    <p>When you tap a link in an app like Gmail or WhatsApp, the page often opens in a small Chrome window on top of that app. It’s called a Custom Tab, and the address bar at the top is the only thing that tells you which site you’re on.</p>
+    <p>I found a way to take you from a real site to a fake one without that bar changing. You’d see the real site’s name, right above my sign-in form.</p>
+    <p>There was nothing to install. It only took a link, and one tap on my page.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>Read an address from the end</h2>
+  <div>
+    <p>In <code>login.mybank.example.evil.test</code>, the site is <em>evil.test</em>. Everything in front of it is decoration. Whoever owns evil.test can put any name there, including your bank’s.</p>
+    <p>So the end is the part that matters. When an address is too long for the bar, Chrome scrolls it until you can see the end.</p>
+  </div>
+</section>
+
+<%= try_it(story: 'tape', figure: 'tape', text: 'The address is on a tape, and you only see what’s behind the window. Send the page on to the fake site, and watch the tape.', legend: 'Which Chrome', options: [['before', 'Before the fix'], ['after', 'After the fix']], button: 'Go to the fake page') %>
+
+<section class="part">
+  <h2>What went wrong</h2>
+  <div>
+    <p>Working out where to scroll takes time, so Chrome remembers the last position. If the new address starts with the same text, it uses that position again.</p>
+    <p>That’s risky when the site has changed, and Chrome’s developers knew it. A comment in the code warns about going from <code>domain.com</code> to <code>domain.com.sub</code>. So there’s a flag, <code>originChanged</code>, that says: this is a different site, work it out again.</p>
+    <p>In a Custom Tab, the bar isn’t ready to scroll yet when the address changes. Chrome puts the scrolling off for a moment. But it didn’t keep the flag. When it finally scrolled, the code just said <code>false</code>: same site as before. And the tape stayed where it was.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>How you’d use it</h2>
+  <div>
+    <ol class="steps">
+      <li>Someone taps a link in an app, and my page opens in a Custom Tab.</li>
+      <li>They tap a button on it, like “Open your bank”. My page opens the real site in a new tab. The bar is right.</li>
+      <li>Five seconds later, my page sends that tab to the same name with my own site stuck on the end. Browsers allow that, because my page opened the tab.</li>
+      <li>The bar still shows the real name.</li>
+    </ol>
+    <p>I tried it with a real site that isn’t mine, <code>detectportal.firefox.com</code>, which belongs to Mozilla. The bar kept saying that while my page was open. It was still there after 30 seconds, and after scrolling and tapping around.</p>
+    <p>Chrome knew the right address the whole time. It just wasn’t the part you could see, and nothing showed that some of it was missing.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>What it couldn’t do</h2>
+  <div>
+    <p>The real name had to be too long for the bar, around 24 characters or more on the phone I used. The fake address also had to start with the real one. And normal Chrome tabs were fine, because their bar is built differently.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>The fix</h2>
+  <div>
+    <p>Chrome now holds on to the flag until it really scrolls. It also checks that the site’s name ends in the same place before it uses an old position again. My report suggested the same two changes.</p>
+    <p>If you write code that puts work off until later, put off the reason for the work along with it.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>Timeline</h2>
+  <div>
+    <dl class="dates">
+      <div><dt>24 Aug 2026</dt><dd>I reported it to Chrome</dd></div>
+      <div><dt>18 Sep 2026</dt><dd>Fixed in the code</dd></div>
+      <div><dt>29 Sep 2026</dt><dd>Released in Chrome 154, as CVE-2026-102312</dd></div>
+      <div><dt>2 Oct 2026</dt><dd>$5,000 reward</dd></div>
+      <div><dt>19 Oct 2026</dt><dd>Chrome made the report public</dd></div>
+    </dl>
+    <p class="links"><%= out_link('The full report', 'https://issues.chromium.org/issues/551668264') %><%= out_link('CVE record', 'https://www.cve.org/CVERecord?id=CVE-2026-102312') %></p>
+    <p class="small">The drawing is simplified, and its addresses are made up. I tested on Chrome 151.</p>
+  </div>
+</section>

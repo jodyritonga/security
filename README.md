@@ -35,7 +35,7 @@ The leaderboard rank is in `content/data/leaderboard.json`. Update `checked` whe
 
 ## Add a write-up
 
-Write the text in `content/writeups/<slug>.html.erb` and add a record to `content/data/writeups.json`. It gets a page at `/blog/<slug>/`, a place on the blog page and the home page, and a place in the feed and the sitemap. `script` is optional and names the page's own drawing in `assets/js`. `picture` is optional and names a drawing in `templates/figures` that is printed next to the post on the blog page. Everything in that file is published, so add a record only once the bug is fixed and the vendor knows the date. The older articles in `content/articles/` aren't part of the build.
+Write the text in `content/writeups/<slug>.html.erb` and add a record to `content/data/writeups.json`. It gets a page at `/blog/<slug>/`, a place on the blog page and the home page, and a place in the feed and the sitemap. `script` is optional and names the page's own drawing in `assets/js`; put the drawing in the text with `try_it`. Newest first. `picture` is optional and names a drawing in `templates/figures` that is printed next to the post on the blog page. Everything in that file is published, so add a record only once the bug is fixed and the vendor knows the date. The older articles in `content/articles/` aren't part of the build.
 
 ## Preview
 
@@ -58,9 +58,10 @@ One look, one machine per page. No page repeats another page's idea.
 | About | One wire that untangles into a name | `assets/js/wire.js` |
 | Blog | A dot-matrix printer. The newest post is printed last, so it ends up on top and pushes the older ones down | `assets/js/printer.js` |
 | Snapseed write-up | An arm that fetches the file a note names, and a shredder. Plain SVG, so it can be read without JavaScript | `assets/js/note.js` |
+| Write-ups about Chrome | A tape behind a window, two pens tied together, and a tube post. They share a switch, a button and a clock in `try.js` | `assets/js/tape.js`, `pens.js`, `tube.js` |
 | 404 | An address that runs away from the pointer | `assets/js/site.js` |
 
-All of them except the blog, the write-up and the 404 are drawn with WebGL 2, none with libraries. Each page loads only its own machine (`script:` in `scripts/build.rb`), and machines only draw while they move and are on screen.
+All of them except the blog, the write-ups and the 404 are drawn with WebGL 2, none with libraries. Each page loads only its own machine (`script:` in `scripts/build.rb`), and machines only draw while they move and are on screen.
 
 - **Nothing covers text.** The phones and the wire measure the free space between the menu and the text. On the home page, text leaves before the phones move and comes back after they stop.
 - **Nothing blinks.** Things slide, roll or turn; colours do not cross-fade.

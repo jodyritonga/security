@@ -1,0 +1,73 @@
+<section class="part">
+  <h2>The short version</h2>
+  <div>
+    <p>Every Android app has private files that other apps can’t open. Chrome has them too. I found a way for an app with no permissions at all to get hold of some of Chrome’s.</p>
+    <p>The app didn’t break in. It asked Chrome to share one of those files with a website, and Chrome opened the file and uploaded it.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>Apps that are really websites</h2>
+  <div>
+    <p>Some Android apps are a website in disguise. Chrome shows the site full screen, and you don’t see a browser around it. Android calls that a <em>Trusted Web Activity</em>.</p>
+    <p>Apps like that can receive files. Say you share a photo with one. The app gives Chrome the photo’s address, and Chrome opens the photo and sends it to the website.</p>
+    <p>Before it does any of this, Chrome checks that the app and the website belong together. That check worked fine. But nobody checked the file.</p>
+  </div>
+</section>
+
+<%= try_it(story: 'tube', figure: 'tube', text: 'The app can’t get to Chrome’s files itself. It can send Chrome a request, though. Send one, and see where the file ends up.', legend: 'Which Chrome', options: [['before', 'Before the fix'], ['after', 'After the fix']], button: 'Send the request') %>
+
+<section class="part">
+  <h2>What went wrong</h2>
+  <div>
+    <p>The app decides which address it gives to Chrome. Mine gave it this one:</p>
+    <pre><code>content://<wbr>com.android.chrome.FileProvider/<wbr>net_export/<wbr>vrp_canary.txt</code></pre>
+    <p>That’s a file in Chrome’s own storage. Chrome should have asked whether my app was allowed to read it. It didn’t. It tried to open the file as itself, and of course Chrome may open Chrome’s files.</p>
+    <p>It’s the same kind of mistake as in <a href="<%= base('/blog/snapseed-exported-edit-flow/') %>">the Snapseed bug</a>: somebody who has the keys does a job for somebody who doesn’t.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>How I tested it</h2>
+  <div>
+    <p>I put a harmless text file in the folder where Chrome saves its network logs. Then I let my app try three things:</p>
+    <ol class="steps">
+      <li>Ask for the file directly. Android said no.</li>
+      <li>Open it from storage. That didn’t work either.</li>
+      <li>Ask Chrome to share it. A few seconds later the file was on my server.</li>
+    </ol>
+    <p>I picked that folder because a real network log can have cookies and sign-in details in it.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>What it couldn’t do</h2>
+  <div>
+    <p>You’d have to install the bad app first. It also had to know the exact name of the file it wanted, and the file had to be there. Chrome only has a network log if you’ve saved one.</p>
+    <p>I only took the test file I’d put there myself.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>The fix</h2>
+  <div>
+    <p>Chrome now checks whether the app itself may read the file before it shares anything. It also turns down addresses that point to its own internal files.</p>
+    <p>Another researcher had reported the sharing problem four days before me, as CVE-2026-87552, so the first half of the fix was already on its way. The second half came from my report.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>Timeline</h2>
+  <div>
+    <dl class="dates">
+      <div><dt>20 Aug 2026</dt><dd>I reported it to Chrome</dd></div>
+      <div><dt>26 Aug 2026</dt><dd>First half of the fix</dd></div>
+      <div><dt>10 Sep 2026</dt><dd>Second half of the fix</dd></div>
+      <div><dt>15 Sep 2026</dt><dd>Released in Chrome 153, as CVE-2026-91717</dd></div>
+      <div><dt>2 Oct 2026</dt><dd>$2,000 reward</dd></div>
+      <div><dt>11 Oct 2026</dt><dd>Chrome made the report public</dd></div>
+    </dl>
+    <p class="links"><%= out_link('The full report', 'https://issues.chromium.org/issues/549225472') %><%= out_link('CVE record', 'https://www.cve.org/CVERecord?id=CVE-2026-91717') %></p>
+    <p class="small">The drawing is simplified. I tested on an Android 17 emulator.</p>
+  </div>
+</section>

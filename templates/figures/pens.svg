@@ -1,0 +1,9 @@
+<svg viewBox="-16 0 632 560" role="img" aria-label="Two pens on jointed arms, tied together. The left one draws on the canvas, the right one on the copy.">
+  <path class="l thin" d="M-4 36H604"/>
+  <rect class="l" x="16" y="300" width="270" height="200" rx="6"/><rect class="l" x="314" y="300" width="270" height="200" rx="6"/>
+  <path class="l" data-card transform="translate(16 300)" d="M35 35H235V165H35V35V62H235V82H35V112H54V101H88V125H54V146q5-13 10 0t10 0t10 0t10 0h12q5-13 10 0t10 0t10 0t10 0h12q5-13 10 0t10 0t10 0t10 0"/><path class="l red-line" data-card transform="translate(314 300)" d="M35 35H235V165H35V35V62H235V82H35V112H54V101H88V125H54V146q5-13 10 0t10 0t10 0t10 0h12q5-13 10 0t10 0t10 0t10 0h12q5-13 10 0t10 0t10 0t10 0"/>
+  <text class="t" x="16" y="536" font-size="21" data-canvas>Canvas: open</text><text class="t" x="314" y="536" font-size="21" data-copy>Copy: open</text>
+  <path class="l" data-rods stroke-dasharray="9 7" d=""/>
+  <g data-arm><path class="l" d=""/><circle class="fill" r="6"/><circle class="l ground" r="7"/><path class="fill" d=""/></g>
+  <g data-arm><path class="l" d=""/><circle class="fill" r="6"/><circle class="l ground" r="7"/><path class="fill" d=""/></g>
+</svg>

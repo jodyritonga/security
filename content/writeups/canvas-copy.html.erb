@@ -1,0 +1,70 @@
+<section class="part">
+  <h2>The short version</h2>
+  <div>
+    <p>A website can show you a picture from another site. It isn’t allowed to look at it. That matters, because some pictures are only for you: the other site sends them because you’re signed in.</p>
+    <p>I found a way for a page to read those pictures in Chrome. You only had to open the page. In my test it got every pixel right, 230,400 out of 230,400.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>Locks and copies</h2>
+  <div>
+    <p>Pages can draw on a <em>canvas</em>. They can put another site’s picture on it too, but then Chrome locks the canvas. You still see it. The page can’t read it any more.</p>
+    <p>A page can also make a copy of its canvas. Copying every pixel is slow, so Chrome takes a sensible shortcut: the canvas and the copy share the same pixels until one of them changes. Just before that happens, Chrome splits them up.</p>
+    <p>So if you copy an empty canvas and then draw on it, the copy stays empty. At least, it should.</p>
+  </div>
+</section>
+
+<%= try_it(story: 'pens', figure: 'pens', text: 'The two pens are tied together for as long as the canvas and the copy share their pixels. Draw another site’s picture, and keep an eye on the copy.', legend: 'Which Chrome', options: [['before', 'Before the fix'], ['after', 'After the fix']], button: 'Draw the picture') %>
+
+<section class="part">
+  <h2>What went wrong</h2>
+  <div>
+    <p>Chrome draws with a library called Skia. Skia splits the canvas and the copy before it draws something, except in one place.</p>
+    <p>Some filters don’t need anything from the canvas, because they bring their own picture. <code>feImage</code> is one of them. Skia has a faster route for those, and on that route it forgot to split the two first. The code had been like that since 2023.</p>
+    <p>So the other site’s picture landed on the canvas and on the copy at once. Chrome locked the canvas, as it should. It didn’t lock the copy, because that one was made while the canvas was still clean.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>What the page does</h2>
+  <div>
+    <pre><code>const copy = await createImageBitmap(canvas);
+
+ctx.filter = 'url(#picture-from-another-site)';
+ctx.fillRect(0, 0, width, height);</code></pre>
+    <p>That’s the heart of it. First a copy of the clean canvas, then a filter that draws the other site’s picture. The canvas is locked from here on. The copy isn’t, and it has the picture on it.</p>
+    <p>For my test I set up a site that only shows a card to people who are signed in. Another site opened in the same browser, read the card and sent it to its own server.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>What it couldn’t do</h2>
+  <div>
+    <p>It only worked on pictures, not on whole pages or other files. It also needed a canvas that Chrome draws without the graphics card, but a page can simply ask for one.</p>
+    <p>A picture that’s only for you was only at risk if the site lets its sign-in cookie travel along with requests from other sites. Many cookies don’t. I tested this on a Mac and not on other systems.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>The fix</h2>
+  <div>
+    <p>Skia now splits the two on the fast route as well. Chrome rated the bug High, and the fix was in the code four days after my report.</p>
+    <p>The lock worked the whole time. It was just on the wrong side of a shortcut. If a safety step sits on the normal route, look for the routes that go around it.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>Timeline</h2>
+  <div>
+    <dl class="dates">
+      <div><dt>15 Nov 2026</dt><dd>I reported it to Chrome</dd></div>
+      <div><dt>19 Nov 2026</dt><dd>Fixed in the code</dd></div>
+      <div><dt>1 Dec 2026</dt><dd>Released in Chrome 158, as CVE-2026-141706</dd></div>
+      <div><dt>4 Dec 2026</dt><dd>$2,000 reward</dd></div>
+      <div><dt>20 Dec 2026</dt><dd>Chrome made the report public</dd></div>
+    </dl>
+    <p class="links"><%= out_link('The full report', 'https://issues.chromium.org/issues/586036793') %><%= out_link('CVE record', 'https://www.cve.org/CVERecord?id=CVE-2026-141706') %></p>
+    <p class="small">The drawing is simplified. There are no pens in Chrome.</p>
+  </div>
+</section>

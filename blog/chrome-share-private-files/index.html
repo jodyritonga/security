@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chrome uploaded its own private files when an app asked — Jody Ritonga</title>
+    <meta name="description" content="The app wasn’t allowed to open them. So it asked Chrome to share them instead.">
+    <meta name="author" content="Jody Ritonga">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#101110">
+    <link rel="icon" type="image/svg+xml" href="/security/assets/images/favicon.svg?v=8a2fc2f1">
+    <link rel="canonical" href="https://jodyritonga.github.io/security/blog/chrome-share-private-files/">
+    <link rel="alternate" type="application/rss+xml" title="Jody Ritonga — Security Research" href="/security/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Chrome uploaded its own private files when an app asked — Jody Ritonga">
+    <meta property="og:description" content="The app wasn’t allowed to open them. So it asked Chrome to share them instead.">
+    <meta property="og:url" content="https://jodyritonga.github.io/security/blog/chrome-share-private-files/">
+    <meta property="og:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
+    <meta property="og:image:alt" content="Jody Ritonga, Android and browser security research. A row of phones, their screens spelling a web address.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
+    <meta name="twitter:title" content="Chrome uploaded its own private files when an app asked — Jody Ritonga">
+    <meta name="twitter:description" content="The app wasn’t allowed to open them. So it asked Chrome to share them instead.">
+    <meta property="article:published_time" content="2027-01-01">
+    <meta property="article:author" content="Jody Ritonga">
+    <link rel="preload" href="/security/assets/fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/security/assets/fonts/RobotoFlex.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/security/assets/css/site.css?v=5cb4ccd4">
+    <script defer src="/security/assets/js/try.js?v=7f9d89f9"></script>
+    <script defer src="/security/assets/js/tube.js?v=ef3b1356"></script>
+    <script defer src="/security/assets/js/site.js?v=138500dc"></script>
+  </head>
+  <body class="on-paper">
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="top">
+      <div class="wrap top-in">
+        <a class="name" href="/security/" aria-label="Jody Ritonga">Jody<span class="last"> Ritonga</span></a>
+        <nav aria-label="Main">
+          <a href="/security/discoveries/">CVEs</a>
+          <a href="/security/blog/" aria-current="page">Blog</a>
+          <a href="/security/method/">How I work</a>
+          <a href="/security/about/">About</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content"><article class="paper article">
+  <div class="wrap">
+    <header class="article-head">
+      <h1>Chrome uploaded its own private files when an app asked</h1>
+      <p class="standfirst">The app wasn’t allowed to open them. So it asked Chrome to share them instead.</p>
+      <p class="small"><time datetime="2027-01-01">1 Jan 2027</time>, 3 minute read</p>
+      <dl class="specs"><div><dt>App</dt><dd>Chrome for Android</dd></div><div><dt>CVE</dt><dd>CVE-2026-91717</dd></div><div><dt>Rating</dt><dd>High</dd></div><div><dt>Fixed in</dt><dd>Chrome 153</dd></div><div><dt>Reward</dt><dd>$2,000</dd></div></dl>
+    </header>
+    <section class="part">
+  <h2>The short version</h2>
+  <div>
+    <p>Every Android app has private files that other apps can’t open. Chrome has them too. I found a way for an app with no permissions at all to get hold of some of Chrome’s.</p>
+    <p>The app didn’t break in. It asked Chrome to share one of those files with a website, and Chrome opened the file and uploaded it.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>Apps that are really websites</h2>
+  <div>
+    <p>Some Android apps are a website in disguise. Chrome shows the site full screen, and you don’t see a browser around it. Android calls that a <em>Trusted Web Activity</em>.</p>
+    <p>Apps like that can receive files. Say you share a photo with one. The app gives Chrome the photo’s address, and Chrome opens the photo and sends it to the website.</p>
+    <p>Before it does any of this, Chrome checks that the app and the website belong together. That check worked fine. But nobody checked the file.</p>
+  </div>
+</section>
+
+<section class="try" data-story="tube">
+  <div class="try-text">
+    <h2>Try it</h2>
+    <p>The app can’t get to Chrome’s files itself. It can send Chrome a request, though. Send one, and see where the file ends up.</p>
+    <fieldset class="switch" data-controls hidden><legend class="sr">Which Chrome</legend><label><input type="radio" name="which" value="before" checked>Before the fix</label><label><input type="radio" name="which" value="after">After the fix</label></fieldset>
+    <button type="button" data-tap data-controls hidden>Send the request</button>
+    <ol class="log" data-log aria-live="polite"></ol>
+  </div>
+  <div class="plate"><svg viewBox="0 0 600 600" role="img" aria-label="A tube post. An app at the bottom left can send a request up to a valve in Chrome. From there it can go to Chrome’s private files, and on to the site evil.test.">
+  <path class="pipe" d="M120 490V350a50 50 0 0 1 50-50H252M300 252V148M348 300H430a50 50 0 0 1 50 50V490"/><path class="bore" d="M120 490V350a50 50 0 0 1 50-50H252M300 252V148M348 300H430a50 50 0 0 1 50 50V490"/>
+  <rect class="l ground" x="160" y="22" width="280" height="130" rx="10"/><text class="t" x="300" y="54" font-size="18.5" text-anchor="middle">Chrome’s private files</text>
+  <g class="l thin"><path transform="translate(195 72)" d="M0 0h34l16 16v50H0zM34 0v16h16"/><path transform="translate(355 72)" d="M0 0h34l16 16v50H0zM34 0v16h16"/></g><path class="l" data-doc transform="translate(275 72)" d="M0 0h34l16 16v50H0zM34 0v16h16"/>
+  <g data-valve><circle class="l ground" cx="300" cy="300" r="48"/><path class="pipe" d="M252 300A48 48 0 0 0 300 252"/><path class="bore" d="M252 300A48 48 0 0 0 300 252"/><circle class="l" cx="300" cy="300" r="48"/></g>
+  <text class="t" x="362" y="270" font-size="19">Chrome</text>
+  <path data-way fill="none" d="M120 530V350a50 50 0 0 1 50-50H252A48 48 0 0 0 300 252V178"/><path data-way fill="none" d="M300 178V252A48 48 0 0 0 348 300H430a50 50 0 0 1 50 50V530"/>
+  <g data-capsule><rect class="l ground" data-shell x="-21" y="-13" width="42" height="26" rx="13"/><path class="l" d="M-9-4H9M-9 4H4"/></g>
+  <rect class="l ground" x="20" y="490" width="200" height="88" rx="10"/><text class="t" x="120" y="528" font-size="21" text-anchor="middle">An app</text><text class="t dim" x="120" y="556" font-size="17" text-anchor="middle">no permissions</text>
+  <rect class="l ground" data-site x="380" y="490" width="200" height="88" rx="10"/><text class="t" data-name x="480" y="541" font-size="22" text-anchor="middle">evil.test</text>
+</svg></div>
+</section>
+
+
+<section class="part">
+  <h2>What went wrong</h2>
+  <div>
+    <p>The app decides which address it gives to Chrome. Mine gave it this one:</p>
+    <pre><code>content://<wbr>com.android.chrome.FileProvider/<wbr>net_export/<wbr>vrp_canary.txt</code></pre>
+    <p>That’s a file in Chrome’s own storage. Chrome should have asked whether my app was allowed to read it. It didn’t. It tried to open the file as itself, and of course Chrome may open Chrome’s files.</p>
+    <p>It’s the same kind of mistake as in <a href="/security/blog/snapseed-exported-edit-flow/">the Snapseed bug</a>: somebody who has the keys does a job for somebody who doesn’t.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>How I tested it</h2>
+  <div>
+    <p>I put a harmless text file in the folder where Chrome saves its network logs. Then I let my app try three things:</p>
+    <ol class="steps">
+      <li>Ask for the file directly. Android said no.</li>
+      <li>Open it from storage. That didn’t work either.</li>
+      <li>Ask Chrome to share it. A few seconds later the file was on my server.</li>
+    </ol>
+    <p>I picked that folder because a real network log can have cookies and sign-in details in it.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>What it couldn’t do</h2>
+  <div>
+    <p>You’d have to install the bad app first. It also had to know the exact name of the file it wanted, and the file had to be there. Chrome only has a network log if you’ve saved one.</p>
+    <p>I only took the test file I’d put there myself.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>The fix</h2>
+  <div>
+    <p>Chrome now checks whether the app itself may read the file before it shares anything. It also turns down addresses that point to its own internal files.</p>
+    <p>Another researcher had reported the sharing problem four days before me, as CVE-2026-87552, so the first half of the fix was already on its way. The second half came from my report.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>Timeline</h2>
+  <div>
+    <dl class="dates">
+      <div><dt>20 Aug 2026</dt><dd>I reported it to Chrome</dd></div>
+      <div><dt>26 Aug 2026</dt><dd>First half of the fix</dd></div>
+      <div><dt>10 Sep 2026</dt><dd>Second half of the fix</dd></div>
+      <div><dt>15 Sep 2026</dt><dd>Released in Chrome 153, as CVE-2026-91717</dd></div>
+      <div><dt>2 Oct 2026</dt><dd>$2,000 reward</dd></div>
+      <div><dt>11 Oct 2026</dt><dd>Chrome made the report public</dd></div>
+    </dl>
+    <p class="links"><a href="https://issues.chromium.org/issues/549225472" rel="noreferrer">The full report<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a href="https://www.cve.org/CVERecord?id=CVE-2026-91717" rel="noreferrer">CVE record<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p>
+    <p class="small">The drawing is simplified. I tested on an Android 17 emulator.</p>
+  </div>
+</section>
+
+    <p class="more"><a href="/security/blog/">Back to the blog</a></p>
+  </div>
+</article>
+</main>
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <a class="foot-mail" href="mailto:jodyritonga@gmail.com">jodyritonga@gmail.com</a>
+        <ul>
+          <li><a href="https://github.com/jodyritonga" rel="noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/jodyritonga" rel="noreferrer">LinkedIn</a></li>
+          <li><a href="/security/feed.xml">RSS</a></li>
+        </ul>
+        <p>© 2027 Jody Ritonga. No trackers, no third-party requests.</p>
+      </div>
+    </footer>
+  </body>
+</html>

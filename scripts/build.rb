@@ -167,6 +167,23 @@ class SiteBuilder
     rows.select(&:last).map { |k, v| "<div><dt>#{h(k)}</dt><dd>#{h(v)}</dd></div>" }.join
   end
 
+  # The interactive drawing in a write-up. templates/figures/<figure>.svg is moved by assets/js/<story>.js.
+  def try_it(story:, figure:, text:, legend:, options:, button:)
+    choices = options.each_with_index.map { |(value, label), i| %(<label><input type="radio" name="which" value="#{h(value)}"#{" checked" if i.zero?}>#{h(label)}</label>) }.join
+    <<~HTML
+      <section class="try" data-story="#{h(story)}">
+        <div class="try-text">
+          <h2>Try it</h2>
+          <p>#{h(text)}</p>
+          <fieldset class="switch" data-controls hidden><legend class="sr">#{h(legend)}</legend>#{choices}</fieldset>
+          <button type="button" data-tap data-controls hidden>#{h(button)}</button>
+          <ol class="log" data-log aria-live="polite"></ol>
+        </div>
+        <div class="plate">#{File.read(File.join(ROOT, "templates", "figures", "#{figure}.svg")).strip}</div>
+      </section>
+    HTML
+  end
+
   def render(template)
     path = File.join(ROOT, "templates", "#{template}.erb")
     ERB.new(File.read(path), trim_mode: "-").result(binding)

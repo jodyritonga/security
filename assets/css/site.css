@@ -170,7 +170,9 @@ g.thin{fill:none;stroke:var(--ink);opacity:.45}
 .try button:active{transform:translateY(2px)}
 .try .plate{grid-column:7/span 6;width:min(100%,640px,(100svh - 48px)*.84);justify-self:end;padding:clamp(10px,1.6vw,24px)}
 .try .l.ground{fill:var(--ground)}
-.try .lie{fill:var(--red);stroke:var(--red)}
+.try .l.lie{fill:var(--red);stroke:var(--red)}
+.try .dark{stroke:var(--ground)}
+.pipe{fill:none;stroke:var(--ink);stroke-width:42}.bore{fill:none;stroke:var(--ground);stroke-width:38}
 .log{display:grid;gap:6px;min-height:9.6em;align-content:start;font-weight:500}
 .log li{padding-left:1.4em;position:relative}
 .log li::before{content:"";position:absolute;left:0;top:.5em;width:.6em;height:.6em;background:var(--text)}
@@ -199,6 +201,7 @@ g.thin{fill:none;stroke:var(--ink);opacity:.45}
 .post h2+p{max-width:46ch;font-size:clamp(16px,1.3vw,20px)}
 .picture{max-width:440px;width:100%;justify-self:end}
 .picture svg{display:block;width:100%;overflow:visible}
+.picture .pipe{stroke:var(--text);stroke-width:30}.picture .bore{stroke:var(--paper);stroke-width:26}
 .picture .l{stroke:var(--text)}.picture .t{fill:var(--text)}
 .blank{position:absolute;top:0;background:var(--paper)}
 .head{position:absolute;top:-4px;left:0;z-index:1;width:var(--strip);background:var(--ground);border:2px solid var(--ink);border-radius:0 0 6px 6px}

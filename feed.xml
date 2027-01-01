@@ -1,5 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>Jody Ritonga — Security Research</title><link>https://jodyritonga.github.io/security/discoveries/</link><description>Public CVE records and coordinated vulnerability disclosures by Jody Ritonga.</description><item>
+  <title>The address bar kept the real name on a fake page</title>
+  <link>https://jodyritonga.github.io/security/blog/custom-tab-address-bar/</link>
+  <guid>https://jodyritonga.github.io/security/blog/custom-tab-address-bar/</guid>
+  <pubDate>Fri, 01 Jan 2027 00:00:00 +0700</pubDate>
+  <description>Chrome scrolled a long address to the right spot. When the site changed, it forgot to do that again.</description>
+</item>
+<item>
+  <title>A page could read pictures it was only allowed to show</title>
+  <link>https://jodyritonga.github.io/security/blog/canvas-copy/</link>
+  <guid>https://jodyritonga.github.io/security/blog/canvas-copy/</guid>
+  <pubDate>Fri, 01 Jan 2027 00:00:00 +0700</pubDate>
+  <description>Chrome locked the canvas, as it should. But an older copy of it was still connected.</description>
+</item>
+<item>
+  <title>Chrome uploaded its own private files when an app asked</title>
+  <link>https://jodyritonga.github.io/security/blog/chrome-share-private-files/</link>
+  <guid>https://jodyritonga.github.io/security/blog/chrome-share-private-files/</guid>
+  <pubDate>Fri, 01 Jan 2027 00:00:00 +0700</pubDate>
+  <description>The app wasn’t allowed to open them. So it asked Chrome to share them instead.</description>
+</item>
+<item>
   <title>Another app could make Snapseed delete its own files</title>
   <link>https://jodyritonga.github.io/security/blog/snapseed-exported-edit-flow/</link>
   <guid>https://jodyritonga.github.io/security/blog/snapseed-exported-edit-flow/</guid>

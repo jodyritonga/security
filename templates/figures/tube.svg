@@ -1,0 +1,11 @@
+<svg viewBox="0 0 600 600" role="img" aria-label="A tube post. An app at the bottom left can send a request up to a valve in Chrome. From there it can go to Chrome’s private files, and on to the site evil.test.">
+  <path class="pipe" d="M120 490V350a50 50 0 0 1 50-50H252M300 252V148M348 300H430a50 50 0 0 1 50 50V490"/><path class="bore" d="M120 490V350a50 50 0 0 1 50-50H252M300 252V148M348 300H430a50 50 0 0 1 50 50V490"/>
+  <rect class="l ground" x="160" y="22" width="280" height="130" rx="10"/><text class="t" x="300" y="54" font-size="18.5" text-anchor="middle">Chrome’s private files</text>
+  <g class="l thin"><path transform="translate(195 72)" d="M0 0h34l16 16v50H0zM34 0v16h16"/><path transform="translate(355 72)" d="M0 0h34l16 16v50H0zM34 0v16h16"/></g><path class="l" data-doc transform="translate(275 72)" d="M0 0h34l16 16v50H0zM34 0v16h16"/>
+  <g data-valve><circle class="l ground" cx="300" cy="300" r="48"/><path class="pipe" d="M252 300A48 48 0 0 0 300 252"/><path class="bore" d="M252 300A48 48 0 0 0 300 252"/><circle class="l" cx="300" cy="300" r="48"/></g>
+  <text class="t" x="362" y="270" font-size="19">Chrome</text>
+  <path data-way fill="none" d="M120 530V350a50 50 0 0 1 50-50H252A48 48 0 0 0 300 252V178"/><path data-way fill="none" d="M300 178V252A48 48 0 0 0 348 300H430a50 50 0 0 1 50 50V530"/>
+  <g data-capsule><rect class="l ground" data-shell x="-21" y="-13" width="42" height="26" rx="13"/><path class="l" d="M-9-4H9M-9 4H4"/></g>
+  <rect class="l ground" x="20" y="490" width="200" height="88" rx="10"/><text class="t" x="120" y="528" font-size="21" text-anchor="middle">An app</text><text class="t dim" x="120" y="556" font-size="17" text-anchor="middle">no permissions</text>
+  <rect class="l ground" data-site x="380" y="490" width="200" height="88" rx="10"/><text class="t" data-name x="480" y="541" font-size="22" text-anchor="middle">evil.test</text>
+</svg>

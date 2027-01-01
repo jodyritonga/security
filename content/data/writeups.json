@@ -1,5 +1,110 @@
 [
   {
+    "slug": "custom-tab-address-bar",
+    "title": "The address bar kept the real name on a fake page",
+    "excerpt": "Chrome scrolled a long address to the right spot. When the site changed, it forgot to do that again.",
+    "date": "2027-01-01",
+    "reading_time": 3,
+    "script": [
+      "try",
+      "tape"
+    ],
+    "picture": "tape-print",
+    "content_file": "content/writeups/custom-tab-address-bar.html.erb",
+    "facts": [
+      [
+        "App",
+        "Chrome for Android"
+      ],
+      [
+        "CVE",
+        "CVE-2026-102312"
+      ],
+      [
+        "Rating",
+        "High"
+      ],
+      [
+        "Fixed in",
+        "Chrome 154"
+      ],
+      [
+        "Reward",
+        "$5,000"
+      ]
+    ]
+  },
+  {
+    "slug": "canvas-copy",
+    "title": "A page could read pictures it was only allowed to show",
+    "excerpt": "Chrome locked the canvas, as it should. But an older copy of it was still connected.",
+    "date": "2027-01-01",
+    "reading_time": 3,
+    "script": [
+      "try",
+      "pens"
+    ],
+    "picture": "pens-print",
+    "content_file": "content/writeups/canvas-copy.html.erb",
+    "facts": [
+      [
+        "App",
+        "Chrome"
+      ],
+      [
+        "CVE",
+        "CVE-2026-141706"
+      ],
+      [
+        "Rating",
+        "High"
+      ],
+      [
+        "Fixed in",
+        "Chrome 158"
+      ],
+      [
+        "Reward",
+        "$2,000"
+      ]
+    ]
+  },
+  {
+    "slug": "chrome-share-private-files",
+    "title": "Chrome uploaded its own private files when an app asked",
+    "excerpt": "The app wasn’t allowed to open them. So it asked Chrome to share them instead.",
+    "date": "2027-01-01",
+    "reading_time": 3,
+    "script": [
+      "try",
+      "tube"
+    ],
+    "picture": "tube-print",
+    "content_file": "content/writeups/chrome-share-private-files.html.erb",
+    "facts": [
+      [
+        "App",
+        "Chrome for Android"
+      ],
+      [
+        "CVE",
+        "CVE-2026-91717"
+      ],
+      [
+        "Rating",
+        "High"
+      ],
+      [
+        "Fixed in",
+        "Chrome 153"
+      ],
+      [
+        "Reward",
+        "$2,000"
+      ]
+    ]
+  },
+  {
     "slug": "snapseed-exported-edit-flow",
     "title": "Another app could make Snapseed delete its own files",
     "excerpt": "Snapseed leaves itself a note about the edits you’re working on. It also believed notes that other apps wrote.",
@@ -9,11 +114,26 @@
     "picture": "snapseed-strips",
     "content_file": "content/writeups/snapseed-exported-edit-flow.html.erb",
     "facts": [
-      ["App", "Snapseed for Android"],
-      ["Tested on", "4.0.7.936783290"],
-      ["Bug class", "Confused deputy"],
-      ["Fixed", "25 Jul 2026"],
-      ["Reward", "$562.50"]
+      [
+        "App",
+        "Snapseed for Android"
+      ],
+      [
+        "Tested on",
+        "4.0.7.936783290"
+      ],
+      [
+        "Bug class",
+        "Confused deputy"
+      ],
+      [
+        "Fixed",
+        "25 Jul 2026"
+      ],
+      [
+        "Reward",
+        "$562.50"
+      ]
     ]
   }
 ]

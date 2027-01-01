@@ -1,0 +1,6 @@
+<svg viewBox="0 0 440 262" aria-hidden="true">
+  <path class="l thin" d="M8 12H432"/><rect class="l" x="8" y="122" width="200" height="132" rx="5"/><rect class="l" x="232" y="122" width="200" height="132" rx="5"/>
+  <g transform="translate(8 122) scale(.74 .66)"><path class="l" vector-effect="non-scaling-stroke" d="M35 35H235V165H35V35V62H235V82H35V112H54V101H88V125H54V146q5-13 10 0t10 0t10 0t10 0h12q5-13 10 0t10 0t10 0t10 0h12q5-13 10 0t10 0t10 0t10 0"/></g><g transform="translate(232 122) scale(.74 .66)"><path class="l" vector-effect="non-scaling-stroke" d="M35 35H235V165H35V35V62H235V82H35V112H54V101H88V125H54V146q5-13 10 0t10 0t10 0t10 0h12q5-13 10 0t10 0t10 0t10 0h12q5-13 10 0t10 0t10 0t10 0"/></g>
+  <path class="l" stroke-dasharray="8 6" d="M84 84H308M165 212H389"/>
+  <path class="l" d="M186 12 84 84 165 212M410 12 308 84 389 212"/><g class="t"><circle cx="186" cy="12" r="5"/><circle cx="84" cy="84" r="5"/><circle cx="410" cy="12" r="5"/><circle cx="308" cy="84" r="5"/><path d="M165 219l-6-13h12zM389 219l-6-13h12z"/></g>
+</svg>

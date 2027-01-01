@@ -23,7 +23,7 @@
     <meta name="twitter:description" content="Write-ups by Jody Ritonga about Android and browser bugs, in plain words, once they are fixed.">
     <link rel="preload" href="/security/assets/fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/security/assets/fonts/RobotoFlex.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/security/assets/css/site.css?v=760777f9">
+    <link rel="stylesheet" href="/security/assets/css/site.css?v=5cb4ccd4">
     <script defer src="/security/assets/js/printer.js?v=17918903"></script>
     <script defer src="/security/assets/js/site.js?v=138500dc"></script>
   </head>
@@ -50,6 +50,53 @@
     <div class="lip"></div>
     <div class="tray" data-tray>
       <div class="roll" data-roll>
+        
+        <article class="post">
+          <div>
+            <p class="small"><time datetime="2027-01-01">1 Jan 2027</time>, 3 minute read</p>
+            <h2><a href="/security/blog/custom-tab-address-bar/">The address bar kept the real name on a fake page</a></h2>
+            <p>Chrome scrolled a long address to the right spot. When the site changed, it forgot to do that again.</p>
+          </div>
+          <div class="picture"><svg viewBox="0 0 440 236" aria-hidden="true">
+  <defs><clipPath id="tp-in"><rect x="104" y="60" width="232" height="60"/></clipPath><clipPath id="tp-l"><rect x="70" y="60" width="24" height="60"/><rect x="346" y="60" width="24" height="60"/></clipPath></defs>
+  <path class="l thin" d="M40 60H94M346 60H400M40 110H94M346 110H400"/>
+  <g clip-path="url(#tp-l)"><text class="t dim" x="26.5" y="92" font-size="19">secure.login.mybank.example.evil.test</text></g>
+  <path class="l" d="M88 234V34a26 26 0 0 1 26-26h212a26 26 0 0 1 26 26v200"/><rect class="l" x="98" y="60" width="244" height="50" rx="25"/>
+  <g clip-path="url(#tp-in)"><text class="t" x="26.5" y="92" font-size="19">secure.login.mybank.example.evil.test</text></g>
+  <path class="l thin" d="M88 128h264M120 168h200M120 196h140"/>
+  <g class="l"><circle cx="40" cy="85" r="34"/><circle cx="400" cy="85" r="34"/><path d="M40 77V61M47 89l14 8M33 89l-14 8M400 77V61M407 89l14 8M393 89l-14 8"/></g>
+</svg></div>
+        </article>
+        
+        <article class="post">
+          <div>
+            <p class="small"><time datetime="2027-01-01">1 Jan 2027</time>, 3 minute read</p>
+            <h2><a href="/security/blog/canvas-copy/">A page could read pictures it was only allowed to show</a></h2>
+            <p>Chrome locked the canvas, as it should. But an older copy of it was still connected.</p>
+          </div>
+          <div class="picture"><svg viewBox="0 0 440 262" aria-hidden="true">
+  <path class="l thin" d="M8 12H432"/><rect class="l" x="8" y="122" width="200" height="132" rx="5"/><rect class="l" x="232" y="122" width="200" height="132" rx="5"/>
+  <g transform="translate(8 122) scale(.74 .66)"><path class="l" vector-effect="non-scaling-stroke" d="M35 35H235V165H35V35V62H235V82H35V112H54V101H88V125H54V146q5-13 10 0t10 0t10 0t10 0h12q5-13 10 0t10 0t10 0t10 0h12q5-13 10 0t10 0t10 0t10 0"/></g><g transform="translate(232 122) scale(.74 .66)"><path class="l" vector-effect="non-scaling-stroke" d="M35 35H235V165H35V35V62H235V82H35V112H54V101H88V125H54V146q5-13 10 0t10 0t10 0t10 0h12q5-13 10 0t10 0t10 0t10 0h12q5-13 10 0t10 0t10 0t10 0"/></g>
+  <path class="l" stroke-dasharray="8 6" d="M84 84H308M165 212H389"/>
+  <path class="l" d="M186 12 84 84 165 212M410 12 308 84 389 212"/><g class="t"><circle cx="186" cy="12" r="5"/><circle cx="84" cy="84" r="5"/><circle cx="410" cy="12" r="5"/><circle cx="308" cy="84" r="5"/><path d="M165 219l-6-13h12zM389 219l-6-13h12z"/></g>
+</svg></div>
+        </article>
+        
+        <article class="post">
+          <div>
+            <p class="small"><time datetime="2027-01-01">1 Jan 2027</time>, 3 minute read</p>
+            <h2><a href="/security/blog/chrome-share-private-files/">Chrome uploaded its own private files when an app asked</a></h2>
+            <p>The app wasn’t allowed to open them. So it asked Chrome to share them instead.</p>
+          </div>
+          <div class="picture"><svg viewBox="0 0 440 262" aria-hidden="true">
+  <path class="pipe" d="M90 196V136a30 30 0 0 1 30-30H188M220 74V58M252 106H320a30 30 0 0 1 30 30V196"/><path class="bore" d="M90 196V136a30 30 0 0 1 30-30H188M220 74V58M252 106H320a30 30 0 0 1 30 30V196"/>
+  <rect class="l" x="110" y="6" width="220" height="52" rx="8"/><text class="t" x="220" y="38" font-size="17" text-anchor="middle">Chrome’s files</text>
+  <circle class="l" cx="220" cy="106" r="32"/><path class="pipe" d="M220 74A32 32 0 0 0 252 106"/><path class="bore" d="M220 74A32 32 0 0 0 252 106"/><circle class="l" cx="220" cy="106" r="32"/>
+  <g transform="translate(304 106)"><rect class="t" x="-17" y="-10" width="34" height="20" rx="10"/></g>
+  <rect class="l" x="20" y="196" width="140" height="58" rx="8"/><text class="t" x="90" y="232" font-size="18" text-anchor="middle">An app</text>
+  <rect class="l" x="280" y="196" width="140" height="58" rx="8"/><text class="t" x="350" y="232" font-size="18" text-anchor="middle">evil.test</text>
+</svg></div>
+        </article>
         
         <article class="post">
           <div>
