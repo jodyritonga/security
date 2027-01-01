@@ -44,6 +44,16 @@
     </div>
     <% end %>
     <p class="small">Drawings are simplified and the addresses are made up. The records link to what each vendor published.</p>
+    <% if @writeups.any? %>
+    <div class="closed" id="write-ups">
+      <h3>Write-ups</h3>
+      <ul>
+        <% @writeups.each do |w| %>
+        <li><a href="<%= base("/blog/#{w.fetch('slug')}/") %>"><span class="id"><%= h(format_date(w.fetch('date'))) %></span><span><%= h(w.fetch('title')) %></span><span><%= w.fetch('reading_time') %> min</span></a></li>
+        <% end %>
+      </ul>
+    </div>
+    <% end %>
   </div>
 </section>
 

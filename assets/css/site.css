@@ -106,6 +106,7 @@ g.thin{fill:none;stroke:var(--ink);opacity:.45}
 .closed li:first-child a{padding-top:2px}
 .closed a:hover .id{text-decoration:underline;text-decoration-thickness:2px}
 .closed+.small{margin-top:32px}
+.small+.closed{margin-top:clamp(40px,5vw,72px)}
 
 /* CVE list */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(32px,4vw,56px)}
@@ -138,6 +139,42 @@ g.thin{fill:none;stroke:var(--ink);opacity:.45}
 .jobs li>span{grid-column:span 4;color:var(--soft)}
 .jobs li>div{grid-column:span 8;max-width:66ch}
 .jobs h2{font-size:clamp(20px,1.9vw,30px);font-stretch:135%;line-height:1.15;margin-bottom:10px}
+
+/* Write-ups */
+.article{padding-top:clamp(96px,8vw,128px)}
+.article-head{margin-bottom:clamp(48px,6vw,88px)}
+.article-head h1{font-size:clamp(34px,5.2vw,84px);max-width:17ch}
+.standfirst{margin:clamp(20px,2vw,32px) 0 14px;max-width:46ch;font-size:clamp(18px,1.6vw,24px);line-height:1.45}
+.article-head .specs{margin-top:clamp(28px,3vw,44px)}
+.part{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px clamp(14px,1.6vw,24px);border-top:1.5px solid var(--text);padding-block:24px clamp(44px,5vw,72px)}
+.part>h2{grid-column:span 4;font-size:clamp(21px,1.9vw,30px);font-stretch:135%;line-height:1.15}
+.part>div{grid-column:span 8;max-width:66ch;display:grid;grid-template-columns:minmax(0,1fr);gap:1.1em;font-size:clamp(16px,1.2vw,18px)}
+.part .small{font-size:14px}
+.part em{font-style:normal;font-weight:600}
+.part code{font:inherit;font-weight:500;overflow-wrap:anywhere}
+.part p code,.part li code{background:#d9d5c9;border-radius:4px;padding:.1em .3em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.part pre{margin:0;padding:18px 20px;background:var(--ground);color:var(--ink);border-radius:6px;font:inherit;font-size:.92em;white-space:pre-wrap}
+.steps,.dots{display:grid;gap:.7em}
+.steps{counter-reset:step}
+.steps li,.dots li{position:relative;padding-left:2.2em}
+.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;font-weight:600}
+.dots li::before{content:"";position:absolute;left:.3em;top:.62em;width:.5em;height:.5em;background:currentColor;border-radius:50%}
+.dates div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 24px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.dates dt{color:var(--soft)}
+.try{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px clamp(14px,1.6vw,24px);align-items:start;margin-bottom:clamp(44px,5vw,72px)}
+.try-text{grid-column:span 5;display:grid;gap:20px;justify-items:start;border-top:1.5px solid var(--text);padding-top:24px}
+.try-text h2{font-size:clamp(28px,3.3vw,52px)}
+.try-text>p{max-width:44ch}
+.try button{font:500 15px/1.2 var(--mono);color:var(--paper);background:var(--text);border:0;border-radius:99px;padding:15px 24px;cursor:pointer}
+.try button:hover{background:var(--high)}
+.try button:active{transform:translateY(2px)}
+.try .plate{grid-column:7/span 6;width:min(100%,640px,(100svh - 48px)*.84);justify-self:end;padding:clamp(10px,1.6vw,24px)}
+.try .l.ground{fill:var(--ground)}
+.try .lie{fill:var(--red);stroke:var(--red)}
+.log{display:grid;gap:6px;min-height:9.6em;align-content:start;font-weight:500}
+.log li{padding-left:1.4em;position:relative}
+.log li::before{content:"";position:absolute;left:0;top:.5em;width:.6em;height:.6em;background:var(--text)}
+.log .bad{color:var(--high)}.log .bad::before{background:var(--high)}
 
 /* Rank */
 .rank{background:var(--red);color:var(--ground);padding-block:clamp(48px,6vw,96px);scroll-margin-top:0}
@@ -217,7 +254,13 @@ g.thin{fill:none;stroke:var(--ink);opacity:.45}
   .figure,.figure:nth-child(1),.figure:nth-child(n+6){grid-column:span 6}
   .figure:nth-child(1){grid-column:span 12}
   .prose{margin-left:0}
-  .closed h3,.closed ul,.record-side,.record-main,.machine-head p,.machine-head button,.station-text,.station,.jobs li>span,.jobs li>div{grid-column:1/-1}
+  .closed h3,.closed ul,.record-side,.record-main,.machine-head p,.machine-head button,.station-text,.station,.jobs li>span,.jobs li>div,.part>h2,.part>div,.try-text,.try .plate{grid-column:1/-1}
+  .try{gap:20px;border-top:1.5px solid var(--text);padding-top:24px}
+  .try-text{display:contents}
+  .try-text>*{grid-column:1/-1;justify-self:start}
+  .try .plate{justify-self:start;width:min(100%,640px);order:1}
+  .try .switch,.try button,.log{order:2}
+  .try .switch{margin-top:0}
   .stations li{position:relative}
   .station-text{position:relative;z-index:1;background:var(--paper);padding-block:28px 24px}
   .runaway{left:12%}

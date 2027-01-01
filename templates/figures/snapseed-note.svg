@@ -1,0 +1,17 @@
+<svg viewBox="0 0 600 720" role="img" aria-label="A machine. A note at the top names a file. An arm on a rail takes that file from a shelf with three files and drops it into a shredder marked delete.">
+  <defs><clipPath id="above"><rect x="-20" y="0" width="640" height="543"/></clipPath><clipPath id="below"><rect x="-20" y="543" width="640" height="177"/></clipPath></defs>
+  <g data-slip><rect class="l" data-paper x="20" y="18" width="560" height="100" rx="10"/><text class="t dim" data-from x="44" y="56" font-size="21">From Snapseed</text><text class="t" data-says x="44" y="94" font-size="23">Edits are in FilterList83.tmp</text></g>
+  <g data-result transform="translate(-640 0)"><rect class="fill" x="20" y="18" width="560" height="100" rx="10"/><text class="t on" data-outcome x="44" y="77" font-size="27"></text></g>
+  <path class="l thin" d="M56 146V566M40 146h32M40 566h32"/>
+  <g class="l thin"><rect x="190" y="150" width="390" height="76" rx="8"/><rect x="190" y="236" width="390" height="76" rx="8"/><rect x="190" y="322" width="390" height="76" rx="8"/></g>
+  <path class="fill" data-stop visibility="hidden" d="M30 232h52v9H30z"/>
+  <path class="l thin" d="M20 706h560"/>
+  <g clip-path="url(#below)" data-strips></g>
+  <g clip-path="url(#above)">
+    <g data-file transform="translate(202 332)"><path class="l ground" d="M0 16h-14v24H0M8 0h350a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z"/><text class="t" x="20" y="36" font-size="24">shared_prefs</text></g>
+    <g data-file transform="translate(202 246)"><path class="l ground" d="M0 16h-14v24H0M8 0h350a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z"/><text class="t" x="20" y="36" font-size="24">image_edit_local_db</text></g>
+    <g data-file transform="translate(202 160)"><path class="l ground" d="M0 16h-14v24H0M8 0h350a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z"/><text class="t" x="20" y="36" font-size="24">FilterList83.tmp</text></g>
+  </g>
+  <rect class="l ground" x="84" y="520" width="410" height="46" rx="8"/><text class="t" x="289" y="550" font-size="21" text-anchor="middle">delete</text>
+  <g data-carriage transform="translate(0 165)"><path class="l" data-arm d="M72 0H84"/><path class="l" data-jaws d="M98-20H84V20H98"/><rect class="fill" x="40" y="-15" width="32" height="30" rx="5"/></g>
+</svg>

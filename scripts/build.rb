@@ -28,7 +28,7 @@ class SiteBuilder
     @acknowledgements = JSON.parse(File.read(File.join(ROOT, "content", "data", "acknowledgements.json")))
     @fixed = JSON.parse(File.read(File.join(ROOT, "content", "data", "fixed.json")))
     @leaderboard = JSON.parse(File.read(File.join(ROOT, "content", "data", "leaderboard.json")))
-    @writeups = [] # Draft write-ups stay local until publication is authorized.
+    @writeups = JSON.parse(File.read(File.join(ROOT, "content", "data", "writeups.json"))) # only what the vendor knows will be public
   end
 
   def h(value)
@@ -252,7 +252,7 @@ class SiteBuilder
       script: "board"
     )
     @writeups.each do |writeup|
-      @article_content = File.read(File.join(ROOT, writeup.fetch("content_file")))
+      @article_content = ERB.new(File.read(File.join(ROOT, writeup.fetch("content_file"))), trim_mode: "-").result(binding)
       write_page(
         output: "blog/#{writeup.fetch("slug")}/index.html",
         template: "article",
@@ -260,10 +260,11 @@ class SiteBuilder
         description: writeup.fetch("excerpt"),
         active: "blog",
         canonical: "/blog/#{writeup.fetch("slug")}/",
-        body_class: "article",
-        social_image: writeup.fetch("cover"),
+        body_class: "on-paper",
+        social_image: writeup["cover"],
         og_type: "article",
-        article: writeup
+        article: writeup,
+        script: writeup["script"]
       )
     end
     write_page(
@@ -296,7 +297,7 @@ class SiteBuilder
       body_class: "on-red"
     )
     build_feeds
-    puts "Built Jody Ritonga portfolio with #{@discoveries.length} public records and #{@writeups.length} write-ups."
+    puts "Built Jody Ritonga portfolio with #{@discoveries.length} public records and #{@writeups.length} write-up#{"s" unless @writeups.length == 1}."
   end
 end
 

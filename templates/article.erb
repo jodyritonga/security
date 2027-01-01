@@ -1,21 +1,11 @@
-<article class="chapter frame">
-  <header class="chapter-head">
-    <p class="kicker"><%= h(@article['label']) %> · <%= h(format_date(@article['date'])) %> · <%= @article['reading_time'] %> min read</p>
-    <h1><%= h(@article['title']) %></h1>
-  </header>
-
-  <div class="prose">
-    <p class="lede"><%= h(@article['excerpt']) %></p>
-<% if @article['cover'] -%>
-    <figure class="article-cover">
-      <img src="<%= base(@article['cover']) %>" alt="<%= h(@article['cover_alt']) %>" width="<%= @article['cover_width'] %>" height="<%= @article['cover_height'] %>" fetchpriority="high">
-<% if @article['cover_caption'] -%>
-      <figcaption><%= h(@article['cover_caption']) %></figcaption>
-<% end -%>
-    </figure>
-<% end -%>
-    <div class="article-body"><%= @article_content %></div>
-    <p class="end-mark" aria-hidden="true">❧</p>
-    <p class="next-chapter"><a href="<%= base('/') %>">Back to the contents</a></p>
+<article class="paper article">
+  <div class="wrap">
+    <header class="article-head">
+      <h1><%= h(@article.fetch('title')) %></h1>
+      <p class="standfirst"><%= h(@article.fetch('excerpt')) %></p>
+      <p class="small"><time datetime="<%= h(@article.fetch('date')) %>"><%= h(format_date(@article.fetch('date'))) %></time>, <%= @article.fetch('reading_time') %> minute read</p>
+      <dl class="specs"><% @article.fetch('facts', []).each do |name, value| %><div><dt><%= h(name) %></dt><dd><%= h(value) %></dd></div><% end %></dl>
+    </header>
+    <%= @article_content %>
   </div>
 </article>

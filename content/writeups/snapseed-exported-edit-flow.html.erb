@@ -1,0 +1,117 @@
+<section class="part">
+  <h2>The short version</h2>
+  <div>
+    <p>Snapseed is Google’s photo editor. On Android, other apps can hand it a photo to edit. In version 4.0.7, the app that handed over the photo could slip in something extra: a fake note about a half-finished edit, with the name of a file in it.</p>
+    <p>You’d see Snapseed open with a picture, like it always does. You’d tap a tool, say Tune Image. Snapseed would find the note, open the file it named, delete that file, and then crash trying to read it.</p>
+    <p>The file could be anything in Snapseed’s private storage. In my test it was the database where Snapseed keeps track of your photos and edits. The app behind it was an ordinary app with no special privileges.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>Why Snapseed leaves itself notes</h2>
+  <div>
+    <p>When you tap a tool, Snapseed moves you from one screen to another. The first screen shows your photo. The second one is the tool. The second screen has to know what you’ve already done to the photo, so the first one tells it.</p>
+    <p>If you’ve made a lot of edits, the list gets too big to pass along. Snapseed then saves it in a temporary file and only passes the file’s name, in a field called <code>FilterListProtoFileName</code>. That’s the note: <em>your edits are in this file</em>.</p>
+    <p>The second screen reads the file and deletes it, because it was only ever a scratch file. That works fine, as long as Snapseed is the only one writing the notes.</p>
+  </div>
+</section>
+
+<section class="try" data-note>
+  <div class="try-text">
+    <h2>Try it</h2>
+    <p>The note is at the top, and Snapseed’s private files are on the shelf. Pick who wrote the note, then tap the tool.</p>
+    <fieldset class="switch" data-controls hidden>
+      <legend class="sr">Who wrote the note</legend>
+      <label><input type="radio" name="writer" value="own" checked>Snapseed</label>
+      <label><input type="radio" name="writer" value="forged">Another app</label>
+      <label><input type="radio" name="writer" value="fixed">After the fix</label>
+    </fieldset>
+    <button type="button" data-tap data-controls hidden>Tap Tune Image</button>
+    <ol class="log" data-log aria-live="polite"></ol>
+  </div>
+  <div class="plate"><%= File.read(File.join(ROOT, 'templates', 'figures', 'snapseed-note.svg')).strip %></div>
+</section>
+
+<section class="part">
+  <h2>How another app got in</h2>
+  <div>
+    <p>The screens in an Android app are called activities. If an activity is <em>exported</em>, other apps are allowed to open it. That’s normal for a photo editor, because that’s how it gets photos from other apps.</p>
+    <p>Whoever opens an activity can attach <em>extras</em>, which are small named values, like which photo to use. Snapseed’s editing screen was exported, and when you tapped a tool, it ran this line:</p>
+    <pre><code>bundle.putAll(<wbr>getIntent().<wbr>getExtras());</code></pre>
+    <p>It takes everything the other app attached and puts it in the same bag as Snapseed’s own values. Then the bag goes to the tool screen, which can’t tell who put what in there.</p>
+    <p>So my test app opened Snapseed with a picture, and attached this:</p>
+    <pre><code>EditSessionCurrentState.<wbr>FilterListProtoFileName =
+/data/user/0/<wbr>com.niksoftware.snapseed/<wbr>databases/<wbr>image_edit_local_db</code></pre>
+    <p>It looks just like a note from Snapseed. It says your unfinished edits are in <code>image_edit_local_db</code>. They’re not. That’s the database.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>What happened after the tap</h2>
+  <div>
+    <ol class="steps">
+      <li>Snapseed opened with my picture in it.</li>
+      <li>I tapped an editing tool, like Tune Image. Any of them would do.</li>
+      <li>The tool screen found the note and opened the database.</li>
+      <li>It deleted the database.</li>
+      <li>It passed what it had read to its native code, which expected a list of edits. Snapseed crashed, the same way every time.</li>
+    </ol>
+    <p>My app could never have deleted that file by itself. Android gives every app its own private storage and keeps the other apps out. But Snapseed is allowed in there, and it was Snapseed doing the deleting.</p>
+    <p>That’s called a confused deputy: somebody who has the keys does a job for somebody who doesn’t.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>What it couldn’t do</h2>
+  <div>
+    <p>My app didn’t get to read the file, and it didn’t get to run code inside Snapseed. I only showed files being deleted from Snapseed’s own storage, not from other apps.</p>
+    <p>You’d also need to have the bad app installed already, and nothing happens until you tap a tool.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>What Google made of it</h2>
+  <div>
+    <p>Google accepted the report after six days and paid $562.50. They’d cut the amount to 25% because the impact was low.</p>
+    <p>I appealed. The deletion was real, and the crash happened every time. A week later the answer was still no: if you can delete files but not write them, the worst you get is an app that stops working, and that’s a slight annoyance.</p>
+    <p>If you look for bugs like this one, that’s the useful part. Deleting files got me a small reward. What was missing was a way to write one too.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>The fix</h2>
+  <div>
+    <p>Google marked it as fixed on 25 July, and my test app didn’t work any more. Later I read the code of a newer version, 4.1.10, to see what stops it. There are two things:</p>
+    <ul class="dots">
+      <li>The editing screen isn’t exported any more, so other apps can’t open it directly.</li>
+      <li>Snapseed checks the file name before it opens anything. The file has to be in Snapseed’s cache folder, and its name has to start with <code>FilterList</code>. If not, Snapseed leaves the file alone.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="part">
+  <h2>If you build Android apps</h2>
+  <div>
+    <ul class="dots">
+      <li>Pick the extras you expect, by name. Don’t copy the whole bag.</li>
+      <li>Keep the notes you write to yourself away from anything another app can fill in.</li>
+      <li>Check a file path right before you open or delete the file, even if you think it’s your own.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="part">
+  <h2>Timeline</h2>
+  <div>
+    <dl class="dates">
+      <div><dt>4 Jul 2026</dt><dd>I reported it to Google</dd></div>
+      <div><dt>10 Jul 2026</dt><dd>Google accepted the report</dd></div>
+      <div><dt>16 Jul 2026</dt><dd>$562.50 reward, and my appeal</dd></div>
+      <div><dt>23 Jul 2026</dt><dd>Appeal turned down</dd></div>
+      <div><dt>25 Jul 2026</dt><dd>Fixed, and I checked that it no longer works</dd></div>
+      <div><dt>26 Dec 2026</dt><dd>I told Google I wanted to write about it</dd></div>
+      <div><dt>30 Dec 2026</dt><dd>Google said that what I publish, and when, is up to me</dd></div>
+    </dl>
+    <p class="small">The drawing is simplified, and FilterList83.tmp is a made-up name. I tested the bug on 4.0.7.936783290. How Snapseed writes its notes, what’s in the database and how the fix works come from reading the code of 4.1.10.</p>
+  </div>
+</section>

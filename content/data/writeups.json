@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "snapseed-exported-edit-flow",
+    "title": "Another app could make Snapseed delete its own files",
+    "excerpt": "Snapseed leaves itself a note about the edits you’re working on. It also believed notes that other apps wrote.",
+    "date": "2027-01-01",
+    "reading_time": 5,
+    "script": "note",
+    "content_file": "content/writeups/snapseed-exported-edit-flow.html.erb",
+    "facts": [
+      ["App", "Snapseed for Android"],
+      ["Tested on", "4.0.7.936783290"],
+      ["Bug class", "Confused deputy"],
+      ["Fixed", "25 Jul 2026"],
+      ["Reward", "$562.50"]
+    ]
+  }
+]
