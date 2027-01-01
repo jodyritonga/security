@@ -7,4 +7,3 @@ vendor/
 # Unpublished writing and associated assets remain local.
 /content/articles/*
 /assets/images/posts/*
-/templates/blog.erb

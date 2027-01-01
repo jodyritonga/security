@@ -7,5 +7,6 @@
       <dl class="specs"><% @article.fetch('facts', []).each do |name, value| %><div><dt><%= h(name) %></dt><dd><%= h(value) %></dd></div><% end %></dl>
     </header>
     <%= @article_content %>
+    <p class="more"><a href="<%= base('/blog/') %>">Back to the blog</a></p>
   </div>
 </article>

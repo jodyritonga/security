@@ -1,0 +1,26 @@
+<div class="printer" data-printer>
+  <header class="wrap printer-head">
+    <h1>Blog</h1>
+    <p>Bugs I found, told in plain words once they’re fixed.</p>
+    <button type="button" data-again hidden>Print it again</button>
+  </header>
+  <div class="wrap">
+    <div class="lip"></div>
+    <div class="tray" data-tray>
+      <div class="roll" data-roll>
+        <% @writeups.each do |w| %>
+        <article class="post">
+          <div>
+            <p class="small"><time datetime="<%= h(w.fetch('date')) %>"><%= h(format_date(w.fetch('date'))) %></time>, <%= w.fetch('reading_time') %> minute read</p>
+            <h2><a href="<%= base("/blog/#{w.fetch('slug')}/") %>"><%= h(w.fetch('title')) %></a></h2>
+            <p><%= h(w.fetch('excerpt')) %></p>
+          </div>
+          <% if w['picture'] %><div class="picture"><%= File.read(File.join(ROOT, 'templates', 'figures', "#{w['picture']}.svg")).strip %></div><% end %>
+        </article>
+        <% end %>
+      </div>
+      <div class="blank" data-blank hidden></div>
+      <div class="head" data-head hidden></div>
+    </div>
+  </div>
+</div>

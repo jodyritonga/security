@@ -6,6 +6,7 @@
     "date": "2027-01-01",
     "reading_time": 5,
     "script": "note",
+    "picture": "snapseed-strips",
     "content_file": "content/writeups/snapseed-exported-edit-flow.html.erb",
     "facts": [
       ["App", "Snapseed for Android"],

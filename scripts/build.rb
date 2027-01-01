@@ -189,7 +189,7 @@ class SiteBuilder
   end
 
   def build_feeds
-    routes = ["/", "/discoveries/", "/method/", "/about/"]
+    routes = ["/", "/discoveries/", "/blog/", "/method/", "/about/"]
     routes.concat(@writeups.map { |writeup| "/blog/#{writeup.fetch("slug")}/" })
     sitemap = routes.map { |route| "  <url><loc>#{h(absolute(route))}</loc></url>" }.join("\n")
     File.write(File.join(ROOT, "sitemap.xml"), %(<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n#{sitemap}\n</urlset>\n))
@@ -250,6 +250,15 @@ class SiteBuilder
       active: "discoveries",
       canonical: "/discoveries/",
       script: "board"
+    )
+    write_page(
+      output: "blog/index.html",
+      template: "blog",
+      title: "Blog — Jody Ritonga",
+      description: "Write-ups by Jody Ritonga about Android and browser bugs, in plain words, once they are fixed.",
+      active: "blog",
+      canonical: "/blog/",
+      script: "printer"
     )
     @writeups.each do |writeup|
       @article_content = ERB.new(File.read(File.join(ROOT, writeup.fetch("content_file"))), trim_mode: "-").result(binding)

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Blog — Jody Ritonga</title>
+    <meta name="description" content="Write-ups by Jody Ritonga about Android and browser bugs, in plain words, once they are fixed.">
+    <meta name="author" content="Jody Ritonga">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#101110">
+    <link rel="icon" type="image/svg+xml" href="/security/assets/images/favicon.svg?v=8a2fc2f1">
+    <link rel="canonical" href="https://jodyritonga.github.io/security/blog/">
+    <link rel="alternate" type="application/rss+xml" title="Jody Ritonga — Security Research" href="/security/feed.xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Blog — Jody Ritonga">
+    <meta property="og:description" content="Write-ups by Jody Ritonga about Android and browser bugs, in plain words, once they are fixed.">
+    <meta property="og:url" content="https://jodyritonga.github.io/security/blog/">
+    <meta property="og:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
+    <meta property="og:image:alt" content="Jody Ritonga, Android and browser security research. A row of phones, their screens spelling a web address.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://jodyritonga.github.io/security/assets/images/social-card.png">
+    <meta name="twitter:title" content="Blog — Jody Ritonga">
+    <meta name="twitter:description" content="Write-ups by Jody Ritonga about Android and browser bugs, in plain words, once they are fixed.">
+    <link rel="preload" href="/security/assets/fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/security/assets/fonts/RobotoFlex.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/security/assets/css/site.css?v=760777f9">
+    <script defer src="/security/assets/js/printer.js?v=17918903"></script>
+    <script defer src="/security/assets/js/site.js?v=138500dc"></script>
+  </head>
+  <body class="">
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="top">
+      <div class="wrap top-in">
+        <a class="name" href="/security/" aria-label="Jody Ritonga">Jody<span class="last"> Ritonga</span></a>
+        <nav aria-label="Main">
+          <a href="/security/discoveries/">CVEs</a>
+          <a href="/security/blog/" aria-current="page">Blog</a>
+          <a href="/security/method/">How I work</a>
+          <a href="/security/about/">About</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content"><div class="printer" data-printer>
+  <header class="wrap printer-head">
+    <h1>Blog</h1>
+    <p>Bugs I found, told in plain words once they’re fixed.</p>
+    <button type="button" data-again hidden>Print it again</button>
+  </header>
+  <div class="wrap">
+    <div class="lip"></div>
+    <div class="tray" data-tray>
+      <div class="roll" data-roll>
+        
+        <article class="post">
+          <div>
+            <p class="small"><time datetime="2027-01-01">1 Jan 2027</time>, 5 minute read</p>
+            <h2><a href="/security/blog/snapseed-exported-edit-flow/">Another app could make Snapseed delete its own files</a></h2>
+            <p>Snapseed leaves itself a note about the edits you’re working on. It also believed notes that other apps wrote.</p>
+          </div>
+          <div class="picture"><svg viewBox="0 0 440 262" aria-hidden="true">
+<path class="l" d="M37 56V14a8 8 0 0 1 8-8h350a8 8 0 0 1 8 8V56"/><path class="l thin" d="M61 30h150M61 44h96"/>
+<rect class="l" x="15" y="56" width="410" height="46" rx="8"/><text class="t" x="220" y="86" font-size="21" text-anchor="middle">delete</text>
+<g transform="translate(37.0 141.3) rotate(3.0 15.2 0)"><clipPath id="strip-0"><rect x="2" y="0" width="26.5" height="104"/></clipPath><rect class="l" x="3" y="0" width="24.5" height="104"/><g clip-path="url(#strip-0)"><text class="t" x="20.0" y="60" font-size="27">image_edit_local_db</text></g></g>
+<g transform="translate(67.5 111.9) rotate(-3.1 15.2 0)"><clipPath id="strip-1"><rect x="2" y="0" width="26.5" height="104"/></clipPath><rect class="l" x="3" y="0" width="24.5" height="104"/><g clip-path="url(#strip-1)"><text class="t" x="-10.5" y="60" font-size="27">image_edit_local_db</text></g></g>
+<g transform="translate(98.0 129.0) rotate(0.4 15.2 0)"><clipPath id="strip-2"><rect x="2" y="0" width="26.5" height="104"/></clipPath><rect class="l" x="3" y="0" width="24.5" height="104"/><g clip-path="url(#strip-2)"><text class="t" x="-41.0" y="60" font-size="27">image_edit_local_db</text></g></g>
+<g transform="translate(128.5 122.7) rotate(-0.9 15.2 0)"><clipPath id="strip-3"><rect x="2" y="0" width="26.5" height="104"/></clipPath><rect class="l" x="3" y="0" width="24.5" height="104"/><g clip-path="url(#strip-3)"><text class="t" x="-71.5" y="60" font-size="27">image_edit_local_db</text></g></g>
+<g transform="translate(159.0 125.4) rotate(-0.3 15.2 0)"><clipPath id="strip-4"><rect x="2" y="0" width="26.5" height="104"/></clipPath><rect class="l" x="3" y="0" width="24.5" height="104"/><g clip-path="url(#strip-4)"><text class="t" x="-102.0" y="60" font-size="27">image_edit_local_db</text></g></g>
+<g transform="translate(189.5 131.3) rotate(0.9 15.2 0)"><clipPath id="strip-5"><rect x="2" y="0" width="26.5" height="104"/></clipPath><rect class="l" x="3" y="0" width="24.5" height="104"/><g clip-path="url(#strip-5)"><text class="t" x="-132.5" y="60" font-size="27">image_edit_local_db</text></g></g>
+<g transform="translate(220.0 115.6) rotate(-2.3 15.2 0)"><clipPath id="strip-6"><rect x="2" y="0" width="26.5" height="104"/></clipPath><rect class="l" x="3" y="0" width="24.5" height="104"/><g clip-path="url(#strip-6)"><text class="t" x="-163.0" y="60" font-size="27">image_edit_local_db</text></g></g>
+<g transform="translate(250.5 121.2) rotate(-1.2 15.2 0)"><clipPath id="strip-7"><rect x="2" y="0" width="26.5" height="104"/></clipPath><rect class="l" x="3" y="0" width="24.5" height="104"/><g clip-path="url(#strip-7)"><text class="t" x="-193.5" y="60" font-size="27">image_edit_local_db</text></g></g>
+<g transform="translate(281.0 128.3) rotate(0.3 15.2 0)"><clipPath id="strip-8"><rect x="2" y="0" width="26.5" height="104"/></clipPath><rect class="l" x="3" y="0" width="24.5" height="104"/><g clip-path="url(#strip-8)"><text class="t" x="-224.0" y="60" font-size="27">image_edit_local_db</text></g></g>
+<g transform="translate(311.5 143.0) rotate(3.3 15.2 0)"><clipPath id="strip-9"><rect x="2" y="0" width="26.5" height="104"/></clipPath><rect class="l" x="3" y="0" width="24.5" height="104"/><g clip-path="url(#strip-9)"><text class="t" x="-254.5" y="60" font-size="27">image_edit_local_db</text></g></g>
+<g transform="translate(342.0 137.9) rotate(2.2 15.2 0)"><clipPath id="strip-10"><rect x="2" y="0" width="26.5" height="104"/></clipPath><rect class="l" x="3" y="0" width="24.5" height="104"/><g clip-path="url(#strip-10)"><text class="t" x="-285.0" y="60" font-size="27">image_edit_local_db</text></g></g>
+<g transform="translate(372.5 116.1) rotate(-2.2 15.2 0)"><clipPath id="strip-11"><rect x="2" y="0" width="26.5" height="104"/></clipPath><rect class="l" x="3" y="0" width="24.5" height="104"/><g clip-path="url(#strip-11)"><text class="t" x="-315.5" y="60" font-size="27">image_edit_local_db</text></g></g>
+</svg></div>
+        </article>
+        
+      </div>
+      <div class="blank" data-blank hidden></div>
+      <div class="head" data-head hidden></div>
+    </div>
+  </div>
+</div>
+</main>
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <a class="foot-mail" href="mailto:jodyritonga@gmail.com">jodyritonga@gmail.com</a>
+        <ul>
+          <li><a href="https://github.com/jodyritonga" rel="noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/jodyritonga" rel="noreferrer">LinkedIn</a></li>
+          <li><a href="/security/feed.xml">RSS</a></li>
+        </ul>
+        <p>© 2027 Jody Ritonga. No trackers, no third-party requests.</p>
+      </div>
+    </footer>
+  </body>
+</html>

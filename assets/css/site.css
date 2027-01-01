@@ -176,6 +176,34 @@ g.thin{fill:none;stroke:var(--ink);opacity:.45}
 .log li::before{content:"";position:absolute;left:0;top:.5em;width:.6em;height:.6em;background:var(--text)}
 .log .bad{color:var(--high)}.log .bad::before{background:var(--high)}
 
+.more{border-top:1.5px solid var(--text);padding-top:24px}
+
+/* Blog: the paper hangs out of a printer, newest post on top */
+.printer{padding-block:clamp(96px,8vw,128px) clamp(40px,5vw,80px)}
+.printer-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px clamp(14px,1.6vw,24px);align-items:end;margin-bottom:clamp(28px,3vw,44px)}
+.printer-head h1{grid-column:span 6;font-size:clamp(44px,8.6vw,150px);letter-spacing:-.045em}
+.printer-head p{grid-column:span 4;max-width:34ch}
+.printer-head button{grid-column:span 2;justify-self:end;font:500 15px/1.2 var(--mono);color:var(--ground);background:var(--ink);border:0;border-radius:99px;padding:15px 24px;cursor:pointer;white-space:nowrap}
+.printer-head button:hover{background:#fff}
+.printer-head button:active{transform:translateY(2px)}
+.lip{position:relative;z-index:2;height:14px;border-radius:7px;background:var(--ink);box-shadow:0 3px 0 var(--ground)}
+.tray{--inset:clamp(0px,4.6vw,72px);--strip:clamp(24px,3vw,44px);position:relative;overflow:hidden}
+.roll{margin-inline:var(--inset);padding-inline:var(--strip);color:var(--text);background:radial-gradient(circle,var(--ground) 5px,transparent 5.6px) 0 0/var(--strip) 28px repeat-y,radial-gradient(circle,var(--ground) 5px,transparent 5.6px) 100% 0/var(--strip) 28px repeat-y,var(--paper)}
+.post{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:28px clamp(28px,5vw,90px);align-items:center;padding:clamp(36px,4vw,64px) clamp(4px,2vw,32px) clamp(44px,5vw,80px);border-inline:1px dashed var(--rule)}
+.post+.post{border-top:1.5px dashed var(--soft)}
+.post h2{margin:18px 0 22px;font-size:clamp(31px,4.5vw,76px)}
+.post h2 a{text-decoration:none;color:var(--text)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.post h2 a{color:transparent;background:radial-gradient(circle,var(--text) 1.75px,transparent 2.15px) 0 0/4px 4px;-webkit-background-clip:text;background-clip:text}}
+.post h2 a::after{content:"";position:absolute;inset:0}
+.post:hover h2 a{color:var(--text)}
+.post h2+p{max-width:46ch;font-size:clamp(16px,1.3vw,20px)}
+.picture{max-width:440px;width:100%;justify-self:end}
+.picture svg{display:block;width:100%;overflow:visible}
+.picture .l{stroke:var(--text)}.picture .t{fill:var(--text)}
+.blank{position:absolute;top:0;background:var(--paper)}
+.head{position:absolute;top:-4px;left:0;z-index:1;width:var(--strip);background:var(--ground);border:2px solid var(--ink);border-radius:0 0 6px 6px}
+.head::after{content:"";position:absolute;left:50%;top:22%;height:56%;border-left:3px dotted var(--ink);translate:-50%}
+
 /* Rank */
 .rank{background:var(--red);color:var(--ground);padding-block:clamp(48px,6vw,96px);scroll-margin-top:0}
 .rank .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:20px clamp(32px,6vw,100px)}
@@ -254,7 +282,7 @@ g.thin{fill:none;stroke:var(--ink);opacity:.45}
   .figure,.figure:nth-child(1),.figure:nth-child(n+6){grid-column:span 6}
   .figure:nth-child(1){grid-column:span 12}
   .prose{margin-left:0}
-  .closed h3,.closed ul,.record-side,.record-main,.machine-head p,.machine-head button,.station-text,.station,.jobs li>span,.jobs li>div,.part>h2,.part>div,.try-text,.try .plate{grid-column:1/-1}
+  .closed h3,.closed ul,.record-side,.record-main,.machine-head p,.machine-head button,.station-text,.station,.jobs li>span,.jobs li>div,.part>h2,.part>div,.printer-head h1,.printer-head p,.printer-head button,.post>div,.try-text,.try .plate{grid-column:1/-1}
   .try{gap:20px;border-top:1.5px solid var(--text);padding-top:24px}
   .try-text{display:contents}
   .try-text>*{grid-column:1/-1;justify-self:start}
@@ -274,9 +302,12 @@ g.thin{fill:none;stroke:var(--ink);opacity:.45}
   .closed a{grid-template-columns:1fr auto}
   .closed a span:nth-child(2){grid-row:2}
   .top-in{padding-block:8px}
+  .top .last{display:none}
+  .printer-head button{justify-self:start}
+  .picture{justify-self:start;max-width:300px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important}
 }
-@media (forced-colors:active){.switch label:has(:checked){outline:2px solid}}
+@media (forced-colors:active){.post h2 a{color:LinkText;background:none}.switch label:has(:checked){outline:2px solid}}

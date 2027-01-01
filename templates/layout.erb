@@ -39,9 +39,10 @@
     <a class="skip" href="#content">Skip to content</a>
     <header class="top">
       <div class="wrap top-in">
-        <a class="name" href="<%= base('/') %>"<%= @active_nav == 'home' ? ' aria-current="page"' : '' %>>Jody Ritonga</a>
+        <a class="name" href="<%= base('/') %>"<%= @active_nav == 'home' ? ' aria-current="page"' : '' %> aria-label="Jody Ritonga">Jody<span class="last"> Ritonga</span></a>
         <nav aria-label="Main">
           <%= nav_link('CVEs', '/discoveries/', 'discoveries') %>
+          <%= nav_link('Blog', '/blog/', 'blog') %>
           <%= nav_link('How I work', '/method/', 'method') %>
           <%= nav_link('About', '/about/', 'about') %>
         </nav>
